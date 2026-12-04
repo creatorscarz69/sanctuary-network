@@ -27,3 +27,7 @@ Exchange is how finding records and their provenance move between apps or agents
 - Minority views travel with the finding. Exchange must not collapse them into a single consensus statement.
 - No new access wall that the sender and recipient cannot inspect (charter: findings flow between apps without creating new walls; core access remains open).
 - Human participants control what they share.
+
+## Envelope
+
+When findings move over a session with a peer such as MOS, they are wrapped in the draft [exchange envelope](../schemas/exchange-envelope.schema.json). See [mos-connector.md](mos-connector.md). The envelope does not replace this interface or permit dropping required finding-record fields.

@@ -34,6 +34,12 @@ From the Truth Beacon / MONSTRUM documentation in the related public repo and lo
 
 The original proposal describes the Integrity Swarm as an existing *concept* to be extended. The two-page summary lists it as existing as a concept, not as a built prototype. There is no implemented Integrity Swarm API on disk to map to. Interconnect with that swarm is TBD.
 
+## What is known about the Manifestation Operating System (MOS)
+
+From the MOS specs on disk (`01-architecture.md`, `03-riverpod-state.md`, `04-drift-repository.md`, and the folder-structure note): MOS is specified as a local-first Flutter / Riverpod / Drift app with a 72-agent council, journal, goals, resonance score, experiment log, and an Integration Gateway that names a Sanctuary connector. The generic peer interface is `ExternalNode` (`connect`, `disconnect`, `send`, `receive`). A finished connector and a live interconnect are not implemented here.
+
+The proposed Sanctuary-side mapping is [mos-connector.md](mos-connector.md). It is not approved and is not implemented. Transport and authentication are TBD. Resonance scores and council outputs, if ever exchanged, are self-reflection data marked `speculation_or_interpretation`, not empirical measurement and not diagnostic or ranking signals.
+
 ## Governance constraints
 
 - Do not treat a Truth Beacon local label as an experiment verdict, or the reverse, without an approved mapping.

@@ -1,0 +1,527 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/creatorscarz69/sanctuary-network/schemas/exchange-envelope.schema.json",
+  "title": "Sanctuary Network Exchange Envelope",
+  "description": "Draft JSON Schema (v0.1.0, 2026-12-04) for a transport-agnostic message envelope used to move consented payloads between The Sanctuary Network and a peer such as the Manifestation Operating System (MOS). This is a message wrapper; finding and provenance semantics remain in finding-record.schema.json and provenance.schema.json. Status: proposed / pending owner approval. This schema does not claim that a live Sanctuary or MOS network endpoint exists.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "type",
+    "sender_system",
+    "recipient_system",
+    "provenance",
+    "consent_scope",
+    "created_at",
+    "content_hash",
+    "environmental_accounting"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.1.0",
+      "description": "Version of this envelope schema, not of a nested finding or provenance record."
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable identifier for this envelope (URI or UUID). Receivers must treat a retry of the same id as the same message (idempotency). Do not reuse an id for a different payload."
+    },
+    "type": {
+      "$ref": "#/$defs/message_type"
+    },
+    "sender_system": {
+      "$ref": "#/$defs/system_name"
+    },
+    "recipient_system": {
+      "$ref": "#/$defs/system_name"
+    },
+    "session_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Set after a successful handshake. Null or omitted on handshake.request. Subsequent messages in that session should carry the same id."
+    },
+    "in_reply_to": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Envelope id this message answers, when it is a response, refusal, ack, or error."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this envelope was created on the sender. Use an explicit offset (for example Z)."
+    },
+    "queued_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "When a local-first sender first placed this envelope on its outbound queue. Null if it was sent immediately."
+    },
+    "sent_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "When the sender last attempted to transmit this envelope. Distinct from created_at when retries occur."
+    },
+    "expires_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Optional; after this time a queued envelope should not be transmitted. Deletion and consent-revocation messages should not be given a short expiry that would drop them. Exact expiry policy is TBD."
+    },
+    "provenance": {
+      "$ref": "#/$defs/envelope_provenance"
+    },
+    "consent_scope": {
+      "$ref": "#/$defs/consent_scope"
+    },
+    "content_hash": {
+      "$ref": "#/$defs/content_hash",
+      "description": "SHA-256 of the canonical envelope body with this content_hash field omitted. Canonicalization must be recorded. Proposed default (pending approval): RFC 8785 JCS over UTF-8 JSON; see interfaces/mos-connector.md."
+    },
+    "environmental_accounting": {
+      "$ref": "#/$defs/environmental_accounting",
+      "description": "Required on every envelope, including handshakes. Use measured=false and an honest method (for example unmeasured) when no meter ran. This is envelope-level cost; a nested provenance record may carry its own run-level figures."
+    },
+    "payload": {
+      "type": "object",
+      "description": "Type-specific body. Required shapes are listed under $defs and in interfaces/mos-connector.md. additionalProperties is allowed here because payload types differ; unknown fields must not be used to smuggle human data that is absent from consent_scope.",
+      "additionalProperties": true
+    },
+    "error": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/error_body"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Required when type is error; must be omitted or null on other types."
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "error"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "required": [
+          "error"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "enum": [
+              "observe.request",
+              "observe.result",
+              "verify.request",
+              "verify.result",
+              "exchange.push",
+              "consent.grant",
+              "consent.revoke",
+              "delete.request",
+              "delete.ack",
+              "delete.failed"
+            ]
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "required": [
+          "payload"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "message_type": {
+      "type": "string",
+      "enum": [
+        "handshake.request",
+        "handshake.response",
+        "capability.update",
+        "disconnect.notice",
+        "observe.request",
+        "observe.result",
+        "observe.refusal",
+        "verify.request",
+        "verify.result",
+        "verify.refusal",
+        "exchange.push",
+        "exchange.ack",
+        "exchange.refusal",
+        "consent.grant",
+        "consent.revoke",
+        "delete.request",
+        "delete.ack",
+        "delete.failed",
+        "error"
+      ],
+      "description": "Closed set at envelope schema 0.1.0. Spawn is intentionally absent; a peer that asks to spawn must be answered with error code spawn_not_supported. New types require a schema revision."
+    },
+    "system_name": {
+      "type": "string",
+      "enum": [
+        "manifestation-os",
+        "sanctuary-network",
+        "truth-beacon"
+      ],
+      "description": "Closed set of systems named in the Sanctuary home base or in the MOS specs on disk. Other peers need a schema revision. truth-beacon is included so this envelope can be reused later; a mapping to Truth Beacon remains TBD and unapproved (see interfaces/interconnect.md)."
+    },
+    "epistemic_class": {
+      "type": "string",
+      "enum": [
+        "empirical_measurement",
+        "speculation_or_interpretation"
+      ],
+      "description": "Hard separation required by the charter. Same vocabulary as the provenance and finding-record schemas. Resonance scores and council outputs, if ever sent, must be speculation_or_interpretation."
+    },
+    "content_hash": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "algorithm",
+        "value"
+      ],
+      "properties": {
+        "algorithm": {
+          "type": "string",
+          "enum": [
+            "sha-256"
+          ],
+          "description": "v0.1.0 supports SHA-256 only, matching the provenance schema and Truth Beacon's fingerprint practice."
+        },
+        "value": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$",
+          "description": "Hex digest."
+        },
+        "canonicalization": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "How the bytes were prepared before hashing (for example: rfc8785-jcs, utf-8, trimmed text). Required for reproducibility when known."
+        }
+      }
+    },
+    "agent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "agent_id",
+        "agent_type"
+      ],
+      "properties": {
+        "agent_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "agent_type": {
+          "type": "string",
+          "enum": [
+            "human",
+            "software",
+            "organization",
+            "model"
+          ]
+        },
+        "display_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "envelope_provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sender"
+      ],
+      "properties": {
+        "sender": {
+          "$ref": "#/$defs/agent",
+          "description": "Who created this envelope. For MOS this is typically a software agent id for the SanctuaryConnector, not a person's legal name."
+        },
+        "provenance_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Link to a full provenance record when one already exists. Handshake and consent messages may leave this null."
+        },
+        "finding_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "epistemic_class": {
+          "$ref": "#/$defs/epistemic_class",
+          "description": "Required when the payload carries a claim, finding, source gloss, resonance snapshot, council output, or other interpretation. Session-control messages may omit it."
+        },
+        "record": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "Optional embedded provenance record. When present it must be valid against provenance.schema.json. Omitted on most session-control messages. This schema does not inline the full provenance schema; validators should check the record separately.",
+          "additionalProperties": true
+        }
+      }
+    },
+    "item_type": {
+      "type": "string",
+      "enum": [
+        "none",
+        "journal_entry",
+        "manifestation_request",
+        "experiment",
+        "resonance_snapshot",
+        "council_output",
+        "claim",
+        "source",
+        "finding",
+        "delete_target"
+      ],
+      "description": "Kinds of MOS or Sanctuary items named in the MOS specs or in existing Sanctuary schemas. none is for session-control messages that do not carry an item."
+    },
+    "purpose": {
+      "type": "string",
+      "enum": [
+        "session",
+        "observe",
+        "verify",
+        "exchange",
+        "retain",
+        "delete",
+        "capability_negotiation"
+      ],
+      "description": "Intended uses for this item in this envelope. retain is never implied: if retain is absent, Sanctuary must not keep human data beyond completing the requested observe/verify/delete (proposed default; see interfaces/mos-connector.md)."
+    },
+    "consent_status": {
+      "type": "string",
+      "enum": [
+        "not_applicable",
+        "informed_consent_recorded",
+        "pending",
+        "opted_out",
+        "withdrawn"
+      ]
+    },
+    "consent_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "human_data_involved",
+        "consent_status",
+        "opt_out_available",
+        "item_type",
+        "purposes"
+      ],
+      "properties": {
+        "human_data_involved": {
+          "type": "boolean",
+          "description": "True when a person is the source of data, annotations, or identifiable participation. Same meaning as in the provenance schema."
+        },
+        "consent_status": {
+          "$ref": "#/$defs/consent_status"
+        },
+        "opt_out_available": {
+          "type": "boolean",
+          "description": "Must be true whenever human_data_involved is true. Opt-out is a charter non-negotiable."
+        },
+        "item_type": {
+          "$ref": "#/$defs/item_type"
+        },
+        "item_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The MOS or Sanctuary identifier of the item this consent covers. Required when item_type is not none."
+        },
+        "purposes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/purpose"
+          },
+          "description": "Explicit purposes. An empty array is only valid for item_type none."
+        },
+        "granted_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "opted_out_or_withdrawn_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "description": "Optional end of this grant. After expiry the item must be treated as if consent were withdrawn, unless a new grant is recorded."
+        },
+        "retention_or_deletion_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "environmental_accounting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "measured"
+      ],
+      "properties": {
+        "measured": {
+          "type": "boolean",
+          "description": "False means figures are missing or estimated without a run log, not that the cost was zero."
+        },
+        "method": {
+          "type": "string",
+          "description": "Instrument or procedure (for example: codecarbon, undocumented estimate, unmeasured). Record the tool name and version when known."
+        },
+        "method_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "energy_kwh_estimate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "co2e_kg_estimate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "duration_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "hardware_description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Energy and CO2e figures are estimates unless the method statement says otherwise. They depend on hardware."
+        }
+      }
+    },
+    "error_body": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "message",
+        "retryable"
+      ],
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/error_code"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Human-readable explanation. Must not include journal text or other private MOS content that was not already consented for this exchange."
+        },
+        "retryable": {
+          "type": "boolean"
+        },
+        "related_envelope_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "details": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": true
+        }
+      }
+    },
+    "error_code": {
+      "type": "string",
+      "enum": [
+        "schema_mismatch",
+        "unsupported_version",
+        "unsupported_message_type",
+        "spawn_not_supported",
+        "consent_missing",
+        "consent_withdrawn",
+        "journal_private",
+        "epistemic_class_required",
+        "self_reflection_not_evidence",
+        "diagnostic_use_forbidden",
+        "seer_paywall_forbidden",
+        "not_connected",
+        "transport_unavailable",
+        "payload_invalid",
+        "delete_incomplete",
+        "internal_error"
+      ],
+      "description": "Closed set at envelope schema 0.1.0. New codes require a schema revision."
+    }
+  }
+}

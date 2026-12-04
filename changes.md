@@ -55,3 +55,16 @@ Existing historical sections above were not rewritten. This batch records owner 
 - Promotion policy (`docs/PROMOTION_POLICY.md`): occasional labeled spots for *The Garden of Eve*, *A Scar Upon Creation*, and future Eternal Scars Saga books, on both free and paid app levels, never in the research experiment or its outputs, never gating Seer progress, skippable, not targeted with Seer data, Gumroad links only, now filled: *The Garden of Eve* https://wolfscar5.gumroad.com/l/etogb ; *A Scar Upon Creation* https://wolfscar5.gumroad.com/l/clhamu .
 
 - Same day: Gumroad placeholders filled from owner-supplied URLs, checked against the live listing pages (*Garden of Eve*; *A Scar Upon Creation... 33 degrees of Cipher*).
+
+---
+
+## 2026-12-04 (America/New_York) — v0.3.0 MOS connector interface
+
+Existing historical sections above were not rewritten. This batch adds a proposed Sanctuary-side interface for the separate Manifestation Operating System (MOS) app:
+
+- `interfaces/mos-connector.md` maps MOS `ExternalNode` (`connect`, `disconnect`, `send`, `receive`) onto Observe, Exchange, Verify, and Interconnect. Spawn is refused. A Dart type sketch is included so a future MOS stub can match the envelope.
+- `schemas/exchange-envelope.schema.json` defines the message envelope (id, type, schema version, provenance, consent scope, timestamps, hash, environmental accounting).
+- ADR-0012 records the decision as proposed / pending owner approval.
+- Hard rules restated from the charter: per-item consent (journals private by default), no diagnostic use of resonance or council outputs, delete/revocation propagation, environmental accounting on every envelope, no Seer paywalls on the connector.
+- Transport, pairing, and a live Sanctuary endpoint are TBD and were not invented. The MOS starter's `SanctuaryConnector` was observed as an in-memory `StubNode` with no protocol; this repository does not modify that tree.
+

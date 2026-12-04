@@ -4,7 +4,7 @@ A distributed, environmentally accountable research and knowledge infrastructure
 
 **Core principle:** Difference is density, not rank.
 
-**Status:** v0.1.0 draft / pre-prototype (2026-12-04, America/New_York). No experiment code or results yet. Governance documents and schemas are **proposed, pending owner approval**. A negative result of the first experiment will be published.
+**Status:** v0.3.0 draft / pre-prototype (2026-12-04, America/New_York). No experiment code or results yet. Governance documents and schemas are **proposed, pending owner approval** unless an ADR is marked accepted. A negative result of the first experiment will be published.
 
 **Author:** Boris [OWNER SURNAME TBD]  
 **Contact:** scarzfrmgod@gmail.com  
@@ -43,8 +43,8 @@ Recursive agent swarms, the living-language layer, biological/bioelectric resear
 | [LICENSE](LICENSE) | Apache-2.0 for code |
 | [CONTRIBUTING.md](CONTRIBUTING.md) / [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) / [CONTRIBUTORS.md](CONTRIBUTORS.md) | Contribution and credit |
 | [FUTURE.md](FUTURE.md) | Directions parked until Phase One produces a measured result |
-| [schemas/](schemas/) | Draft JSON Schemas for provenance and finding records |
-| [interfaces/](interfaces/) | Stubs for Observe, Exchange, Verify, Spawn, Interconnect |
+| [schemas/](schemas/) | Draft JSON Schemas for provenance, finding records, and the exchange envelope |
+| [interfaces/](interfaces/) | Stubs for Observe, Exchange, Verify, Spawn, Interconnect, and the MOS Sanctuary connector |
 | [phases/](phases/) | Phase One protocol and Phase Two skeleton |
 | [data/DATA_CARD.md](data/DATA_CARD.md) / [data/MODEL_LICENSES.md](data/MODEL_LICENSES.md) | Corpus A licenses (verified) and Phase One model licenses |
 | [docs/PROMOTION_POLICY.md](docs/PROMOTION_POLICY.md) | Occasional book-promotion spots (Phase Two surfaces only) |
@@ -73,6 +73,7 @@ These notes describe what is actually on disk or in public repos. They are not p
 - **Monstrum Truth Beacon** is a free, static, local-first claim ledger (public repo: [creatorscarz69/monstrum-truth-beacon](https://github.com/creatorscarz69/monstrum-truth-beacon); the live site has also been served from [creatorscarz69/truthbeacon](https://github.com/creatorscarz69/truthbeacon)). Claims are SHA-256 fingerprinted. Status labels are `UNRESOLVED`, `PROBABLE`, and `CERTAIN`. The in-app **SWARM** tab runs **local attestations only**; it is not a peer network and not an AI verifier. The project's own documentation states that `CERTAIN` is a local confidence label, never independent verification. Interconnect with this experiment is not implemented; a possible field mapping is flagged as TBD in the Phase One protocol and the Interconnect stub.
 - **Monstrum Integrity Swarm**, in the original proposal, is described as an existing *concept* that the Sanctuary Network would extend. The two-page summary records it as existing as a concept, not as a built multi-agent verification prototype. It must not be confused with Truth Beacon's local SWARM tab.
 - **Monstrum Twin / OpenTwin** is a separate privacy-first personal digital clone ([creatorscarz69/monstrum-twin](https://github.com/creatorscarz69/monstrum-twin)). Its ecosystem notes name TruthBeacon as related, not implemented there.
+- **Manifestation Operating System (MOS)** is a separate local-first Flutter / Riverpod / Drift app specified in a local specs folder (council, journal, goals, resonance score, experiment log, Integration Gateway). A Sanctuary connector is named in those specs; a live interconnect is not implemented. The proposed Sanctuary-side interface is [interfaces/mos-connector.md](interfaces/mos-connector.md). This is not a claim that a MOS product or a Sanctuary network endpoint is already running.
 - The files `Sanctuary_Network_Handoff_Specification.md` and `DISTRIBUTABLE_PROMPT.md` are referenced in a local handoff note and were **not found** in this workspace. They are not invented here.
 
 ## Placeholders still open

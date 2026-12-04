@@ -5,6 +5,20 @@ The academic rewrite of the original proposal is documented separately in [chang
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versioning follows [SemVer](https://semver.org/). Dates are in America/New_York.
 
+## [0.3.0] - 2026-12-04
+
+### Added
+
+- [interfaces/mos-connector.md](interfaces/mos-connector.md): proposed Sanctuary-side interface for the Manifestation Operating System (MOS) `SanctuaryConnector` / `ExternalNode` (`connect`, `disconnect`, `send`, `receive`).
+- [schemas/exchange-envelope.schema.json](schemas/exchange-envelope.schema.json): transport-agnostic message envelope (`id`, `type`, schema version, provenance, consent scope, timestamps, SHA-256 hash, environmental accounting).
+- ADR-0012 in [DECISIONS.md](DECISIONS.md) (proposed, 2026-12-04).
+
+### Notes
+
+- Defaults: nothing leaves a MOS device without explicit per-item consent; journal entries are private by default; resonance scores and council outputs are self-reflection only (`speculation_or_interpretation`), never diagnostic or ranking signals.
+- Transport, authentication, and a live Verify endpoint remain TBD. This does not start Phase Two construction (ADR-0004).
+- The MOS starter's `SanctuaryConnector` is an in-memory `StubNode` (no network, no protocol). The Dart sketch tells that stub how to carry the exchange envelope; this repository does not modify the MOS tree.
+
 ## [0.2.1] - 2026-12-04
 
 ### Changed

@@ -189,3 +189,23 @@ The finding is documented in [data/DATA_CARD.md](data/DATA_CARD.md). This projec
 
 **Consequences.** Optional book purchases are a form of “revenue from elsewhere” under ADR-0010. Implementation of the spots still waits on Phase Two surfaces; the purchase URLs are now recorded.
 
+---
+
+## ADR-0012 — Sanctuary-side interface for the MOS Sanctuary connector
+
+- **Date:** 2026-12-04
+- **Status:** proposed / pending owner approval
+
+**Context.** A separate owner app, the Manifestation Operating System (MOS), is specified as a local-first Flutter / Riverpod / Drift application with a 72-agent advisory council, a journal, goal tracking, a resonance score, an experiment log, and an Integration Gateway that includes a Sanctuary connector. The MOS architecture names a generic `ExternalNode` (`connect`, `disconnect`, `send`, `receive`). Specs used: `/workspace/manifestation-os-specs/` (`01-architecture.md`, `02-folder-structure.txt`, `03-riverpod-state.md`, `04-drift-repository.md`). The MOS starter at `/workspace/manifestation-os` includes an in-memory `SanctuaryConnector` (`lib/features/integrations/connectors/sanctuary_connector.dart`) that extends `StubNode`, implements `ExternalNode`, performs no network I/O, and assumes no protocol. `receive()` is already a `Stream<NodeMessage>` (`Map<String, Object?>`). The owner asked (via the Boris agent) that Sanctuary define its side of this interface. ADR-0004 already allows draft schemas and interface stubs to be designed now; it does not authorize starting Phase Two construction.
+
+**Decision.** Publish a proposed Sanctuary-side stub, [interfaces/mos-connector.md](interfaces/mos-connector.md), and a transport-agnostic envelope schema, [schemas/exchange-envelope.schema.json](schemas/exchange-envelope.schema.json), that:
+
+- Map MOS `connect` / `disconnect` to Interconnect (handshake, capabilities, teardown) and dispatch `send` / `receive` to Observe, Exchange, or Verify by envelope type. Spawn is not offered; requests for it are refused.
+- Require an envelope with `id`, `type`, schema version, compact provenance, consent scope, timestamps, SHA-256 content hash, and environmental accounting.
+- Default to nothing leaving the MOS device without explicit per-item consent; journal entries are private by default.
+- Treat resonance scores and council outputs as self-reflection only: if ever sent, they are `speculation_or_interpretation`, never diagnostic or ranking signals, and never Verify sources.
+- Require opt-out, consent revocation, and a `delete.request` that propagates to copies Sanctuary holds.
+- Leave transport, authentication, encryption in transit, retry schedules, and a live Verify endpoint as TBD. Do not invent a running Sanctuary or MOS network service.
+
+**Consequences.** A MOS connector stub can be written to match the envelope and the Dart sketch without waiting for a live Sanctuary server. No Phase Two prototype is started by this ADR. Findings exchanged later must still preserve uncertainty, minority views, consent, and environmental accounting. Implementation of a transport or a queue in either codebase is a later, separately approved step.
+
