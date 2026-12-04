@@ -1,0 +1,43 @@
+# What I changed and why
+
+The original proposal (about 290 lines) is thoughtful and honest about being pre-prototype. These changes are aimed at the specific reasons academic reviewers tend to put down an ambitious concept paper.
+
+| # | Weakness in the original | Change made | Where |
+|---|---|---|---|
+| 1 | **No single problem statement.** It opens with a vision ("self-evolving knowledge and intelligence ecosystem") instead of a problem a reviewer can recognize. | Opens with one concrete problem: LLMs misattribute sources and invent citations, with no open method that checks claims, records provenance, and reports energy cost. | Summary §1 |
+| 2 | **No falsifiable question.** The seven questions in §8 are broad "Can X…?" questions that no single study can settle. | Adds RQ1 with H1/H0, a numeric threshold (≥5 F1 points), a named benchmark type, and a statement that a negative result is still publishable. | Summary §2; Plan |
+| 3 | **Five research divisions launched at once.** This reads as unfocused and impossible to fund. | Narrows the first 90 days to one experiment (division A only). Divisions B–E become staged, conditional layers, each gated on evidence. | Summary §6; Plan "Out of scope" |
+| 4 | **Speculative biology mixed in with engineering.** Bioelectric signaling, neuroplasticity, and "other forms of information-processing intelligence" sat alongside software work. That costs credibility with CS and biology reviewers alike. | Separates *established* (bioelectric signaling in development and regeneration; neuroplasticity) from *hypothesis* (any bioelectric communication between biological and artificial intelligence). The topic moves to a labeled "Future directions (speculative)" note, kept out of the preprint's claims. | Summary §7 |
+| 5 | **Grand or vague language**: "self-evolving," "fundamentally more responsible relationship," "new forms of intelligence," "new scientific disciplines," "what becomes possible." | Replaced with operational terms (retriever, verifier, cross-checker, PROV graph, Wh per claim). The author's core principle (accountability to evidence; measure consequences) is kept in the closing invitation. | Whole summary |
+| 6 | **Unclear what exists.** Readers can't tell whether Monstrum, TruthBeacon, or any code is running. | Adds an explicit table: exists, not yet built, built in 90 days. Makes no performance or environmental claims before measurement. | Summary §3 |
+| 7 | **No evaluation metrics for the AI work.** PUE and WUE were listed, but nothing measured truth-seeking quality. | Adds provenance accuracy, contradiction-detection precision/recall/F1, calibration, inter-model agreement, PROV completeness, and energy/tokens per claim. PUE/WUE apply only to later hardware phases. | Summary §5; Plan success criteria |
+| 8 | **Vague ask to collaborators** ("intellectual participation"). | Lists concrete tasks by discipline, a time ask (30 minutes or a form), and credit through the CRediT taxonomy. | Summary §8; Feedback form Q9 |
+| 9 | **No related-work anchoring.** Never mentions existing fact-verification research or provenance standards, so reviewers may assume the author doesn't know them. | Anchors the method in existing work: FEVER, SciFact, W3C PROV, CodeCarbon. The contribution is framed as combining verification, provenance, and energy reporting. | Summary §4, §7 |
+| 10 | **Roadmap with no time frames or exit criteria.** | Adds a 13-week plan with weekly "done when" checks, pre-registration, a go/no-go rule in Week 13, risks and mitigations, and a $0–$300 budget. | 90-day plan |
+| 11 | **Governance discussed in the abstract only.** | Concrete defaults: Apache-2.0 for code, CC BY 4.0 for data and documentation, CONTRIBUTORS/CRediT, opt-in naming, public or licensed corpora only, FAIR data cards, an IRB check if a university joins. | Summary §9; Plan governance |
+| 12 | **Data-center ambition up front** (Phase V) invites skepticism about scale and cost. | Kept, but explicitly conditional ("only if measured evidence justifies"). It no longer appears in the first-phase pitch. | Summary §6 |
+| 13 | **Minor structure issues:** "E. Regenerative Division" and §3 repeat the same content; long single-sentence paragraphs. | Merged into a single environmental-measurement thread. The summary uses short sections with headings. | Summary |
+
+## What I deliberately kept
+- The author's voice in the opening problem and the closing invitation ("I am not asking anyone to agree…").
+- The ethical commitments: no centralized authority over knowledge, no harvesting of personal data, environmental accounting from day one.
+- The long-term vision, presented as staged research rather than dropped.
+
+## Placeholders Boris needs to fill in
+- Surname, contact email, and repository URL (marked `[ ]` in the summary).
+- Choice of the 2–3 specific models (depends on available hardware).
+- Confirm the SciFact license and terms before redistributing any part of it.
+
+---
+
+## 2026-12-04 (America/New_York) — home base v0.1.0
+
+Existing files above were not rewritten. The following were added alongside them, all marked proposed / pending owner approval:
+
+- `CHARTER.md`, `DECISIONS.md`, `CHANGELOG.md`, and a root `README.md` (the original starter README remains in `repo-starter/`).
+- Draft schemas in `schemas/` and interface stubs in `interfaces/`.
+- `phases/phase-1-source-verification.md` (aligned with the 90-day plan and pre-registration) and `phases/phase-2-accessible-sanctuary.md` (skeleton only).
+- Root working copies of LICENSE, PREREGISTRATION, CONTRIBUTING, CODE_OF_CONDUCT, FUTURE, and CONTRIBUTORS, with placeholders written as `[OWNER SURNAME TBD]`, `[CONTACT EMAIL TBD]`, and `[MODEL n TBD]`. The originals under `repo-starter/` are unchanged.
+- `.gitignore` so outreach target lists, the internal handoff note, and generated `.docx` files stay out of the public repository.
+
+Still missing and not invented: `Sanctuary_Network_Handoff_Specification.md` and `DISTRIBUTABLE_PROMPT.md`.

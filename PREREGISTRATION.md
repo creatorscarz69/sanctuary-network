@@ -1,0 +1,47 @@
+# Pre-registration: Cross-Model Source Verification (RQ1)
+
+**Author:** Boris [OWNER SURNAME TBD]  ·  **Date committed:** 2026-12-04 (America/New_York; first home-base commit)  ·  **Version:** 0.1 (draft)
+Commit this file before any test-split data is run. A fuller operational protocol, which must not override the hypotheses or analysis plan here, is in [`phases/phase-1-source-verification.md`](phases/phase-1-source-verification.md). Changes after that are logged at the bottom with a date and reason.
+
+## 1. Research question
+Does cross-checking by 2-3 language models from different families beat the best single model at identifying correct sources and flagging unsupported or contradicted claims, and at what energy cost per claim?
+
+## 2. Hypotheses
+- **H1:** The cross-checked pipeline improves contradiction-detection macro-F1 on Corpus A by at least 5 points over the best single model, with a 95% bootstrap confidence interval that excludes 0.
+- **H0:** The improvement is under 5 points or its confidence interval includes 0.
+- **Secondary (exploratory, not confirmatory):** the same comparison on Corpus B; energy per verified claim for each condition; inter-model error correlation.
+
+## 3. Data
+- **Corpus A:** SciFact, fixed subset of ~300 claims. Dev/test split and random seed recorded here before use: [seed], [split file hash].
+- **Corpus B:** ~100 historical claims, annotated by 2 annotators against public-domain primary sources; Cohen's kappa reported; disagreements adjudicated; ambiguous items labeled "contested" and analysed separately.
+- Only the dev split is used while building. The test split is run once, after the code is frozen (tag `v0.1-frozen`).
+
+## 4. Models and conditions
+- Models: [MODEL 1 TBD], [MODEL 2 TBD], [MODEL 3 TBD], each from a different family, with exact version and quantization recorded.
+- Conditions: (1) each single model as verifier; (2) majority vote; (3) Retriever, Verifier, Cross-checker pipeline.
+- Prompts are fixed and version-controlled; 3 seeds per condition.
+
+## 5. Metrics
+- Primary: macro-F1 over SUPPORTS / REFUTES / NOT ENOUGH INFO on Corpus A.
+- Also: precision and recall per label, provenance accuracy (correct source cited), share of verdicts with a complete schema-valid PROV chain (target 95% or more), energy (kWh) and estimated CO2e per claim.
+
+## 6. Analysis plan
+- 10,000-sample bootstrap over claims for confidence intervals.
+- Calibration of model confidence where available.
+- Hand-examined error taxonomy of at least 30 errors.
+- Results reported for every condition, whether or not H1 is supported.
+
+## 7. Known limitations stated in advance
+- Benchmark contamination (models may have seen SciFact in training); Corpus B is the less-contaminated check.
+- Small sample sizes; results are a first signal, not a general claim.
+- Energy figures depend on hardware and are estimates.
+
+## 8. Decision rule (Week 13)
+- H1 supported: extend to a third corpus and apply for compute credits or small grants.
+- H1 not supported: publish the negative result, analyse why, test one revised hypothesis.
+- Either way, no expansion to swarms, the language layer or infrastructure without a measured result.
+
+## Change log
+| Date | Change | Reason |
+|---|---|---|
+| 2026-12-04 | Working copy promoted to repo root; placeholders clarified; date committed filled; pointer added to the Phase One protocol. Hypotheses, metrics, and analysis plan unchanged. | Home-base v0.1.0. |

@@ -1,0 +1,523 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/creatorscarz69/sanctuary-network/schemas/provenance.schema.json",
+  "title": "Sanctuary Network Provenance Record",
+  "description": "Draft JSON Schema (v0.1.0, 2026-12-04) for a chain-of-custody / provenance record. Intended to be mappable later to W3C PROV-O (Entity\u2013Activity\u2013Agent) as JSON-LD or Turtle. This draft does not claim PROV-O completeness or a validated exporter. Status: proposed / pending owner approval.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "provenance_id",
+    "created_at",
+    "sources",
+    "chain_of_custody",
+    "verification",
+    "epistemic_class",
+    "consent",
+    "environmental_accounting"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.1.0",
+      "description": "Version of this schema, not of the finding it describes."
+    },
+    "provenance_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable identifier for this provenance record (URI or UUID)."
+    },
+    "finding_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Optional link to the finding record this provenance supports."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/source"
+      },
+      "description": "Sources actually retrieved or cited in this chain. An empty list is not allowed once a record is created; use a custody step noting that retrieval failed instead."
+    },
+    "chain_of_custody": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/custody_step"
+      }
+    },
+    "verification": {
+      "$ref": "#/$defs/verification"
+    },
+    "epistemic_class": {
+      "$ref": "#/$defs/epistemic_class",
+      "description": "HARD required field. Empirical measurement must not be stored in the same class as speculation or interpretation. If a record mixes both, split it into two records or mark the whole record speculation_or_interpretation and attach a measured sub-record."
+    },
+    "consent": {
+      "$ref": "#/$defs/consent"
+    },
+    "environmental_accounting": {
+      "$ref": "#/$defs/environmental_accounting"
+    },
+    "prov_export": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Reserved for a later W3C PROV-O serialization. Optional at v0.1.0; absence means 'not yet exported', not 'PROV-complete'.",
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "type": "string",
+          "enum": [
+            "json-ld",
+            "turtle",
+            "none"
+          ]
+        },
+        "serialization": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "validated": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "epistemic_class": {
+      "type": "string",
+      "enum": [
+        "empirical_measurement",
+        "speculation_or_interpretation"
+      ],
+      "description": "Hard separation required by the charter. There is no mixed or unspecified value."
+    },
+    "content_hash": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "algorithm",
+        "value"
+      ],
+      "properties": {
+        "algorithm": {
+          "type": "string",
+          "enum": [
+            "sha-256"
+          ],
+          "description": "v0.1.0 supports SHA-256 only, matching Truth Beacon's fingerprint practice. Other algorithms would need a schema revision."
+        },
+        "value": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$",
+          "description": "Hex digest."
+        },
+        "canonicalization": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "How the bytes were prepared before hashing (for example: utf-8, trimmed text, raw bytes). Required for reproducibility when known."
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "identity",
+        "retrieved_at",
+        "content_hash"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "identity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "display_name"
+          ],
+          "properties": {
+            "display_name": {
+              "type": "string"
+            },
+            "uri": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri"
+            },
+            "publisher": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "identifier_type": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Examples: doi, isbn, archive-id, corpus-id, local-path. Not a closed enum at v0.1.0."
+            },
+            "identifier_value": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "license": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "License or rights statement as recorded at retrieval time. Do not redistribute a corpus until its license is confirmed."
+            },
+            "accessed_locator": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Page, paragraph, character range, or other locator inside the work."
+            },
+            "archive_uri": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri",
+              "description": "Optional archived copy (for example a Wayback Machine snapshot). Presence of a URI is not a claim that the archive was verified."
+            }
+          }
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When this agent retrieved or accessed the source, not necessarily the source's own publication date."
+        },
+        "retrieval_method": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "How the source was obtained (for example: local file, https get, corpus loader, human provided)."
+        },
+        "content_hash": {
+          "$ref": "#/$defs/content_hash"
+        }
+      }
+    },
+    "custody_step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step_id",
+        "sequence",
+        "activity",
+        "agent",
+        "started_at"
+      ],
+      "properties": {
+        "step_id": {
+          "type": "string"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "activity": {
+          "type": "string",
+          "description": "What happened (for example: retrieve, hash, verify, cross_check, annotate, export). Maps later to a PROV Activity."
+        },
+        "agent": {
+          "$ref": "#/$defs/agent"
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ended_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "input_hashes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/content_hash"
+          }
+        },
+        "output_hash": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/content_hash"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "agent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "agent_id",
+        "agent_type"
+      ],
+      "properties": {
+        "agent_id": {
+          "type": "string"
+        },
+        "agent_type": {
+          "type": "string",
+          "enum": [
+            "human",
+            "software",
+            "organization",
+            "model"
+          ]
+        },
+        "display_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model_family": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "quantization": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prompt_hash": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/content_hash"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "role": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Experiment role when applicable: retriever, verifier, cross_checker, annotator, reviewer, other."
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "tier",
+        "verifier"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "not_started",
+            "in_progress",
+            "supports",
+            "refutes",
+            "not_enough_info",
+            "contested",
+            "error"
+          ],
+          "description": "Experiment verdict vocabulary aligned with SciFact-style labels (supports / refutes / not_enough_info) plus contested and process states. This is not the Truth Beacon local label set (unresolved / probable / certain)."
+        },
+        "tier": {
+          "type": "string",
+          "enum": [
+            "intake",
+            "single_model",
+            "majority_vote",
+            "cross_checked"
+          ],
+          "description": "Proportional verification tier used for this record. See phases/phase-1-source-verification.md. Additional tiers need a schema revision."
+        },
+        "verifier": {
+          "$ref": "#/$defs/agent"
+        },
+        "confidence": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "value"
+          ],
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "calibration_method": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "How confidence was produced or calibrated. Leave null when unknown; do not invent a calibration."
+            }
+          }
+        },
+        "label_note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Free-text caveat. Do not use this field to override epistemic_class or status."
+        }
+      }
+    },
+    "consent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "human_data_involved",
+        "consent_status",
+        "opt_out_available"
+      ],
+      "properties": {
+        "human_data_involved": {
+          "type": "boolean",
+          "description": "True when a person is the source of data, annotations, or identifiable participation in this record. Public-domain historical texts about people are not automatically 'human data' for this flag; current living participants are."
+        },
+        "consent_status": {
+          "type": "string",
+          "enum": [
+            "not_applicable",
+            "informed_consent_recorded",
+            "pending",
+            "opted_out",
+            "withdrawn"
+          ]
+        },
+        "opt_out_available": {
+          "type": "boolean",
+          "description": "Must be true whenever human_data_involved is true. Opt-out is a charter non-negotiable."
+        },
+        "opted_out_or_withdrawn_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "retention_or_deletion_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "environmental_accounting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "measured"
+      ],
+      "properties": {
+        "measured": {
+          "type": "boolean",
+          "description": "False means figures are missing or estimated without a run log, not that the cost was zero."
+        },
+        "method": {
+          "type": "string",
+          "description": "Instrument or procedure (for example: codecarbon, undocumented estimate, unmeasured). Record the tool name and version when known."
+        },
+        "method_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "energy_kwh_estimate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "co2e_kg_estimate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "duration_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "hardware_description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Energy and CO2e figures are estimates unless the method statement says otherwise. They depend on hardware."
+        }
+      }
+    }
+  }
+}

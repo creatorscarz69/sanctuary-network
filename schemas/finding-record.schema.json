@@ -1,0 +1,295 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/creatorscarz69/sanctuary-network/schemas/finding-record.schema.json",
+  "title": "Sanctuary Network Finding Record",
+  "description": "Draft JSON Schema (v0.1.0, 2026-12-04) for a finding or claim under investigation. Links to a provenance record. Status: proposed / pending owner approval. Does not assert that a finding is true.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "finding_id",
+    "claim_text",
+    "epistemic_class",
+    "verdict",
+    "provenance_id",
+    "contradictions",
+    "gaps",
+    "remaining_uncertainty",
+    "minority_views",
+    "consent",
+    "created_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.1.0"
+    },
+    "finding_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claim_text": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The claim being examined, in the form presented to verifiers."
+    },
+    "corpus": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "A",
+        "B",
+        null
+      ],
+      "description": "Phase One corpus label, when applicable."
+    },
+    "gold_label": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "supports",
+        "refutes",
+        "not_enough_info",
+        "contested",
+        null
+      ],
+      "description": "Human-annotated gold label when one exists. Must not be written by the model under test after the test split is frozen."
+    },
+    "epistemic_class": {
+      "type": "string",
+      "enum": [
+        "empirical_measurement",
+        "speculation_or_interpretation"
+      ],
+      "description": "HARD required field, same vocabulary as the provenance schema. A measured energy figure about a run is empirical_measurement; a reading of what a historical text 'means' is speculation_or_interpretation unless the record is only reporting a literal string match."
+    },
+    "verdict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "tier"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "not_started",
+            "in_progress",
+            "supports",
+            "refutes",
+            "not_enough_info",
+            "contested",
+            "error"
+          ]
+        },
+        "tier": {
+          "type": "string",
+          "enum": [
+            "intake",
+            "single_model",
+            "majority_vote",
+            "cross_checked"
+          ]
+        },
+        "condition": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Which experimental condition produced this verdict, when applicable."
+        },
+        "verifier": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "Copy or subset of the provenance verifier agent. Full chain lives in the provenance record."
+        },
+        "confidence": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "value"
+          ],
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "calibration_method": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "provenance_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Required link to a provenance record that holds sources, hashes, custody, and environmental accounting."
+    },
+    "cited_source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Source identifiers, from the linked provenance record, that this verdict actually relies on."
+    },
+    "contradictions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Documented contradictions. Use an empty array when none were found; do not omit the field to imply agreement."
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Missing evidence or unanswered sub-questions."
+    },
+    "remaining_uncertainty": {
+      "type": "string",
+      "description": "Honest residual uncertainty. Required even when the verdict is supports or refutes."
+    },
+    "minority_views": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Views that did not win a majority or cross-check. Empty array means none were recorded, not that dissent is forbidden. Do not force consensus."
+    },
+    "consent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "human_data_involved",
+        "consent_status",
+        "opt_out_available"
+      ],
+      "properties": {
+        "human_data_involved": {
+          "type": "boolean"
+        },
+        "consent_status": {
+          "type": "string",
+          "enum": [
+            "not_applicable",
+            "informed_consent_recorded",
+            "pending",
+            "opted_out",
+            "withdrawn"
+          ]
+        },
+        "opt_out_available": {
+          "type": "boolean"
+        },
+        "opted_out_or_withdrawn_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "retention_or_deletion_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "environmental_accounting_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Usually inherited from the linked provenance record. Optional pointer or note if a finding-level roll-up is stored elsewhere."
+    },
+    "truthbeacon_interop": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "OPTIONAL and TBD. If a finding is later exchanged with Monstrum Truth Beacon, these fields may carry TB's existing ledger fields. TB status labels are local confidence labels, not independent verification, and must not be treated as experiment verdicts.",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "hash": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "hashAlgorithm": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "SHA-256",
+            "sha-256"
+          ]
+        },
+        "local_status": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "unresolved",
+            "probable",
+            "certain"
+          ],
+          "description": "Truth Beacon local label only. Do not map experiment verdicts onto these values until an explicit, approved mapping exists."
+        },
+        "rounds": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "mapping_status": {
+          "type": "string",
+          "enum": [
+            "unmapped",
+            "proposed",
+            "approved"
+          ],
+          "default": "unmapped"
+        }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

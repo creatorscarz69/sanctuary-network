@@ -1,0 +1,21 @@
+# Internal working material — kept on the local workspace, not in the public repository.
+sanctuary-network-outreach-targets.csv
+sanctuary-network-outreach-targets.md
+handoff/SANCTUARY_NETWORK_HANDOFF.md
+
+# Generated binaries (the Markdown sources are the documents of record)
+*.docx
+
+# Local tooling
+.md2docx.py
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.pem
+*.key
+secrets/
+id_rsa
+id_ed25519
