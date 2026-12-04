@@ -63,7 +63,7 @@ A monetary rewards program is a commercial activity. That does **not**, on the o
 
 Occasional, clearly labeled promotional spots may appear on Phase Two Sanctuary app and site surfaces for *The Garden of Eve*, *A Scar Upon Creation*, and future Eternal Scars Saga books. The full rules are in [docs/PROMOTION_POLICY.md](../docs/PROMOTION_POLICY.md) (ADR-0011).
 
-In short: spots may appear in both the free and paid levels of the app (the owner’s “both tiers,” read that way and recorded there); they are never shown inside the research experiment or its outputs; they never gate or interrupt Seer progress, rewards, or aid; they are skippable or dismissible; they are never targeted using Seer data; purchases go through external Gumroad links only, with no in-app checkout. Links remain `[GUMROAD LINK: The Garden of Eve TBD]` and `[GUMROAD LINK: A Scar Upon Creation TBD]` until the owner supplies them. This keeps no Seer paywalls intact.
+In short: spots may appear in both the free and paid levels of the app (the owner’s “both tiers,” read that way and recorded there); they are never shown inside the research experiment or its outputs; they never gate or interrupt Seer progress, rewards, or aid; they are skippable or dismissible; they are never targeted using Seer data; purchases go through external Gumroad links only, with no in-app checkout. Purchase links (owner-supplied, checked 2026-12-04): *The Garden of Eve* — https://wolfscar5.gumroad.com/l/etogb (listed as “Garden of Eve”); *A Scar Upon Creation* — https://wolfscar5.gumroad.com/l/clhamu (listed as “A Scar Upon Creation... 33 degrees of Cipher”). This keeps no Seer paywalls intact.
 
 ## Open questions (Phase Two)
 
@@ -73,4 +73,3 @@ In short: spots may appear in both the free and paid levels of the app (the owne
 - Which Integrity Swarm agent roles, if any, are distinct from the Phase One code roles.
 - Approved field mapping to Truth Beacon.
 - How Seer rewards and community aid will work in practice (amounts and mechanics are unspecified), while keeping no Seer paywalls and respecting model-license limits.
-- Gumroad URLs for the two current manuscripts, when the owner has them.

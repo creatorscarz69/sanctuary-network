@@ -13,10 +13,10 @@ This policy describes occasional, clearly labeled promotional spots for the owne
 - *A Scar Upon Creation*
 - Future books in the Eternal Scars Saga, as they are written
 
-Purchase links (to be supplied by the owner; not invented here):
+Purchase links, supplied by the owner on 2026-12-04 and checked against the live Gumroad pages the same day (America/New_York):
 
-- *The Garden of Eve*: [GUMROAD LINK: The Garden of Eve TBD]
-- *A Scar Upon Creation*: [GUMROAD LINK: A Scar Upon Creation TBD]
+- *The Garden of Eve* (Gumroad listing title: “Garden of Eve”): https://wolfscar5.gumroad.com/l/etogb
+- *A Scar Upon Creation* (Gumroad listing title: “A Scar Upon Creation... 33 degrees of Cipher”): https://wolfscar5.gumroad.com/l/clhamu
 
 ---
 

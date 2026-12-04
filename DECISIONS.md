@@ -36,7 +36,7 @@ Dates are in America/New_York.
 
 Included, among other public files: the repo-starter documents promoted to the root (`README` is new; `LICENSE`, `PREREGISTRATION.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `FUTURE.md`, `CONTRIBUTORS.md` are working copies), the original `repo-starter/` pack preserved unchanged, the two-page summary, the 90-day plan, feedback-form questions, `changes.md`, `handoff/original-proposal.txt`, and the new charter, decision log, changelog, schemas, interfaces, and phase documents.
 
-**Placeholders remaining after later 2026-12-04 owner updates (see ADR-0007 through ADR-0011):** owner surname, quantization, hardware or API access, pre-registration seed and split-file hash, and Gumroad purchase links. Values are not invented. Contact email, the model trio, SciFact license verification, Seer rewards / no Seer paywalls, and the promotion policy were filled or decided in those later ADRs.
+**Placeholders remaining after later 2026-12-04 owner updates (see ADR-0007 through ADR-0011):** owner surname, quantization, hardware or API access, and pre-registration seed and split-file hash. Values are not invented. Contact email, the model trio, SciFact license verification, Seer rewards / no Seer paywalls, and the promotion policy were filled or decided in those later ADRs.
 
 **Consequences.** Anyone cloning the public repo will not receive the outreach list or the internal handoff note. Those files remain in the local workspace only.
 
@@ -176,7 +176,7 @@ The finding is documented in [data/DATA_CARD.md](data/DATA_CARD.md). This projec
 - **Date:** 2026-12-04
 - **Status:** accepted by the owner
 
-**Context.** The owner asked whether *The Garden of Eve*, *A Scar Upon Creation*, and later Eternal Scars Saga books could be promoted occasionally, in the manner of a clearly labeled commercial, with purchases via Gumroad rather than in-app checkout. The owner said this would apply to “both tiers” (original message: “both tears”). The owner also confirmed Gumroad links, to be provided later.
+**Context.** The owner asked whether *The Garden of Eve*, *A Scar Upon Creation*, and later Eternal Scars Saga books could be promoted occasionally, in the manner of a clearly labeled commercial, with purchases via Gumroad rather than in-app checkout. The owner said this would apply to “both tiers” (original message: “both tears”). The owner later provided the two Gumroad links, which were checked against the live listing pages on 2026-12-04.
 
 **Decision.** Adopt the policy in [docs/PROMOTION_POLICY.md](docs/PROMOTION_POLICY.md):
 
@@ -185,7 +185,7 @@ The finding is documented in [data/DATA_CARD.md](data/DATA_CARD.md). This projec
 - They are never shown inside the research experiment or its outputs. A conservative rule is used because SciFact’s official licenses allow commercial use with attribution, but Hugging Face currently tags the dataset CC BY-NC 2.0.
 - They never gate or interrupt Seer progress, rewards, or aid.
 - They are skippable or dismissible and are never targeted using Seer data.
-- Purchases go through **external Gumroad links only**; there is no in-app checkout. Links remain placeholders until the owner supplies them: `[GUMROAD LINK: The Garden of Eve TBD]`, `[GUMROAD LINK: A Scar Upon Creation TBD]`.
+- Purchases go through **external Gumroad links only**; there is no in-app checkout. Links (checked 2026-12-04): *The Garden of Eve* (listing title “Garden of Eve”) https://wolfscar5.gumroad.com/l/etogb ; *A Scar Upon Creation* (listing title “A Scar Upon Creation... 33 degrees of Cipher”) https://wolfscar5.gumroad.com/l/clhamu .
 
-**Consequences.** Optional book purchases are a form of “revenue from elsewhere” under ADR-0010. Implementation waits on Phase Two surfaces and on the actual Gumroad URLs.
+**Consequences.** Optional book purchases are a form of “revenue from elsewhere” under ADR-0010. Implementation of the spots still waits on Phase Two surfaces; the purchase URLs are now recorded.
 

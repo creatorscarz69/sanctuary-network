@@ -5,6 +5,12 @@ The academic rewrite of the original proposal is documented separately in [chang
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versioning follows [SemVer](https://semver.org/). Dates are in America/New_York.
 
+## [0.2.1] - 2026-12-04
+
+### Changed
+
+- Filled the two Gumroad purchase links in [docs/PROMOTION_POLICY.md](docs/PROMOTION_POLICY.md), the Phase Two document, and ADR-0011, from owner-supplied URLs checked against the live listings the same day.
+
 ## [0.2.0] - 2026-12-04
 
 Owner updates after v0.1.0. Contact email, the Phase One model trio, verified SciFact licenses, Seer rewards / no Seer paywalls, and a book-promotion policy. Documents remain pre-prototype; no experiment code or results.
