@@ -31,7 +31,7 @@ A negative result will be published. The Week 13 decision rule in the 90-day pla
 
 A **source** is a concrete, retrievable work against which a claim is checked: an abstract, article, or public-domain primary text, with identity, a retrieval time, and a hash of the bytes (or canonicalized text) actually used. In Phase One:
 
-- **Corpus A:** the passages provided by the chosen benchmark (recommended: SciFact, Wadden et al., 2020 — scientific claims paired with abstracts labeled SUPPORTS / REFUTES / not enough info). The benchmark's own pairing of claim to abstract is the source inventory for that corpus. License must be confirmed before any redistribution.
+- **Corpus A:** the passages provided by the chosen benchmark (SciFact, Wadden et al., 2020 — scientific claims paired with abstracts labeled SUPPORTS / REFUTES / not enough info). The benchmark's own pairing of claim to abstract is the source inventory for that corpus. Official licenses, checked 2026-12-04: claims and evidence annotations **CC BY 4.0**; abstracts **ODC-By 1.0**; upstream code **Apache-2.0**. See [data/DATA_CARD.md](../data/DATA_CARD.md). Redistribute only with the required attribution. The Hugging Face `cc-by-nc-2.0` tag is not treated as authoritative.
 - **Corpus B:** public-domain primary sources (the 90-day plan gives Library of Congress digital collections or Internet Archive texts as examples). Two annotators; agreement reported; disagreements adjudicated; ambiguous items labeled `contested` and analysed separately.
 
 A URL alone is not a complete source record until it has been retrieved, identified, and hashed (see [schemas/provenance.schema.json](../schemas/provenance.schema.json) and [interfaces/observe.md](../interfaces/observe.md)). A fingerprint match shows integrity of the text, not that the claim is true.
@@ -48,10 +48,10 @@ A finding is not a declaration of truth. Gold labels are human annotations used 
 
 | Element | Plan (from the 90-day plan / pre-registration) | Still open |
 |---|---|---|
-| Corpus A | Fixed subset of about 300 SciFact claims (recommended). Dev/test split and random seed recorded in the pre-registration **before** the test split is used. | Confirm SciFact license and terms; record `[seed]` and `[split file hash]`; confirm the exact subset size if 300 is not cleanly available. |
+| Corpus A | Fixed subset of about 300 SciFact claims. Dev/test split and random seed recorded in the pre-registration **before** the test split is used. Licenses: [data/DATA_CARD.md](../data/DATA_CARD.md). | Record `[SEED TBD]` and `[SPLIT FILE HASH TBD]`; confirm the exact subset size if 300 is not cleanly available. |
 | Corpus B | About 100 historical claims, newly hand-annotated against public-domain primary sources. Annotation guide in Week 6; first 50 claims that week; 100 finished by Week 8. | Source collection, annotator recruitment, and the annotation guide do not exist yet. |
 | Splits | Only the dev split is used while building. The test split is run once after the code is frozen (tag `v0.1-frozen`). | Exact split procedure to be committed with the seed. |
-| Models | 2–3 open-weight models from **different families**, run locally (for example through Ollama) or on free or academic credits. Optionally one hosted API model as a reference point. Exact versions and quantization recorded. Prompts fixed and version-controlled; 3 seeds per condition. | **[MODEL 1 TBD], [MODEL 2 TBD], [MODEL 3 TBD]** and the hardware they will run on. |
+| Models | Owner-selected trio (2026-12-04, ADR-0007): Retriever/Verifier **Qwen2.5-72B-Instruct** (Alibaba Qwen); Cross-checker **Mistral-Large-Instruct-2411** / Mistral-Large-2 (2411) (Mistral AI); single-model baseline **Llama-3.3-70B-Instruct** (Meta Llama). Run locally (for example through Ollama) or on free or academic credits. Prompts fixed and version-controlled; 3 seeds per condition. Licenses: [data/MODEL_LICENSES.md](../data/MODEL_LICENSES.md). | [QUANTIZATION TBD]; [HARDWARE / API ACCESS TBD]; experiment [SEED TBD]. |
 | Conditions | (1) each single model as verifier; (2) majority vote; (3) Retriever → Verifier → Cross-checker pipeline, with the cross-checker from a different model family. | Pipeline details below; no code yet. |
 
 Out of scope for these 90 days: recursive self-spawning swarms, the living-language layer, the bioelectric/biological research line, federated multi-institution nodes, and hardware or data-center work.
@@ -154,12 +154,12 @@ Additional protocol risks:
 
 ## 10. Open questions for Boris
 
-1. What surname and contact email should appear on the academic byline, Code of Conduct enforcement address, and summary? (Left as `[OWNER SURNAME TBD]` and `[CONTACT EMAIL TBD]`; not inferred from other accounts.)
-2. Which 2–3 models, versions, quantization, and hardware should be locked in the pre-registration?
+1. What surname should appear on the academic byline? (Still `[OWNER SURNAME TBD]`. Contact email is now scarzfrmgod@gmail.com.)
+2. What quantization, and which hardware or API access, should be used for the three selected models? ([QUANTIZATION TBD], [HARDWARE / API ACCESS TBD])
 3. Please confirm that the confirmatory metric is the pre-registration's contradiction-detection **macro-F1** on Corpus A, and how to treat the 90-day plan's slightly shorter wording.
-4. Who will confirm the SciFact license and terms before any subset is redistributed? Should we register the pre-registration on OSF in Week 1, or only commit it here?
+4. Should we register the pre-registration on OSF in Week 1, or only commit it here? The experiment `[SEED TBD]` and `[SPLIT FILE HASH TBD]` are still blank.
 5. Should Phase Two construction (Accessible Sanctuary prototype and Integrity Swarm agents) wait for the Week 13 evidence gate, as the 90-day plan says, or start in parallel, as the handoff mandate can be read to require? See [phase-2-accessible-sanctuary.md](phase-2-accessible-sanctuary.md) and ADR-0004.
 6. If a fuller handoff exists (`Sanctuary_Network_Handoff_Specification.md` or a standalone `DISTRIBUTABLE_PROMPT.md`), can it be added to the workspace? Those files were not found.
-7. Is the proposed public-repo exclusion list acceptable (outreach targets and the internal handoff note kept off GitHub)?
+7. Please note the SciFact license finding in [data/DATA_CARD.md](../data/DATA_CARD.md): the official GitHub `LICENSE.md` is CC BY 4.0 / ODC-By 1.0 / Apache-2.0 for code, not the Hugging Face `cc-by-nc-2.0` tag. Also note that Mistral-Large-Instruct-2411 is under the Mistral AI Research License (research / non-commercial unless a separate commercial license is obtained), which interacts with any later Seer monetary-rewards design.
 
 Items 1, 2, and 5 most affect whether Week 1 can be closed on schedule.

@@ -7,7 +7,7 @@ A distributed, environmentally accountable research and knowledge infrastructure
 **Status:** v0.1.0 draft / pre-prototype (2026-12-04, America/New_York). No experiment code or results yet. Governance documents and schemas are **proposed, pending owner approval**. A negative result of the first experiment will be published.
 
 **Author:** Boris [OWNER SURNAME TBD]  
-**Contact:** [CONTACT EMAIL TBD]  
+**Contact:** scarzfrmgod@gmail.com  
 **Repository:** https://github.com/creatorscarz69/sanctuary-network
 
 ---
@@ -20,11 +20,11 @@ Hypotheses, metrics, and the analysis plan are fixed in advance in [PREREGISTRAT
 
 ## What is in scope for Phase One
 
-- Corpus A: a fixed subset (~300 claims) of a public claim-verification benchmark (SciFact is recommended; license to be confirmed before redistribution).
+- Corpus A: a fixed subset (~300 claims) of SciFact. Official licenses (GitHub `LICENSE.md`, checked 2026-12-04): claims and annotations **CC BY 4.0**; abstracts **ODC-By 1.0**; upstream code **Apache-2.0**. See [data/DATA_CARD.md](data/DATA_CARD.md). A Hugging Face `cc-by-nc-2.0` tag is not treated as authoritative.
 - Corpus B: ~100 historical claims hand-annotated against public-domain primary sources.
 - Three conditions: each single model; majority vote; a cross-checked pipeline (Retriever, Verifier, Cross-checker from a different model family).
 - Every verdict exported as W3C PROV-O provenance (exporter not yet built); energy logged with CodeCarbon or a similar tool.
-- Models: [MODEL 1 TBD], [MODEL 2 TBD], [MODEL 3 TBD], each from a different family, with exact version and quantization to be recorded.
+- Models (owner-selected, 2026-12-04): Retriever/Verifier **Qwen2.5-72B-Instruct** (Alibaba Qwen); Cross-checker **Mistral-Large-Instruct-2411** (Mistral-Large-2, 2411); single-model baseline **Llama-3.3-70B-Instruct** (Meta Llama). Quantization and hardware/API access: [QUANTIZATION TBD], [HARDWARE / API ACCESS TBD]. Licenses: [data/MODEL_LICENSES.md](data/MODEL_LICENSES.md).
 
 ## Out of scope for Phase One
 
@@ -36,7 +36,7 @@ Recursive agent swarms, the living-language layer, biological/bioelectric resear
 
 | Path | Role |
 |---|---|
-| [CHARTER.md](CHARTER.md) | Core principle, eight non-negotiables, open-critique clause, handoff success criteria |
+| [CHARTER.md](CHARTER.md) | Core principle, non-negotiables (including no Seer paywalls), open-critique clause, handoff success criteria |
 | [DECISIONS.md](DECISIONS.md) | Dated decision log (all entries pending owner approval) |
 | [CHANGELOG.md](CHANGELOG.md) | Version history of this home base |
 | [PREREGISTRATION.md](PREREGISTRATION.md) | Locked RQ1 design |
@@ -46,6 +46,8 @@ Recursive agent swarms, the living-language layer, biological/bioelectric resear
 | [schemas/](schemas/) | Draft JSON Schemas for provenance and finding records |
 | [interfaces/](interfaces/) | Stubs for Observe, Exchange, Verify, Spawn, Interconnect |
 | [phases/](phases/) | Phase One protocol and Phase Two skeleton |
+| [data/DATA_CARD.md](data/DATA_CARD.md) / [data/MODEL_LICENSES.md](data/MODEL_LICENSES.md) | Corpus A licenses (verified) and Phase One model licenses |
+| [docs/PROMOTION_POLICY.md](docs/PROMOTION_POLICY.md) | Occasional book-promotion spots (Phase Two surfaces only) |
 | [sanctuary-network-two-page-summary.md](sanctuary-network-two-page-summary.md) | Two-page research summary for reviewers |
 | [sanctuary-network-90-day-plan.md](sanctuary-network-90-day-plan.md) | 13-week plan |
 | [sanctuary-network-feedback-form-questions.md](sanctuary-network-feedback-form-questions.md) | Reviewer feedback form (form link not yet live) |
@@ -60,7 +62,7 @@ Documentation, annotations, and data we create are intended for CC BY 4.0, where
 Critique is the most useful contribution right now. See [CONTRIBUTING.md](CONTRIBUTING.md). A feedback form will be linked here once it is published (questions are already in the form-questions file). Naming and acknowledgment are opt-in.
 
 Feedback form: [link to be added]  
-Contact: [CONTACT EMAIL TBD]
+Contact: scarzfrmgod@gmail.com
 
 ---
 
@@ -76,11 +78,10 @@ These notes describe what is actually on disk or in public repos. They are not p
 ## Placeholders still open
 
 - Owner surname (academic byline)
-- Contact email (also needed for Code of Conduct enforcement)
-- The 2–3 specific models, versions, and quantization
-- SciFact license confirmation before any redistribution
+- Quantization and hardware or API access for the three selected models
 - Pre-registration random seed and split-file hash
 - Feedback-form URL and (optional) OSF pre-registration
+- Whether Phase Two construction waits for the Week 13 evidence gate or starts in parallel
 
 ## Licenses
 

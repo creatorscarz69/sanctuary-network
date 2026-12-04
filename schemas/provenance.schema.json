@@ -195,7 +195,7 @@
                 "string",
                 "null"
               ],
-              "description": "License or rights statement as recorded at retrieval time. Do not redistribute a corpus until its license is confirmed."
+              "description": "License or rights statement as recorded at retrieval time. Follow the project data card for known corpora (for SciFact, see data/DATA_CARD.md)."
             },
             "accessed_locator": {
               "type": [

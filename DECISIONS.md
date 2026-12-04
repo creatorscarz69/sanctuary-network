@@ -36,7 +36,7 @@ Dates are in America/New_York.
 
 Included, among other public files: the repo-starter documents promoted to the root (`README` is new; `LICENSE`, `PREREGISTRATION.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `FUTURE.md`, `CONTRIBUTORS.md` are working copies), the original `repo-starter/` pack preserved unchanged, the two-page summary, the 90-day plan, feedback-form questions, `changes.md`, `handoff/original-proposal.txt`, and the new charter, decision log, changelog, schemas, interfaces, and phase documents.
 
-**Placeholders** (surname, contact email, model names, SciFact license confirmation, some seeds/hashes) stay visibly marked as TBD. Values are not invented.
+**Placeholders remaining after later 2026-12-04 owner updates (see ADR-0007 through ADR-0011):** owner surname, quantization, hardware or API access, pre-registration seed and split-file hash, and Gumroad purchase links. Values are not invented. Contact email, the model trio, SciFact license verification, Seer rewards / no Seer paywalls, and the promotion policy were filled or decided in those later ADRs.
 
 **Consequences.** Anyone cloning the public repo will not receive the outreach list or the internal handoff note. Those files remain in the local workspace only.
 
@@ -100,3 +100,92 @@ Included, among other public files: the repo-starter documents promoted to the r
 **Decision.** Publish JSON Schema drafts (`schemas/provenance.schema.json`, `schemas/finding-record.schema.json`) that can be mapped to PROV-O Entity–Activity–Agent later. An optional `prov_export` field is reserved. Completeness of a PROV-O mapping is **not** claimed at v0.1.0.
 
 **Consequences.** A later ADR will be needed once a concrete JSON-LD or Turtle exporter exists and is validated.
+
+---
+
+## ADR-0007 — Phase One model trio
+
+- **Date:** 2026-12-04
+- **Status:** accepted by the owner
+
+**Context.** The pre-registration required 2–3 models from different families. The owner selected the trio.
+
+**Decision.**
+
+| Role | Model | Family | Hugging Face |
+|---|---|---|---|
+| Retriever / Verifier | Qwen2.5-72B-Instruct | Alibaba Qwen | https://huggingface.co/Qwen/Qwen2.5-72B-Instruct |
+| Cross-checker | Mistral-Large-Instruct-2411 (Mistral-Large-2, 2411) | Mistral AI | https://huggingface.co/mistralai/Mistral-Large-Instruct-2411 |
+| Single-model baseline | Llama-3.3-70B-Instruct | Meta Llama | https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct |
+
+Quantization, hardware or API access, and the experiment random seed remain **[QUANTIZATION TBD]**, **[HARDWARE / API ACCESS TBD]**, and **[SEED TBD]**. License notes, checked against primary sources the same day, are in [data/MODEL_LICENSES.md](data/MODEL_LICENSES.md). In particular, Mistral-Large-Instruct-2411 is under the Mistral AI Research License (research / non-commercial use unless a separate commercial license is obtained).
+
+**Consequences.** The pre-registration model slots are filled. A commercial Seer-rewards or app-revenue design must not rely on commercial use of the Mistral research-licensed model or its outputs.
+
+---
+
+## ADR-0008 — SciFact (Corpus A) licenses, verified
+
+- **Date:** 2026-12-04
+- **Status:** accepted as a verification finding (primary sources checked 2026-12-04)
+
+**Context.** Earlier notes disagreed: one said SciFact was CC BY-NC 2.0 (non-commercial); another pointed at Apache-2.0. The 90-day plan and v0.1.0 documents left the license unconfirmed.
+
+**Decision.** Treat the dataset authors’ GitHub file as authoritative: https://github.com/allenai/scifact/blob/master/LICENSE.md (fetched 2026-12-04).
+
+- Claims and evidence annotations (`claims_*.jsonl`): **CC BY 4.0**
+- Corpus abstracts (`corpus.jsonl`, from S2ORC): **ODC-By 1.0** (permits commercial use with attribution)
+- Upstream repository code: **Apache License 2.0**
+
+The Hugging Face dataset card for `allenai/scifact` lists `license: cc-by-nc-2.0` in YAML, but its own “Licensing Information” section links to the GitHub `LICENSE.md`. The `cc-by-nc-2.0` tag is recorded as an inconsistency, not as a replacement for the official file. The paper (Wadden et al., EMNLP 2020) states that data and code are publicly available at that repository and does not state a conflicting formal data-statement license.
+
+The finding is documented in [data/DATA_CARD.md](data/DATA_CARD.md). This project’s code stays Apache-2.0; Corpus A keeps its upstream licenses. Required attribution is the Wadden et al. 2020 EMNLP citation.
+
+**Consequences.** Official data licenses do not, on their face, forbid commercial use with attribution. Because of the Hugging Face metadata discrepancy, promotional spots and other commercial surfaces are still kept out of the research experiment and its outputs (ADR-0011). The tighter commercial constraint in Phase One is the Mistral research license (ADR-0007), not SciFact’s official `LICENSE.md`.
+
+---
+
+## ADR-0009 — Public contact email
+
+- **Date:** 2026-12-04
+- **Status:** accepted by the owner
+
+**Context.** The Code of Conduct, README, and related documents needed a contact address. The owner supplied one and asked that it be used, including as the CoC enforcement contact.
+
+**Decision.** Use **scarzfrmgod@gmail.com** everywhere a contact email was reserved. The academic surname remains **[OWNER SURNAME TBD]**.
+
+**Consequences.** The address is in the public repository and will attract unsolicited mail.
+
+---
+
+## ADR-0010 — Seer rewards program and no Seer paywalls
+
+- **Date:** 2026-12-04
+- **Status:** accepted by the owner
+
+**Context.** The owner corrected planning language: the program is the **Seer rewards program**, not “witness” rewards. Seers are perceptual outliers moving through the self-help matrix, earning monetary rewards and community aid options, graduated as they progress. The owner also directed: **no Seer paywalls**. A workspace search found no “witness rewards” text in the existing Sanctuary Network documents (only in later planning notes).
+
+**Decision.** Add the Seer rewards program to the Phase Two document as an owner-defined concept, without inventing amounts or mechanics. Add “No Seer paywalls” as charter non-negotiable 9: Seers never pay to enter, to progress through the self-help matrix, or to receive rewards or community aid; any revenue must come from elsewhere. Access, progress, and aid must not be gated behind payment, premiums, or subscriptions.
+
+**Consequences.** Monetary rewards are compatible with the charter only if they are not funded by charging Seers and only if model-license limits (especially MRL-0.1 on the Phase One cross-checker) are respected. ADR-0011 is one permitted revenue path that does not charge Seers.
+
+---
+
+## ADR-0011 — Occasional promotional spots for the owner's manuscripts
+
+- **Date:** 2026-12-04
+- **Status:** accepted by the owner
+
+**Context.** The owner asked whether *The Garden of Eve*, *A Scar Upon Creation*, and later Eternal Scars Saga books could be promoted occasionally, in the manner of a clearly labeled commercial, with purchases via Gumroad rather than in-app checkout. The owner said this would apply to “both tiers” (original message: “both tears”). The owner also confirmed Gumroad links, to be provided later.
+
+**Decision.** Adopt the policy in [docs/PROMOTION_POLICY.md](docs/PROMOTION_POLICY.md):
+
+- Occasional, clearly labeled promotional spots for *The Garden of Eve*, *A Scar Upon Creation*, and future Eternal Scars Saga books.
+- They may appear in **both tiers**, read here as the **free and paid levels of the app** (not as Phase One and Phase Two). That reading is recorded because it was not spelled out further. It does not authorize a Seer paywall: paid app levels, if any, must not be required for Seer entry, matrix progress, rewards, or aid.
+- They are never shown inside the research experiment or its outputs. A conservative rule is used because SciFact’s official licenses allow commercial use with attribution, but Hugging Face currently tags the dataset CC BY-NC 2.0.
+- They never gate or interrupt Seer progress, rewards, or aid.
+- They are skippable or dismissible and are never targeted using Seer data.
+- Purchases go through **external Gumroad links only**; there is no in-app checkout. Links remain placeholders until the owner supplies them: `[GUMROAD LINK: The Garden of Eve TBD]`, `[GUMROAD LINK: A Scar Upon Creation TBD]`.
+
+**Consequences.** Optional book purchases are a form of “revenue from elsewhere” under ADR-0010. Implementation waits on Phase Two surfaces and on the actual Gumroad URLs.
+

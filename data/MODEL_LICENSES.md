@@ -1,0 +1,53 @@
+# Model licenses (Phase One trio)
+
+**Status:** owner selected the three models on 2026-12-04 (ADR-0007, accepted). License notes below were checked against primary sources the same day (America/New_York).  
+**Still TBD:** quantization, hardware or API access, and the experiment random seed. Those were not specified by the owner and are not invented here.
+
+These notes are factual summaries of published license texts. They are not legal advice. Read the linked agreements before redistributing weights or using outputs in a commercial setting.
+
+---
+
+## Retriever / Verifier — Qwen2.5-72B-Instruct (Alibaba Qwen)
+
+- Hugging Face: https://huggingface.co/Qwen/Qwen2.5-72B-Instruct  
+- License file: https://huggingface.co/Qwen/Qwen2.5-72B-Instruct/blob/main/LICENSE  
+- Agreement: **Qwen LICENSE AGREEMENT**, release date September 19, 2024.
+
+The agreement grants a non-exclusive, worldwide, non-transferable, royalty-free limited license to use, reproduce, distribute, copy, create derivative works of, and modify the materials, subject to its terms (attribution and notice requirements on redistribution; “Built with Qwen” / “Improved using Qwen” if the materials or their outputs are used to create, train, fine-tune, or improve a distributed AI model).
+
+**Commercial use:** permitted under this agreement, with a scale restriction: if you are commercially using the materials and the product or service has more than 100 million monthly active users, you must request a license from Alibaba Cloud and cannot exercise the agreement’s rights without that express authorization (section 4 of the agreement, as fetched 2026-12-04).
+
+---
+
+## Cross-checker — Mistral-Large-2 (2411) / Mistral-Large-Instruct-2411 (Mistral AI)
+
+- Hugging Face: https://huggingface.co/mistralai/Mistral-Large-Instruct-2411  
+- License name on the model card: `mrl`, license link: https://mistral.ai/licenses/MRL-0.1.md  
+- Agreement: **Mistral AI Research License** (MRL-0.1).
+
+The model card states that the Mistral Research License “Allows usage and modification for non-commercial usages.”
+
+The license text limits use of the Mistral Model, Derivatives, and Outputs to **Research Purposes**. In MRL-0.1, “Research Purposes” means use that is solely for (a) personal, scientific or academic research, and (b) for non-profit and non-commercial purposes, and not directly or indirectly connected to any commercial activities or business operations. Use outside that scope requires a separate license from Mistral AI (https://mistral.ai/contact/).
+
+**This is the strictest commercial restriction in the Phase One trio.** Running the pre-registered research experiment is consistent with “scientific or academic research.” Using this model, its derivatives, or its outputs to operate a paid product, or to generate or fund monetary rewards as a commercial activity, is **not** authorized by MRL-0.1 unless Mistral grants a commercial license. This interacts with any later Seer rewards or “revenue supports sustainability” design: those must not rely on commercial use of this model or its outputs under the research license. That constraint is separate from the owner rule of no Seer paywalls.
+
+---
+
+## Single-model baseline — Llama-3.3-70B-Instruct (Meta Llama)
+
+- Hugging Face: https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct  
+- License also published at: https://github.com/meta-llama/llama-models/blob/main/models/llama3_3/LICENSE  
+- Agreement: **Llama 3.3 Community License Agreement**, version release date December 6, 2024.  
+- Acceptable Use Policy (incorporated by reference): https://www.llama.com/llama3_3/use-policy
+
+The agreement grants a non-exclusive, worldwide, non-transferable, royalty-free limited license to use, reproduce, distribute, copy, create derivative works of, and modify the Llama Materials, subject to its terms (provide the agreement on redistribution; prominently display “Built with Llama”; if using the materials or their outputs to create, train, fine-tune, or improve a distributed AI model, include “Llama” at the beginning of that model’s name; retain the specified Notice attribution; comply with the Acceptable Use Policy).
+
+**Commercial use:** permitted under this agreement, with a scale restriction: if, on the Llama 3.3 version release date, the monthly active users of the products or services made available by or for the licensee or its affiliates is greater than 700 million monthly active users in the preceding calendar month, a separate license must be requested from Meta (section 2 of the agreement, as fetched 2026-12-04).
+
+---
+
+## Experiment implications
+
+- The three models are from different families, as required by the pre-registration.
+- Phase One, as a bounded research experiment, should be describable as research use. Do not start commercial packaging of this pipeline while the cross-checker remains Mistral-Large-Instruct-2411 under MRL-0.1, unless a Mistral commercial license is in hand.
+- Hosted-API use, if chosen later, may be under a provider’s own terms in addition to these weight licenses. That path is [HARDWARE / API ACCESS TBD].

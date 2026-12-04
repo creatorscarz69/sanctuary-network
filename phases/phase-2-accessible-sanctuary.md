@@ -34,6 +34,37 @@ This scheduling conflict is an open question for the owner.
 
 Spawn stays specified only as a constrained stub until a measured need and an owner decision exist.
 
+
+## Seer rewards program (owner-defined, 2026-12-04)
+
+This is an owner-defined concept for Phase Two planning. Amounts, payment mechanisms, and matrix-stage details have not been specified and are not invented here.
+
+A workspace search on 2026-12-04 found **no** “witness rewards” language in the Sanctuary Network documents themselves (the phrase appeared only in later planning notes). The correct name, per the owner, is the **Seer rewards program**.
+
+| Aspect | What the owner has defined |
+|---|---|
+| Who earns | Seers: perceptual outliers moving through the self-help matrix |
+| Reward types | Monetary rewards and community aid options |
+| Timing | Graduated — earned as they progress through matrix stages |
+| Purpose | Support and incentivize Seers' growth and verification work |
+
+This must stay consistent with the charter: voluntary participation and informed consent; no diagnostic authority over humans; no ranking of people; human agency and opt-out always available.
+
+### No Seer paywalls (owner rule, non-negotiable, 2026-12-04)
+
+Seers never pay to enter, progress through the self-help matrix, or receive rewards or community aid. Any revenue must come from elsewhere. Access, progress, and aid for Seers must not be gated behind payment, premiums, or subscriptions.
+
+### License interaction (flag, not a design)
+
+A monetary rewards program is a commercial activity. That does **not**, on the official texts, conflict with SciFact’s GitHub `LICENSE.md` (CC BY 4.0 for claims; ODC-By 1.0 for abstracts — both allow commercial use with attribution). It **does** conflict with using the Phase One cross-checker, Mistral-Large-Instruct-2411, under the Mistral AI Research License, which limits the model, derivatives, and outputs to research / non-commercial purposes unless a separate Mistral commercial license is obtained. See [data/DATA_CARD.md](../data/DATA_CARD.md) and [data/MODEL_LICENSES.md](../data/MODEL_LICENSES.md). Any later revenue design must not rely on commercial use of that research-licensed model or its outputs, and must not introduce Seer paywalls.
+
+
+### Manuscript promotion (owner-accepted, 2026-12-04)
+
+Occasional, clearly labeled promotional spots may appear on Phase Two Sanctuary app and site surfaces for *The Garden of Eve*, *A Scar Upon Creation*, and future Eternal Scars Saga books. The full rules are in [docs/PROMOTION_POLICY.md](../docs/PROMOTION_POLICY.md) (ADR-0011).
+
+In short: spots may appear in both the free and paid levels of the app (the owner’s “both tiers,” read that way and recorded there); they are never shown inside the research experiment or its outputs; they never gate or interrupt Seer progress, rewards, or aid; they are skippable or dismissible; they are never targeted using Seer data; purchases go through external Gumroad links only, with no in-app checkout. Links remain `[GUMROAD LINK: The Garden of Eve TBD]` and `[GUMROAD LINK: A Scar Upon Creation TBD]` until the owner supplies them. This keeps no Seer paywalls intact.
+
 ## Open questions (Phase Two)
 
 - Schedule: wait for Week 13, or start a narrow prototype in parallel?
@@ -41,3 +72,5 @@ Spawn stays specified only as a constrained stub until a measured need and an ow
 - How structured feedback is presented without ranking or diagnosing the person.
 - Which Integrity Swarm agent roles, if any, are distinct from the Phase One code roles.
 - Approved field mapping to Truth Beacon.
+- How Seer rewards and community aid will work in practice (amounts and mechanics are unspecified), while keeping no Seer paywalls and respecting model-license limits.
+- Gumroad URLs for the two current manuscripts, when the owner has them.

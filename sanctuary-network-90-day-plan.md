@@ -12,9 +12,9 @@
 ## Scope of the first experiment
 | Element | Choice |
 |---|---|
-| Corpus A (science) | A public claim-verification benchmark with gold labels. Recommended: **SciFact** (Wadden et al., 2020): scientific claims paired with abstracts labeled SUPPORTS / REFUTES / not enough info. Use a fixed subset of about 300 claims. Confirm the license before redistributing anything. |
+| Corpus A (science) | A public claim-verification benchmark with gold labels. Recommended: **SciFact** (Wadden et al., 2020): scientific claims paired with abstracts labeled SUPPORTS / REFUTES / not enough info. Use a fixed subset of about 300 claims. Licenses were checked on 2026-12-04 and are documented in `data/DATA_CARD.md` (claims/annotations CC BY 4.0; abstracts ODC-By 1.0; upstream code Apache-2.0). The Hugging Face `cc-by-nc-2.0` tag is inconsistent with the official GitHub `LICENSE.md` and is not treated as authoritative. |
 | Corpus B (history) | About 100 claims hand-annotated against public-domain primary sources (e.g., Library of Congress digital collections or Internet Archive texts). Two annotators, with inter-annotator agreement reported. |
-| Models | 2–3 open-weight models from **different families**, run locally (e.g., through Ollama) or on free or academic credits. Optionally one hosted API model as a reference point. Record exact model versions and quantization. |
+| Models | Owner-selected trio (2026-12-04): Retriever/Verifier **Qwen2.5-72B-Instruct** (Alibaba Qwen); Cross-checker **Mistral-Large-Instruct-2411** / Mistral-Large-2 (2411) (Mistral AI); single-model baseline **Llama-3.3-70B-Instruct** (Meta Llama). Run locally (e.g., through Ollama) or on free or academic credits; optionally one hosted API model as a reference point. Quantization and hardware/API access are still TBD. Licenses: `data/MODEL_LICENSES.md` (the Mistral weights are under the Mistral AI Research License, research/non-commercial unless a separate commercial license is obtained). |
 | Agents | Retriever → Verifier → Cross-checker (a different model), with fixed prompts kept under version control. |
 | Conditions | (1) each single model; (2) majority vote; (3) cross-checked pipeline. |
 | Provenance | Each run is exported as a W3C PROV-O graph (JSON-LD or Turtle). |

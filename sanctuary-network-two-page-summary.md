@@ -52,7 +52,7 @@ The broader proposal imagines a federated research network: agent swarms that ca
 - **Time asked:** a 30-minute review, the feedback form, or optional co-authorship. Every contribution is credited using the CRediT contributor taxonomy.
 
 ### 9. Governance basics
-Code under Apache-2.0; documentation and data under CC BY 4.0 where source licenses permit. Only public, properly licensed corpora are used. No personal data is collected beyond what reviewers choose to give on the feedback form. All contributions are attributed. Results are published openly, including negative ones.
+Code under Apache-2.0; documentation and data under CC BY 4.0 where source licenses permit. Corpus A (SciFact) keeps its upstream licenses, documented in [`data/DATA_CARD.md`](data/DATA_CARD.md). Only public, properly licensed corpora are used. No personal data is collected beyond what reviewers choose to give on the feedback form. All contributions are attributed. Results are published openly, including negative ones.
 
 ### 10. The invitation
-I am not asking anyone to agree with the full vision. I am asking for help testing its first, smallest claim honestly. If cross-model verification with transparent provenance does not beat a single model at a reasonable energy cost, we will publish that and change course. Contact: [email / repository link to be added].
+I am not asking anyone to agree with the full vision. I am asking for help testing its first, smallest claim honestly. If cross-model verification with transparent provenance does not beat a single model at a reasonable energy cost, we will publish that and change course. Contact: scarzfrmgod@gmail.com · https://github.com/creatorscarz69/sanctuary-network.

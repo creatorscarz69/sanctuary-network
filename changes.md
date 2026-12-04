@@ -41,3 +41,15 @@ Existing files above were not rewritten. The following were added alongside them
 - `.gitignore` so outreach target lists, the internal handoff note, and generated `.docx` files stay out of the public repository.
 
 Still missing and not invented: `Sanctuary_Network_Handoff_Specification.md` and `DISTRIBUTABLE_PROMPT.md`.
+
+---
+
+## 2026-12-04 (America/New_York) — v0.2.0 owner updates
+
+Existing historical sections above were not rewritten. This batch records owner decisions and a primary-source license check:
+
+- Contact email: `scarzfrmgod@gmail.com` (including Code of Conduct enforcement). Surname remains `[OWNER SURNAME TBD]`.
+- SciFact / Corpus A: official GitHub `LICENSE.md` is CC BY 4.0 (claims/annotations), ODC-By 1.0 (abstracts), Apache-2.0 (upstream code) — not a single CC BY-NC 2.0 or Apache-2.0 data license. The Hugging Face `cc-by-nc-2.0` tag is documented as a discrepancy. See `data/DATA_CARD.md`.
+- Model trio (accepted): Qwen2.5-72B-Instruct (retriever/verifier), Mistral-Large-Instruct-2411 (cross-checker), Llama-3.3-70B-Instruct (baseline). Quantization, hardware/API access, and seed remain TBD. See `data/MODEL_LICENSES.md`.
+- Seer rewards program added to the Phase Two document (no “witness rewards” text was present in the existing Sanctuary Network files). **No Seer paywalls** added as charter non-negotiable 9.
+- Promotion policy (`docs/PROMOTION_POLICY.md`): occasional labeled spots for *The Garden of Eve*, *A Scar Upon Creation*, and future Eternal Scars Saga books, on both free and paid app levels, never in the research experiment or its outputs, never gating Seer progress, skippable, not targeted with Seer data, Gumroad links only (placeholders until the owner supplies URLs).

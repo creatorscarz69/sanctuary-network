@@ -24,7 +24,7 @@ Observe is how an agent or module retrieves a source, records what was seen, and
 
 ## Governance constraints
 
-- Public or openly licensed sources only, until a later approved exception exists. SciFact must not be redistributed until its license is confirmed.
+- Public or openly licensed sources only, until a later approved exception exists. SciFact redistribution must follow [data/DATA_CARD.md](../data/DATA_CARD.md) (official licenses: CC BY 4.0 for claims and annotations, ODC-By 1.0 for abstracts, Apache-2.0 for upstream code; not a single CC BY-NC 2.0 or Apache-2.0 data license).
 - No collection of personal data beyond what a participant has consented to provide.
 - Observe must not label a person or issue a diagnostic.
 - Hash mismatches are recorded; they are evidence about integrity of bits, not about truth of a claim (this matches Truth Beacon's own fingerprint disclaimer).

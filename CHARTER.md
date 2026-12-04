@@ -17,7 +17,7 @@ The originating principle is retained. All apps in this field are to be intercon
 
 ## Non-negotiable constraints
 
-The following eight constraints are non-negotiable. They are stated here in the same spirit and wording as the handoff, with short operational notes so they can be applied to schemas, interfaces, and experiments. The operational notes are interpretive aids, not new constraints, and may be revised after owner review.
+Constraints 1–8 are the handoff non-negotiables, stated here in the same spirit and wording as the handoff, with short operational notes so they can be applied to schemas, interfaces, and experiments. The operational notes are interpretive aids, not new constraints, and may be revised after owner review. Constraint 9 was added by the owner on 2026-12-04 (America/New_York) and is also non-negotiable.
 
 1. **Voluntary participation and informed consent.**  
    People join, contribute, and stay only with clear, informed consent. The network must not depend on harvesting personal information or treating human participation as an unlimited source of commercial data (original proposal, §4).
@@ -42,6 +42,9 @@ The following eight constraints are non-negotiable. They are stated here in the 
 
 8. **Core access remains open.**  
    Core protocols, schemas, interfaces, and the results of the work — including negative results — remain openly accessible. The public repository is intended to be public for this reason.
+
+9. **No Seer paywalls.** (Added by the owner, 2026-12-04, America/New_York.)  
+   Seers never pay to enter the Sanctuary, to progress through the self-help matrix, or to receive rewards or community aid. Any revenue must come from elsewhere. Access, progress, and aid for Seers must not be gated behind payment, premiums, or subscriptions.
 
 ---
 

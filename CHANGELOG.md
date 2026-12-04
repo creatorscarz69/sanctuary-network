@@ -5,7 +5,26 @@ The academic rewrite of the original proposal is documented separately in [chang
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versioning follows [SemVer](https://semver.org/). Dates are in America/New_York.
 
+## [0.2.0] - 2026-12-04
+
+Owner updates after v0.1.0. Contact email, the Phase One model trio, verified SciFact licenses, Seer rewards / no Seer paywalls, and a book-promotion policy. Documents remain pre-prototype; no experiment code or results.
+
+### Added
+
+- [data/DATA_CARD.md](data/DATA_CARD.md): Corpus A (SciFact) licenses verified from primary sources, including the Hugging Face metadata discrepancy.
+- [data/MODEL_LICENSES.md](data/MODEL_LICENSES.md): license notes for the owner-selected model trio.
+- [docs/PROMOTION_POLICY.md](docs/PROMOTION_POLICY.md): occasional, clearly labeled spots for the owner's manuscripts (accepted ADR-0011).
+- Charter non-negotiable 9: no Seer paywalls. Seer rewards program described in [phases/phase-2-accessible-sanctuary.md](phases/phase-2-accessible-sanctuary.md).
+- ADRs 0007–0011 in [DECISIONS.md](DECISIONS.md) (accepted, 2026-12-04).
+
+### Changed
+
+- Contact email set to scarzfrmgod@gmail.com (Code of Conduct enforcement contact, README, summary, and related docs). Surname remains [OWNER SURNAME TBD].
+- Pre-registration, README, 90-day plan, and Phase One protocol name the model trio. Quantization, hardware/API access, and seed stay TBD.
+- SciFact license is no longer listed as unconfirmed; official terms and the Hugging Face tag conflict are documented.
+
 ## [0.1.0] - 2026-12-04
+
 
 First versioned snapshot of the home base. **Draft / pre-prototype.** No experiment code or results. Documents and schemas are proposed, pending owner approval.
 

@@ -12,12 +12,12 @@ Does cross-checking by 2-3 language models from different families beat the best
 - **Secondary (exploratory, not confirmatory):** the same comparison on Corpus B; energy per verified claim for each condition; inter-model error correlation.
 
 ## 3. Data
-- **Corpus A:** SciFact, fixed subset of ~300 claims. Dev/test split and random seed recorded here before use: [seed], [split file hash].
+- **Corpus A:** SciFact, fixed subset of ~300 claims. Official licenses (checked 2026-12-04 against https://github.com/allenai/scifact/blob/master/LICENSE.md): claims and evidence annotations CC BY 4.0; corpus abstracts ODC-By 1.0; upstream code Apache-2.0. See [`data/DATA_CARD.md`](data/DATA_CARD.md). Dev/test split and random seed recorded here before use: [SEED TBD], [SPLIT FILE HASH TBD].
 - **Corpus B:** ~100 historical claims, annotated by 2 annotators against public-domain primary sources; Cohen's kappa reported; disagreements adjudicated; ambiguous items labeled "contested" and analysed separately.
 - Only the dev split is used while building. The test split is run once, after the code is frozen (tag `v0.1-frozen`).
 
 ## 4. Models and conditions
-- Models: [MODEL 1 TBD], [MODEL 2 TBD], [MODEL 3 TBD], each from a different family, with exact version and quantization recorded.
+- Models (owner-selected 2026-12-04; ADR-0007): Retriever/Verifier **Qwen2.5-72B-Instruct** (Alibaba Qwen, https://huggingface.co/Qwen/Qwen2.5-72B-Instruct); Cross-checker **Mistral-Large-Instruct-2411** / Mistral-Large-2 (2411) (Mistral AI, https://huggingface.co/mistralai/Mistral-Large-Instruct-2411); single-model baseline **Llama-3.3-70B-Instruct** (Meta Llama, https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct). Each is from a different family. Quantization: [QUANTIZATION TBD]. Hardware or API access: [HARDWARE / API ACCESS TBD]. License notes: [`data/MODEL_LICENSES.md`](data/MODEL_LICENSES.md).
 - Conditions: (1) each single model as verifier; (2) majority vote; (3) Retriever, Verifier, Cross-checker pipeline.
 - Prompts are fixed and version-controlled; 3 seeds per condition.
 
@@ -45,3 +45,4 @@ Does cross-checking by 2-3 language models from different families beat the best
 | Date | Change | Reason |
 |---|---|---|
 | 2026-12-04 | Working copy promoted to repo root; placeholders clarified; date committed filled; pointer added to the Phase One protocol. Hypotheses, metrics, and analysis plan unchanged. | Home-base v0.1.0. |
+| 2026-12-04 | Named the owner-selected model trio; recorded verified SciFact licenses and the Hugging Face metadata discrepancy; left quantization, hardware/API access, and seed as TBD. Hypotheses, metrics, and analysis plan unchanged. | Owner update; primary-source license check. |

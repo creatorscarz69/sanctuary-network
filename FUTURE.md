@@ -9,3 +9,6 @@ These come from the full Sanctuary Network proposal. Each is started only if the
 - Regenerative infrastructure: energy and water accounting at the data-center level.
 
 New ideas: add a line here with the date and who proposed it.
+
+- Seer rewards program (owner-defined, 2026-12-04): Seers (perceptual outliers moving through the self-help matrix) may earn monetary rewards and community aid options, graduated as they progress through matrix stages. **No Seer paywalls:** Seers never pay to enter, to progress, or to receive rewards or aid; any revenue must come from elsewhere. Amounts and mechanics are not specified yet. See [phases/phase-2-accessible-sanctuary.md](phases/phase-2-accessible-sanctuary.md).
+- Occasional, clearly labeled promotional spots for the owner's manuscripts (*The Garden of Eve*, *A Scar Upon Creation*, and future Eternal Scars Saga books), on Phase Two app/site surfaces only, following [docs/PROMOTION_POLICY.md](docs/PROMOTION_POLICY.md). Never in the research experiment or its outputs; never as a Seer paywall.

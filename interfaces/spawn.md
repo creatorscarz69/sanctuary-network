@@ -25,5 +25,5 @@ Spawn would be how a swarm or module, having found a problem beyond its current 
 - Do not implement Spawn in Phase One.
 - Do not force consensus or impose ideology on child swarms.
 - Preserve minority views, honest uncertainty, and challenge rights, including the right to challenge the founder, the lead agent, and the parent swarm.
-- A child inherits the eight non-negotiables. They cannot be waived by the parent.
+- A child inherits all charter non-negotiables, including no Seer paywalls. They cannot be waived by the parent.
 - Spawning is gated by measured need and by owner-approved decisions (see [DECISIONS.md](../DECISIONS.md) ADR-0004), not by ambition alone.
