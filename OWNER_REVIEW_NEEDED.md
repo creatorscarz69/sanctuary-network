@@ -20,7 +20,7 @@ Q1 Phase Two start week (no fixed week) · Q3 quantization default · Q4 fallbac
 
 ## Decided 2026-12-06 (5:52 AM), kept for the record
 D1 cross-checker = **Mistral Large 3 2512** (ADR-0018 accepted) · D3 FP8 Qwen2.5-72B and FP8 Llama-3.3-70B Turbo on DeepInfra accepted as a documented deviation · D4 energy estimated from token counts · D5/D6 macro-F1 over three labels, contested = NEI · D7 Corpus B reviewed as-is (74), memorisation caveat added.
-**PREREGISTRATION.md is LOCKED as v1.0** (ADR-0019). Timestamp = the lock commit hash, `docs/PREREGISTRATION_TIMESTAMP.md`, tag `preregistration-v1.0`.
+**PREREGISTRATION.md is LOCKED as v1.0** (ADR-0019). Timestamp = the lock commit hash `266ecd055a491ddfcbfc9840e06fd0f176a1ce4a` (`docs/PREREGISTRATION_TIMESTAMP.md`, tag `preregistration-v1.0`).
 
 ## Still needs you
 1. **Money / provider (O1).** Nothing can run live until access is funded. Estimate $0.8-$4.2 for the full run, budget $5 (steps below).

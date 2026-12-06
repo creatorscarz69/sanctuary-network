@@ -7,7 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [0.6.0] - 2026-12-06
 
-Owner's five lock answers applied (ADR-0018 accepted, ADR-0019). **PREREGISTRATION.md locked as v1.0**, tag `preregistration-v1.0`. Mock adapters only; nothing spent; no live model run; no Zenodo upload.
+Owner's five lock answers applied (ADR-0018 accepted, ADR-0019). **PREREGISTRATION.md locked as v1.0**, tag `preregistration-v1.0`, lock commit (timestamp of record) `266ecd055a491ddfcbfc9840e06fd0f176a1ce4a`. Mock adapters only; nothing spent; no live model run; no Zenodo upload.
 
 ### Changed
 - PREREGISTRATION.md: cross-checker is Mistral Large 3 (2512); deviations D1-D7 and open conditions O1-O5 in section 9; Corpus B at most 74 claims with a memorisation caveat (sections 3 and 7); H1 wording names the section 5 metric; status LOCKED.

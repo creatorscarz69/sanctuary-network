@@ -89,5 +89,5 @@ Existing historical sections above were not rewritten. This batch adds a propose
 ## 2026-12-06 (America/New_York) — v0.6.0 pre-registration locked
 
 - Owner answered the five lock questions (5:52 AM). ADR-0018 accepted (Mistral Large 3 2512; retirement 2027-04-30 is a stated risk). ADR-0019: FP8 accepted, token-based energy estimates, macro-F1 over three labels, Corpus B reviewed as-is with a contamination caveat.
-- PREREGISTRATION.md locked as v1.0 with deviations D1-D7 and open conditions O1-O5 listed; the lock-commit hash is the timestamp (docs/PREREGISTRATION_TIMESTAMP.md; tag `preregistration-v1.0`).
+- PREREGISTRATION.md locked as v1.0 with deviations D1-D7 and open conditions O1-O5 listed; the lock-commit hash is the timestamp: `266ecd055a491ddfcbfc9840e06fd0f176a1ce4a` (docs/PREREGISTRATION_TIMESTAMP.md; tag `preregistration-v1.0`).
 - A false statement was corrected: Corpus B was described as the "less-contaminated check", but its texts are famous and probably memorised.
