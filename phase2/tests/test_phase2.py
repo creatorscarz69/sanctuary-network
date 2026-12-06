@@ -166,6 +166,7 @@ class StaticSourceChecks(_Quiet):
     def test_html_a11y_baseline(self):
         self.assertIn('<html lang="en">', self.html)
         self.assertIn('class="skip-link" href="#main"', self.html)
+        self.assertIn('<aside class="banner" aria-label="Prototype notice">', self.html)
         self.assertEqual(self.html.count("<main"), 1)
         self.assertIn('aria-label="Main"', self.html)
         self.assertIn('role="status" aria-live="polite"', self.html)
@@ -222,20 +223,28 @@ class StaticSourceChecks(_Quiet):
         for w in ("subscribe", "subscription", "premium", "upgrade", "paywall", "free trial", "checkout", "add to cart", "pricing"):
             self.assertAbsent(w, ui)
 
-    def test_promotions_only_gumroad_external_and_home_only(self):
+    def test_promotions_gumroad_external_and_allowed_stages_only(self):
         promos = json.loads(read(STATIC / "promos.json"))
         self.assertEqual({i["url"] for i in promos["items"]},
                          {"https://wolfscar5.gumroad.com/l/etogb", "https://wolfscar5.gumroad.com/l/clhamu"})
         app = read(STATIC / "app.js")
-        self.assertEqual(app.count("promoPanel("), 2)  # definition + the single call in pageHome
-        home = app[app.index("function pageHome"):app.index("function promoPanel")]
-        self.assertIn("promoPanel(promos)", home)
-        for fn in ("function pageFinding", "function pageExplore", "function pageConsent", "function pageData"):
-            body = app[app.index(fn):]
-            body = body[:body.index("\n  function ", 10)] if "\n  function " in body[10:] else body
-            self.assertNotIn("promo", body.lower(), fn)
         self.assertIn("noopener noreferrer sponsored", app)
         self.assertIn("Hide promotions", app)
+        self.assertIn('maybePromo("home")', app)
+        self.assertIn('maybePromo("explore")', app)
+        self.assertIn('maybePromo("data")', app)
+        self.assertIn('maybePromo("stepped-back")', app)
+
+        def fn_body(fn):
+            i = app.index(fn)
+            rest = app[i + len(fn):]
+            nxt = rest.find("\n  function ")
+            return rest if nxt < 0 else rest[:nxt]
+
+        for fn in ("function pageFinding", "function pageConsent", "function pageAbout"):
+            self.assertNotIn("maybePromo", fn_body(fn), fn)
+            self.assertNotIn("promoPanel(", fn_body(fn), fn)
+        self.assertIn("canPersist()", app)
 
     def test_core_has_no_dom_or_network(self):
         core = re.sub(r"/\*.*?\*/|//[^\n]*", "", read(STATIC / "core.js"), flags=re.S)

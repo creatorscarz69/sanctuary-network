@@ -94,3 +94,39 @@ test("plain-language text never labels, scores or ranks a person", () => {
     assert.ok(!all.includes(w), "found banned word: " + w);
   }
 });
+
+test("recognition is off by default and records each kind only once", () => {
+  const st = C.emptyState();
+  assert.equal(st.recognition.opted_in, false);
+  assert.equal(C.addAcknowledgement(st, "explored_a_question", "2026-12-06T05:00:00-05:00"), null);
+  st.recognition.opted_in = true;
+  const a = C.addAcknowledgement(st, "explored_a_question", "2026-12-06T05:00:00-05:00");
+  assert.equal(a.label, "You explored a question.");
+  assert.equal(C.addAcknowledgement(st, "explored_a_question", "2026-12-06T05:01:00-05:00"), null, "same kind is not counted up");
+  assert.equal(st.recognition.acknowledgements.length, 1);
+  const b = C.addAcknowledgement(st, "added_a_note", "2026-12-06T05:02:00-05:00");
+  assert.equal(b.kind, "added_a_note");
+  assert.equal(C.addAcknowledgement(st, "made_up_kind", "x"), null);
+});
+
+test("savingOn is false unless the participant turned saving on", () => {
+  const st = C.emptyState();
+  assert.equal(C.savingOn(st, { saveQuestions: false }), false);
+  assert.equal(C.savingOn(st, { saveQuestions: true }), true);
+  st.consent = C.newConsent({ saveQuestions: true }, "t");
+  assert.equal(C.savingOn(st, { saveQuestions: false }), true);
+});
+
+test("export includes recognition and delete still clears it", () => {
+  const s = mem();
+  const st = C.emptyState();
+  st.consent = C.newConsent({ saveQuestions: true }, "t0");
+  st.recognition.opted_in = true;
+  C.addAcknowledgement(st, "explored_a_question", "t1");
+  C.saveState(s, st);
+  const exp = C.exportData(C.loadState(s), "t2");
+  assert.equal(exp.recognition.opted_in, true);
+  assert.equal(exp.recognition.acknowledgements[0].kind, "explored_a_question");
+  C.deleteAll(s);
+  assert.equal(C.loadState(s).recognition.opted_in, false);
+});

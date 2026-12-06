@@ -11,8 +11,9 @@ Authors: Richard Paul Shover II (writing as Boris Scarz Sanctuary Wolf), Indepen
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Design: prototype, Integrity Swarm (concept only), Truth Beacon field mapping, MOS alignment |
 | [prototype/](prototype/) | The runnable app: `server.py` and `static/` (HTML, CSS, JS) |
 | [examples/](examples/) | Invented example findings and provenance, and the page's own accounting file |
-| [SEER_REWARDS_DESIGN_STUB.md](SEER_REWARDS_DESIGN_STUB.md) | Owner-defined concept only. Amounts and mechanics TBD |
+| [SEER_REWARDS_DESIGN_STUB.md](SEER_REWARDS_DESIGN_STUB.md) | v0.1 no-cost recognition structure. Amounts, stage names, and paid rewards TBD |
 | [OWNER_REVIEW_NEEDED.md](OWNER_REVIEW_NEEDED.md) | Blocked items and owner questions |
+| [ACCESSIBILITY_REPORT.md](ACCESSIBILITY_REPORT.md) | Agent-run accessibility audit. Real-user testing is still pending |
 | [adr/](adr/) | Proposed ADR for the stack |
 | [tests/](tests/) | Python and Node tests |
 | [CHANGELOG.md](CHANGELOG.md), [changes.md](changes.md) | Phase Two history |
@@ -31,11 +32,11 @@ Open the address in a browser. Press Ctrl+C to stop. The server only listens on 
 
 ### Try these
 
-1. **Home**: read the page. The labeled, dismissible book promotion is here and nowhere else.
-2. **Enter the Sanctuary**: the consent page. "Save on this device" is off by default.
-3. **Explore a question**: type a question. It is not investigated. Open one of the four **EXAMPLE DATA** answers.
-4. **Step back** (top of every page): leaves without deleting anything.
-5. **My data**: preview, download, or delete everything.
+1. **Home**: read the page. A labeled, dismissible book promotion is here (and also at the end of later stages, never inside a finding).
+2. **Enter the Sanctuary**: the consent page. "Save on this device" and optional acknowledgements are off by default. There is no promo on this page.
+3. **Explore a question**: type a question. It is not investigated. After you submit it, a labeled promo may appear under your question, then four **EXAMPLE DATA** answers. If you opted in, a participation acknowledgement can be recorded.
+4. **Step back** (top of every page): leaves without deleting anything. A promo may appear at the bottom.
+5. **My data**: preview, download, or delete everything; change acknowledgement choices. A promo may appear at the very end, after recognition.
 6. **Keyboard only**: Tab through everything. A skip link is first. Focus lands on each page's heading.
 
 ## Test

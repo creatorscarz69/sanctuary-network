@@ -1,7 +1,7 @@
 # Promotion policy: occasional book spots
 
-**Status:** accepted by the owner, 2026-12-04 (America/New_York). See [DECISIONS.md](../DECISIONS.md) ADR-0011.  
-**Scope:** Phase Two Sanctuary app and site surfaces only. Not implemented in v0.2.0.
+**Status:** accepted by the owner, 2026-12-04 (America/New_York). Placement in the Phase Two prototype clarified by the owner on 2026-12-06 ("A & B"). See [DECISIONS.md](../DECISIONS.md) ADR-0011 and [phase2/adr/ADR-P2-0002-promotion-placement.md](../phase2/adr/ADR-P2-0002-promotion-placement.md).  
+**Scope:** Phase Two Sanctuary app and site surfaces only. Implemented in the local Phase Two prototype as described below.
 
 This policy describes occasional, clearly labeled promotional spots for the owner's manuscripts. It does not invent prices, schedules, ad frequency, or copy.
 
@@ -40,10 +40,33 @@ This reading does **not** create a Seer paywall. If paid app levels exist, they 
 ## How they must behave
 
 - **Clearly labeled** as promotional, so they cannot be mistaken for findings, verification results, or Sanctuary guidance.
-- **Occasional**, not constant. Exact frequency is unspecified and is not invented here.
-- **Skippable or dismissible.** A person can pass them without buying anything.
+- **Occasional**, not constant. A numeric frequency (for example every N visits) is still unspecified and is not invented here. For the Phase Two prototype, the owner chose placement **A & B** on 2026-12-06, which is the frequency decision for that surface (see below).
+- **Skippable or dismissible.** A person can pass them without buying anything. In the Phase Two prototype, a dismissal is remembered across visits **only if** the person has turned on “save on this device.” Otherwise it lasts for the current visit only.
 - **Never targeted using Seer data.** No use of a Seer’s progress, rewards, aid, questions, or other participation data to choose, time, or personalize a spot.
 - **Purchases only through external Gumroad links.** There is **no in-app checkout**. The app or site may show a labeled spot and an outbound Gumroad link; payment happens on Gumroad.
+
+---
+
+## Placement in the Phase Two prototype (owner, 2026-12-06)
+
+The owner chose **A & B**:
+
+- **A.** A clearly labeled, dismissible panel on the Home page.
+- **B.** A clearly labeled, dismissible panel **at the end** of each prototype-flow stage, after the person has finished that stage’s task.
+
+These are prototype-flow stages, not self-help matrix stages (matrix stage names remain unspecified). In the current prototype:
+
+| Surface | Promo |
+|---|---|
+| Home (arrival) | Yes (A) |
+| Consent (“Before you come in”) | No. A promo here would stand in front of entry. |
+| Explore a question | Yes (B), only after a question has been submitted, below the “Your question” panel and above the example-answer list. |
+| Example answer / finding / result | **No.** Never inside findings or results. |
+| My data, including recognition | Yes (B), only after recognition and data controls, never in front of rewards or aid. |
+| Stepped back | Yes (B), at the bottom, after the step-back message and actions. |
+| About | No. Not a participant flow stage. |
+
+A promo must never be a gate, interstitial, or interruption on a Seer’s path, and must never stand in front of rewards or community aid.
 
 These rules keep **no Seer paywalls** intact: Seers never pay to enter, progress, or receive rewards or aid. Optional book purchases are a source of revenue from elsewhere, and only if someone chooses to follow a link.
 

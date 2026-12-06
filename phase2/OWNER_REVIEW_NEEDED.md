@@ -1,33 +1,37 @@
 # Owner review needed (Phase Two)
 
-**Created:** 2026-12-06 (America/New_York). Items here are blocked or undecided. Nothing below was answered on the owner's behalf. Work continues around each item.
+**Updated:** 2026-12-06 (America/New_York). Items here are blocked or undecided, or have been resolved and kept for the record. Nothing below was answered on the owner's behalf except where a dated owner answer is quoted.
 
-The byline is **resolved** and is not listed as an open item: "Richard Paul Shover II (writing as Boris Scarz Sanctuary Wolf), Independent Researcher, The Sanctuary Network" (owner, 2026-12-06).
+The byline is **resolved**: "Richard Paul Shover II (writing as Boris Scarz Sanctuary Wolf), Independent Researcher, The Sanctuary Network" (owner, 2026-12-06).
 
-## A. Blocking or owner-pending
+## A. Resolved on 2026-12-06 (kept for the record)
 
-| # | Item | Why it matters | Worked around by |
+| # | Item | Owner answer | What was done |
 |---|---|---|---|
-| 1 | **Phase Two start week** (and the justification for running it in parallel). ADR-0014 recorded "in parallel" with the week left blank | Needed for the schedule and for what counts as "week 1" of Phase Two | The prototype and docs proceed without a week. No dates were invented |
-| 2 | **Seer reward amounts and mechanics**: amounts, payment method, matrix stages, who judges progress, funding source, legal review | Cannot design or build rewards without them. See [SEER_REWARDS_DESIGN_STUB.md](SEER_REWARDS_DESIGN_STUB.md) §3 | Stub records only owner-defined concepts |
-| 3 | **Promotion frequency** ("every now and then" is not a number). PROMOTION_POLICY leaves it unspecified | The prototype shows one dismissible panel on Home and does not rotate it | Home-only static panel |
+| 1 | Phase Two start week | No fixed start week. "That was a draft we don't have to stick to it completely so is each app evolves will just keep it moving progressively and still trying to make the deadline." | Work continues in parallel, holding the overall deadline. No week number was invented |
+| 2 / 13 | Seer rewards | "Work on a structure that works best for now because the store is priority because that's my main source of income." | v0.1 no-cost recognition structure and a local opt-in acknowledgement display. Amounts, payment, matrix stage names, funding, and legal review remain TBD. See [SEER_REWARDS_DESIGN_STUB.md](SEER_REWARDS_DESIGN_STUB.md) |
+| 3 / 14 | Promotion frequency and placement | "A & B": keep the Home panel and also show it at the end of each stage | Policy, ADR-P2-0002, and the prototype updated. Numeric frequency (every N visits) is still unspecified and was not invented. Dismissal is remembered only if saving is on |
+| 7 | Swarm build gate | Standing directive covers this: start the Integrity Swarm build now; Week 13 is an evaluation checkpoint, not a start gate | The first build has started (see ADR-P2-0004). That tree is another worker's files and was not edited in this update |
+| 8 (questions) | Truth Beacon mapping questions | The owner allowed direct coordination. TruthBeacon Maintainer answered on 2026-12-06 | Answers belong in ARCHITECTURE §4 (another worker). The mapping is still **unapproved** until the owner signs off. A ledger-side guard would need a later owner go-ahead |
+| 10 / 17 | Accessibility testers | "Will use one of our agents when they're free or well assign one." Use agent-run testing now | Agent-run audit in [ACCESSIBILITY_REPORT.md](ACCESSIBILITY_REPORT.md). **Real-user and real screen-reader testing is still pending** |
+| 11 (form) | Feedback platform | GitHub Discussions | The About page still also names scarzfrmgod@gmail.com for accessibility problems (already public, ADR-0009) |
 
-## B. Decisions for the owner or lead (not blocking the prototype)
+## B. Still owner-pending or lead-pending
 
-| # | Question |
-|---|---|
-| 4 | **Approve [ADR-P2-0001](adr/ADR-P2-0001-prototype-stack-and-scope.md)** (static web app + stdlib Python server, local-only, example data only). Merge into DECISIONS.md is for the lead, not done here |
-| 5 | **Schema question: declined visit.** `consent_status` has no value for "visited and chose not to enter". The prototype stores nothing in that case |
-| 6 | **Schema question: question intake.** A bare question has no source, but the provenance schema needs ≥1 source (`minItems: 1`) and a finding needs a provenance record. Options: allow an `intake` provenance with zero sources plus a custody note, or keep local question cards that are not findings. The prototype uses question cards |
-| 7 | **Swarm build gate.** The Integrity Swarm is design only. Does the owner want a build to wait for the Phase One measured result (the 90-day plan's Week 13 rule), or start now under the "progressive movement" directive? The design lists candidate roles (not an approved roster) |
-| 8 | **Truth Beacon hand-off.** Approve the field mapping in ARCHITECTURE §4 and the proposed first mechanism (prefill link; participant presses Submit). Needs the **TruthBeacon Maintainer** to answer four questions (ARCHITECTURE §4.5). No message was sent to that agent |
-| 9 | **Environmental accounting for the prototype itself.** Apply CodeCarbon (Phase One's method) to Phase Two, or keep "not measured"? Currently "not measured" |
-| 10 | **Accessibility verification.** The prototype is built toward WCAG 2.2 AA and is not audited. Who tests with a screen reader and with disabled users, and is a manual audit wanted before any public release? |
-| 11 | **Feedback channel.** About page names scarzfrmgod@gmail.com as the contact for accessibility problems (the contact already public in the repo, ADR-0009). Confirm, or name a different channel. The feedback platform from the Phase One form is still blank |
-| 12 | **Model license boundary for any revenue path.** The Phase One cross-checker (Mistral-Large-Instruct-2411) is research-license only. If any later swarm or Seer-reward function must be commercial, a different model, or a Mistral commercial license, is needed |
-| 13 | **Delete vs. published exports.** Local delete is simple. When a server copy exists, how are tombstoned records (already in a published export) explained to participants? (Open in mos-connector.md too) |
-| 14 | **Publishing.** Nothing here was pushed, published, or announced. Pushing the Phase Two commits needs the owner's explicit approval in his own words |
+| # | Item | Why it still matters |
+|---|---|---|
+| 4 | Approve [ADR-P2-0001](adr/ADR-P2-0001-prototype-stack-and-scope.md), [ADR-P2-0002](adr/ADR-P2-0002-promotion-placement.md), and [ADR-P2-0003](adr/ADR-P2-0003-seer-rewards-v0.1.md). Merge into DECISIONS.md is for the lead | Formal log |
+| 5 | Schema: no `consent_status` for "visited and chose not to enter" | The prototype stores nothing in that case |
+| 6 | Schema: a bare question has no source, but provenance requires ≥1 source | The prototype keeps question cards that are not findings |
+| 8 (approval) | Approve the revised Truth Beacon field mapping | Maintainer answers are in; owner sign-off is not |
+| 9 | Environmental accounting for the prototype itself: apply CodeCarbon, or keep "not measured"? | Currently "not measured" |
+| 10b | Real-user and real screen-reader testing, and whether a manual audit is wanted before any public release | Agent-run testing is not a substitute |
+| 12 | Model-license boundary for any later paid rewards or revenue-bearing swarm | Mistral-Large-Instruct-2411 is research-license only (and, separately, Phase One notes it was retired). v0.1 recognition uses no model |
+| 13b | Delete vs. published exports (tombstones) | Still open when a server copy exists |
+| 14b | Pushing is for the Phase One worker under the owner's 2026-12-06 approval. This update is committed locally only | |
+| 15 | Matrix stage **names**, number, order, and how progress is recognized without ranking people | Required before any stage badges. Not found in the repo or handoff |
+| 16 | Funding, legal/tax review, and amounts if paid rewards are ever turned on | Gates G1–G6 in the rewards document. No money is committed now |
 
 ## C. Charter conflicts found
 
-None. Items 5 and 6 are schema gaps, not conflicts. The prototype stays inside constraints 1 to 9 as far as its (local, example-only) scope allows. See ARCHITECTURE §1 for the traceability table.
+None in this update. v0.1 recognition is opt-in, non-monetary, non-ranking, and non-diagnostic. Promotions stay labeled, dismissible, external, and out of findings, consent, and the front of recognition.
