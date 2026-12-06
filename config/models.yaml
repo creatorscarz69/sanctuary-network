@@ -1,5 +1,7 @@
-# Phase One model trio (ADR-0007, accepted). Status: proposed / pending owner approval.
-# Owner decisions 2026-12-06 (ADR-0017): access = hosted API, undecided provider, NO spending and NO
+# Phase One model trio (ADR-0007, accepted; cross-checker amended by ADR-0018, accepted 2026-12-06).
+# Owner decisions 2026-12-06 (ADR-0017, ADR-0018, ADR-0019): cross-checker = Mistral Large 3 2512; FP8 Qwen and Llama Turbo on DeepInfra accepted as documented deviations;
+# energy for hosted calls = token-based estimate, labelled as an estimate; macro-F1 over three labels.
+# Earlier (ADR-0017): access = hosted API, undecided provider, NO spending and NO
 # accounts until funded ("lowest-cost path, free tiers acceptable"; there is no free path, see
 # docs/PROVIDER_CHECKS.md). Quantization default = full precision via API. Fallback default = the same
 # model from another provider, else stop and report; never a different family.
@@ -12,24 +14,30 @@ models:
     roles: [retriever, verifier, single_model]
     weights: https://huggingface.co/Qwen/Qwen2.5-72B-Instruct
     license: Qwen LICENSE AGREEMENT (2024-09-19); see data/MODEL_LICENSES.md
-    access_method: TBD      # hosted API; provider not funded. Candidate: DeepInfra (US), $0.36 in / $0.40 out per 1M tokens (checked 2026-12-06)
-    quantization: TBD       # default = full precision requested. DeepInfra serves FP8: that would be a recorded deviation
+    access_method: hosted API, DeepInfra (US), $0.36 in / $0.40 out per 1M tokens (checked 2026-12-06). NOT FUNDED, no account, mock adapter only
+    quantization: fp8 (as served by DeepInfra)   # owner accepted FP8 as a documented deviation from full precision (D3)
     fallback: same model from another provider, else stop and report (owner default); never another family
     candidate_provider: {name: DeepInfra, region: US, precision_served: fp8, usd_per_1m_in: 0.36, usd_per_1m_out: 0.40, checked: "2026-12-06"}
     api_key_env: null
-  mistral-large-instruct-2411:
-    display_name: Mistral-Large-Instruct-2411
+  mistral-large-2512:
+    display_name: Mistral Large 3 (2512)
     family: Mistral AI
     roles: [cross_checker, single_model]
+    weights: https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512
+    license: Apache-2.0 (weights; Hugging Face model card). Mistral API terms apply to hosted use and were not reviewed.
+    status: SELECTED by the owner 2026-12-06 (ADR-0018, deviation D1). RISK - Mistral marks it deprecated since 2026-10-31 and retires it 2027-04-30; all runs must finish before then.
+    access_method: hosted API, Mistral API (EU; hosting country not documented), $0.50 in / $1.50 out per 1M tokens (OpenRouter's Mistral listing, checked 2026-12-06). NOT FUNDED, mock adapter only
+    quantization: not stated on the pages checked; record at run time
+    fallback: same model from another provider, else stop and report. Do NOT move to Large 4 or another model without a logged amendment and owner approval.
+    candidate_provider: {name: Mistral API, region: EU, usd_per_1m_in: 0.50, usd_per_1m_out: 1.50, checked: "2026-12-06"}
+    api_key_env: null
+  mistral-large-instruct-2411:
+    display_name: Mistral-Large-Instruct-2411 (originally pre-registered cross-checker)
+    family: Mistral AI
+    roles: []
     weights: https://huggingface.co/mistralai/Mistral-Large-Instruct-2411
     license: Mistral AI Research License MRL-0.1 (research / non-commercial); see data/MODEL_LICENSES.md
-    status: RETIRED on Mistral's API 2026-05-31 (deprecated 2026-02-27). PRE-REGISTRATION DEVIATION, see ADR-0018. Only the mock adapter may use this key.
-    access_method: TBD
-    quantization: TBD
-    fallback: same family only (owner rule). Substitute below is PROPOSED, NOT owner-approved.
-    proposed_substitutes:
-      - {id: mistral-large-2512, name: Mistral Large 3 (25.12), license: Apache-2.0 (weights), status: "deprecated since 2026-10-31; retires 2027-04-30", provider: Mistral API, region: EU, usd_per_1m_in: 0.50, usd_per_1m_out: 1.50, checked: "2026-12-06"}
-      - {id: mistral-large-4, name: Mistral Large 4 (26.10), license: "NOT VERIFIED", status: "current", provider: OpenRouter listing, usd_per_1m_in: 0.70, usd_per_1m_out: 2.10, checked: "2026-12-06"}
+    status: RETIRED on Mistral's API 2026-05-31 (deprecated 2026-02-27). Replaced by mistral-large-2512 (ADR-0018). Kept for the record only; not used in any condition.
     api_key_env: null
   llama-3.3-70b-instruct:
     display_name: Llama-3.3-70B-Instruct
@@ -37,8 +45,8 @@ models:
     roles: [single_model, baseline]
     weights: https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct
     license: Llama 3.3 Community License (2024-12-06) + Acceptable Use Policy; see data/MODEL_LICENSES.md
-    access_method: TBD      # candidate: DeepInfra (US) meta-llama/Llama-3.3-70B-Instruct-Turbo, FP8, $0.10 in / $0.32 out per 1M tokens (checked 2026-12-06). It is the Turbo variant, not the exact pre-registered weights.
-    quantization: TBD
+    access_method: hosted API, DeepInfra (US) meta-llama/Llama-3.3-70B-Instruct-Turbo, $0.10 in / $0.32 out per 1M tokens (checked 2026-12-06). It is the Turbo variant, not the exact weights linked above. NOT FUNDED, mock adapter only
+    quantization: fp8 (Turbo variant, as served by DeepInfra)   # accepted deviation D3
     fallback: same model from another provider, else stop and report (owner default); never another family
     candidate_provider: {name: DeepInfra, region: US, precision_served: fp8, usd_per_1m_in: 0.10, usd_per_1m_out: 0.32, checked: "2026-12-06"}
     api_key_env: null

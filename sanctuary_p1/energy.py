@@ -28,6 +28,27 @@ def unmeasured(reason: str) -> dict:
             "co2e_kg_estimate": None, "duration_seconds": None, "hardware_description": None, "notes": reason}
 
 
+def estimate_hosted(model_key: str, tokens_in: int, tokens_out: int, region: str, cfg: dict) -> dict:
+    """Token-based ESTIMATE of energy for a call to a hosted API (PREREGISTRATION.md D4, ADR-0019).
+
+    Returns the same fields as the measured path with method "token-estimate". If any coefficient is not set in
+    config/energy_logger.yaml it returns an unmeasured record, never zero.
+    """
+    est = (cfg.get("hosted_api_estimate") or {})
+    if not est.get("enabled", False):
+        return unmeasured("hosted-API token estimate disabled")
+    c = (est.get("coefficients") or {}).get(model_key) or {}
+    ein, eout = c.get("joules_per_input_token"), c.get("joules_per_output_token")
+    grid = (est.get("grid_kgco2e_per_kwh") or {}).get(region)
+    if ein is None or eout is None or c.get("source") in (None, ""):
+        return unmeasured(f"not measured: no sourced per-token energy coefficient for {model_key} (D4)")
+    kwh = (tokens_in * float(ein) + tokens_out * float(eout)) / 3.6e6
+    return {"measured": False, "method": "token-estimate", "method_version": "1",
+            "energy_kwh_estimate": kwh, "co2e_kg_estimate": (kwh * float(grid) if grid is not None else None),
+            "duration_seconds": None, "hardware_description": f"remote hosted API ({region}); not measured",
+            "notes": f"ESTIMATE from token counts, not a measurement. Coefficient source: {c.get('source')}"}
+
+
 @contextmanager
 def meter(cfg: dict, label: str, output_dir: Path | None):
     """Yields a dict that is filled with environmental_accounting fields on exit."""

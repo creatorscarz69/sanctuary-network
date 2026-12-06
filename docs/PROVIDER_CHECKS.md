@@ -22,7 +22,16 @@ Source of the claims being checked: the owner's Boris agent (relayed 2026-12-06)
 - **Mistral Large 4:** licence **not verified** (the docs URL I guessed returned 404). Do not assume it is open.
 - Qwen2.5-72B-Instruct and Llama-3.3-70B-Instruct licences: unchanged from `data/MODEL_LICENSES.md`. Hosting them through DeepInfra adds DeepInfra's terms; not reviewed here.
 
-## Consequences for the pre-registration (see PREREGISTRATION.md section 9 and ADR-0018)
+## Owner decisions on these findings (relayed 2026-12-06, 5:52 AM America/New_York)
+
+1. Cross-checker substitute: **Mistral Large 3 2512** (not Medium 3.5). Its retirement on 2027-04-30 is recorded as a risk; fallback = same model from another provider, else stop and report (no move to Large 4 without a logged amendment).
+2. FP8 Qwen2.5-72B-Instruct and FP8 Llama-3.3-70B-Instruct-Turbo on DeepInfra: accepted as a documented deviation from full precision.
+3. Energy for remote calls: estimated from token counts and labelled as an estimate (coefficients still to be sourced; see `config/energy_logger.yaml`).
+4. Scoring: macro-F1 over three labels; contested = NOT ENOUGH INFO.
+5. Corpus B: the 74 drafted claims are reviewed as they are; memorisation caveat added to the docs.
+Recorded in ADR-0018 (accepted) and ADR-0019; the pre-registration is locked as v1.0 with these deviations (section 9).
+
+## Consequences for the pre-registration (written before the owner's decisions above) (see PREREGISTRATION.md section 9 and ADR-0018)
 
 1. **Cross-checker deviation (proposed, NOT owner-approved):** the pre-registered cross-checker no longer exists as a hosted model. A same-family substitute is Mistral Large 3 2512 (cheaper, deprecated but live until 2027-04-30, which covers the 13-week window ending 2027-03-07) or Mistral Large 4 (supported, costs more, licence unverified). A different family is not acceptable under the owner's fallback rule.
 2. **"Full precision via API" cannot be honoured as written** for two of the three models: DeepInfra serves Qwen2.5-72B-Instruct and Llama-3.3-70B-Instruct-Turbo in **FP8**. FP8 hosting must be recorded as a quantization deviation. Mistral's precision for its API was not stated on the pages checked.

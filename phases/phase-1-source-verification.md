@@ -48,10 +48,10 @@ A finding is not a declaration of truth. Gold labels are human annotations used 
 
 | Element | Plan (from the 90-day plan / pre-registration) | Still open |
 |---|---|---|
-| Corpus A | Fixed subset of about 300 SciFact claims. Dev/test split and random seed recorded in the pre-registration **before** the test split is used. Licenses: [data/DATA_CARD.md](../data/DATA_CARD.md). | Record `[SEED TBD]` and `[SPLIT FILE HASH TBD]`; confirm the exact subset size if 300 is not cleanly available. |
+| Corpus A | SciFact's official dev set, 300 claims (ADR-0017). Dev/test split and random seed recorded in the pre-registration **before** the test split is used. Licenses: [data/DATA_CARD.md](../data/DATA_CARD.md). | Done 2026-12-06: seed and split hash recorded in the locked pre-registration; 300 claims confirmed. |
 | Corpus B | About 100 historical claims, newly hand-annotated against public-domain primary sources. Annotation guide in Week 6; first 50 claims that week; 100 finished by Week 8. | Source collection, annotator recruitment, and the annotation guide do not exist yet. |
 | Splits | Only the dev split is used while building. The test split is run once after the code is frozen (tag `v0.1-frozen`). | Exact split procedure to be committed with the seed. |
-| Models | Owner-selected trio (2026-12-04, ADR-0007): Retriever/Verifier **Qwen2.5-72B-Instruct** (Alibaba Qwen); Cross-checker **Mistral-Large-Instruct-2411** / Mistral-Large-2 (2411) (Mistral AI); single-model baseline **Llama-3.3-70B-Instruct** (Meta Llama). Run locally (for example through Ollama) or on free or academic credits. Prompts fixed and version-controlled; 3 seeds per condition. Licenses: [data/MODEL_LICENSES.md](../data/MODEL_LICENSES.md). | [QUANTIZATION TBD]; [HARDWARE / API ACCESS TBD]; experiment [SEED TBD]. |
+| Models | Owner-selected trio (2026-12-04, ADR-0007): Retriever/Verifier **Qwen2.5-72B-Instruct** (Alibaba Qwen); Cross-checker **Mistral Large 3 (2512)** (Mistral AI; replaces the retired Mistral-Large-Instruct-2411, ADR-0018); single-model baseline **Llama-3.3-70B-Instruct** (Meta Llama). Run through hosted APIs (DeepInfra for Qwen and Llama in FP8; Mistral API), not yet funded; see PREREGISTRATION.md section 9. Prompts fixed and version-controlled; 3 seeds per condition. Licenses: [data/MODEL_LICENSES.md](../data/MODEL_LICENSES.md). | Quantization: FP8 on DeepInfra (accepted deviation D3); funding open (O1); seed recorded in PREREGISTRATION.md. |
 | Conditions | (1) each single model as verifier; (2) majority vote; (3) Retriever → Verifier → Cross-checker pipeline, with the cross-checker from a different model family. | Pipeline details below; no code yet. |
 
 Out of scope for these 90 days: recursive self-spawning swarms, the living-language layer, the bioelectric/biological research line, federated multi-institution nodes, and hardware or data-center work.
@@ -142,7 +142,7 @@ Week 3 of the 90-day plan: install metering and run a smoke test on 10 claims pe
 
 ## 9. Risks
 
-The 90-day plan's risk table is adopted rather than rewritten. In summary: scope creep (mitigated by pre-registration and `FUTURE.md`); correlated model errors (a legitimate finding; report correlation); benchmark contamination of SciFact (Corpus B is the less-contaminated check); limited compute (small quantized models, ~300 claims); low reviewer response; annotator disagreement (guidelines, adjudication, kappa, `contested`); speculative content leaking into claims (keep it out of the preprint's main claims); license problems (public-domain or confirmed open licenses only); over-claiming (confidence intervals, negative results, outside review).
+The 90-day plan's risk table is adopted rather than rewritten. In summary: scope creep (mitigated by pre-registration and `FUTURE.md`); correlated model errors (a legitimate finding; report correlation); benchmark contamination of SciFact (Corpus B is NOT a clean low-contamination check; its texts are famous and probably memorised); limited compute (small quantized models, ~300 claims); low reviewer response; annotator disagreement (guidelines, adjudication, kappa, `contested`); speculative content leaking into claims (keep it out of the preprint's main claims); license problems (public-domain or confirmed open licenses only); over-claiming (confidence intervals, negative results, outside review).
 
 Additional protocol risks:
 
@@ -158,9 +158,9 @@ As of v0.4.0 (2026-12-06) the consolidated, current list is [OWNER_REVIEW_NEEDED
 
 
 1. ~~Byline~~ Resolved 2026-12-06 (ADR-0015): Richard Paul Shover II (writing as Boris Scarz Sanctuary Wolf), Independent Researcher, The Sanctuary Network. Contact email: scarzfrmgod@gmail.com.
-2. What quantization, and which hardware or API access, should be used for the three selected models? ([QUANTIZATION TBD], [HARDWARE / API ACCESS TBD])
-3. Please confirm that the confirmatory metric is the pre-registration's contradiction-detection **macro-F1** on Corpus A, and how to treat the 90-day plan's slightly shorter wording.
-4. ~~OSF or commit only?~~ Resolved 2026-12-06 (ADR-0017): the GitHub commit hash is the timestamp, with a Zenodo deposit. Original question: should we register the pre-registration on OSF in Week 1, or only commit it here? The experiment `[SEED TBD]` and `[SPLIT FILE HASH TBD]` are still blank.
+2. ~~Quantization and access~~ Decided 2026-12-06 (ADR-0018, ADR-0019): hosted APIs, FP8 Qwen and Llama on DeepInfra accepted as a documented deviation; cross-checker Mistral Large 3 2512; funding still open.
+3. ~~Metric~~ Confirmed 2026-12-06 (ADR-0019): macro-F1 over supports, refutes and NEI on Corpus A; contested = NEI.
+4. ~~OSF or commit only?~~ Resolved 2026-12-06 (ADR-0017): the GitHub commit hash is the timestamp, with a Zenodo deposit. Original question: should we register the pre-registration on OSF in Week 1, or only commit it here? Seed and split hash are now recorded.
 5. Should Phase Two construction (Accessible Sanctuary prototype and Integrity Swarm agents) wait for the Week 13 evidence gate, as the 90-day plan says, or start in parallel, as the handoff mandate can be read to require? See [phase-2-accessible-sanctuary.md](phase-2-accessible-sanctuary.md) and ADR-0004.
 6. If a fuller handoff exists (`Sanctuary_Network_Handoff_Specification.md` or a standalone `DISTRIBUTABLE_PROMPT.md`), can it be added to the workspace? Those files were not found.
 7. Please note the SciFact license finding in [data/DATA_CARD.md](../data/DATA_CARD.md): the official GitHub `LICENSE.md` is CC BY 4.0 / ODC-By 1.0 / Apache-2.0 for code, not the Hugging Face `cc-by-nc-2.0` tag. Also note that Mistral-Large-Instruct-2411 is under the Mistral AI Research License (research / non-commercial unless a separate commercial license is obtained), which interacts with any later Seer monetary-rewards design.

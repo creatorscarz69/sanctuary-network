@@ -2,7 +2,7 @@
 
 **Status:** verified against primary sources on 2026-12-04 (America/New_York).  
 **Card maintained for The Sanctuary Network by:** Richard Paul Shover II (writing as Boris Scarz Sanctuary Wolf), Independent Researcher, The Sanctuary Network. (SciFact itself is by Wadden et al., 2020; see the attribution below.)  
-**Corpus:** Phase One Corpus A, a fixed subset of about 300 claims from SciFact (exact subset, split, and `[SEED TBD]` still to be recorded in [PREREGISTRATION.md](../PREREGISTRATION.md)).  
+**Corpus:** Phase One Corpus A, SciFact's official dev set (300 claims; seed, split hash and division recorded in [PREREGISTRATION.md](../PREREGISTRATION.md), locked v1.0). Corpus B is described in the last section of this card.  
 **This repository does not redistribute SciFact text.** Since v0.4.0 it commits only claim IDs, the split procedure, and file hashes (`data/scifact_split.json`). The SciFact files are downloaded into gitignored `data/external/`. When a subset is added, it must carry the attribution below and the asset-specific licenses in this card.
 
 ---
@@ -91,3 +91,11 @@ Also retain attribution required by CC BY 4.0 and ODC-By 1.0 when redistributing
 - **License re-check:** `LICENSE.md` fetched the same minute from https://raw.githubusercontent.com/allenai/scifact/master/LICENSE.md (SHA-256 `56ee69bc639cbab8f0b2e4b67091ec5e9390aa99a1d65f0a35e4274686c9a806`). Its terms are unchanged from the 2026-12-04 check: claims CC BY 4.0, abstracts ODC-By 1.0, code Apache-2.0. Compliance: attribution is kept here and in the split file, no license notices are removed, and no SciFact text is committed.
 - **Counts observed in the release:** claims_train 809 (304 NEI / 332 SUPPORT / 173 CONTRADICT at claim level), claims_dev 300 (112 / 124 / 64), claims_test 300 with no labels. No claim mixes SUPPORT and CONTRADICT evidence. corpus.jsonl has 5,183 abstracts, and every cited doc is present.
 - **Subset (owner decision 2026-12-06, ADR-0017):** SciFact's **official dev set**, `claims_dev.jsonl`: all 300 claims (112 NEI / 124 supports / 64 refutes, counted from the file). The earlier custom 300-claim sample from train+dev was dropped. Our build/held-out division is 100 `dev` (38/41/21) and 200 `test` (74/83/43), stratified by label and ordered by the confirmed seed in `data/SEED.txt`; split file SHA-256 `7281c4c3f6aa48ae118fd37636d2be3a02427624571d842b19fb00b989cd978e`. These two names are ours and are not SciFact's own dev/test files. Details and rationale: `data/scifact_split.manifest.json`, PREREGISTRATION.md section 3.
+
+## Corpus B (historical claims): draft, not approved, with a memorisation caveat
+
+- **What exists:** `data/corpus_b/CANDIDATES_FOR_OWNER_REVIEW.csv`, 74 candidate claims (46 supports, 15 contradicts, 13 unclear, as proposed by the drafter), about nine American texts from 1620-1865 from Project Gutenberg (public-domain works; Gutenberg's transcription terms are noted per row). Each supports/contradicts claim has a verbatim excerpt checked against the fetched text; each "unclear" claim lists terms checked as absent. No claim is annotated; `gold_label` is blank. The owner is reviewing the 74 as they are and chose not to broaden to about 100 for now (2026-12-06). DRAFT - NOT APPROVED.
+- **Contamination caveat (stated in PREREGISTRATION.md sections 3 and 7):** these texts (Declaration of Independence, Constitution, Bill of Rights, Gettysburg Address and similar) are among the most reproduced documents in English. The models have very likely memorised them, so Corpus B is **not** a clean low-contamination check and its results are exploratory only. The earlier plan to treat Corpus B as the less-contaminated check no longer holds.
+- **Other limits:** narrow slice of history (American, 1620-1865); label mix skewed to supports; the "unclear" absence checks cover only the listed terms.
+- **Licence of the claims:** drafted by this project for this study; to be released under CC BY 4.0 with the rest of the documentation once approved.
+

@@ -1,8 +1,8 @@
 {
   "WARNING": "MOCK DRY RUN. Verdicts are deterministic placeholders. They are NOT results and must not be scored or reported.",
-  "run_id": "dryrun-20261206T054850-0500",
+  "run_id": "dryrun-20261206T055614-0500",
   "is_mock": true,
-  "git_commit": "750612cf6a05832312aa19f24f0f07c93fd7cd29",
+  "git_commit": "080069edcad0183e8b82f3cb030f123eb46991e8",
   "split_sha256": "7281c4c3f6aa48ae118fd37636d2be3a02427624571d842b19fb00b989cd978e",
   "seed_sha256": "5f2b74244621f48112810fde7b05e2016f55d7326aa90dac529e4aa6044159b8",
   "seed_status": "CONFIRMED",
@@ -28,10 +28,10 @@
   "prov_triples_file": "provenance.ttl",
   "energy_measured_every_trace": true,
   "energy_csv_files": 5,
-  "energy_kwh_total_estimate": 4.441519542873988e-07,
+  "energy_kwh_total_estimate": 4.149027410560724e-07,
   "gold_label_leaks": [],
   "gold_labels_read_during_inference": false,
-  "verdict_digest": "d158ec7603f5c690d8a51829609f6c44aa85049fc86a9d1785efc7da3897adb8",
+  "verdict_digest": "9461d95c57cab924378c8bfad887663fbea526800d38ae1d649563644b46a850",
   "temperature": 0,
   "ok": true
 }

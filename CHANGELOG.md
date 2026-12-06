@@ -5,6 +5,19 @@ The academic rewrite of the original proposal is documented separately in [chang
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versioning follows [SemVer](https://semver.org/). Dates are in America/New_York.
 
+## [0.6.0] - 2026-12-06
+
+Owner's five lock answers applied (ADR-0018 accepted, ADR-0019). **PREREGISTRATION.md locked as v1.0**, tag `preregistration-v1.0`. Mock adapters only; nothing spent; no live model run; no Zenodo upload.
+
+### Changed
+- PREREGISTRATION.md: cross-checker is Mistral Large 3 (2512); deviations D1-D7 and open conditions O1-O5 in section 9; Corpus B at most 74 claims with a memorisation caveat (sections 3 and 7); H1 wording names the section 5 metric; status LOCKED.
+- config: `mistral-large-2512` is the cross-checker; FP8 recorded for Qwen and Llama; `hosted_api_estimate` block in energy_logger.yaml (no coefficients yet).
+- data/MODEL_LICENSES.md (Large 3 2512 is Apache-2.0; 2411 kept as retired record), docs/PROVIDER_CHECKS.md (owner decisions), DATA_CARD (Corpus B caveat), README, 90-day plan, phase doc, candidates CSV banner.
+
+### Added
+- `sanctuary_p1/energy.py: estimate_hosted` (token-based estimate or "not measured"), tests, `docs/PREREGISTRATION_TIMESTAMP.md`.
+- Zenodo package rebuilt from the lock commit (outside the repo, `/workspace/sanctuary-network-archives/zenodo/`); still not uploaded (no token).
+
 ## [0.5.0] - 2026-12-06
 
 Owner answers applied (ADR-0017) and the Mistral-Large-Instruct-2411 retirement logged as a deviation (ADR-0018, proposed). Still mock adapters only; nothing spent; no accounts.

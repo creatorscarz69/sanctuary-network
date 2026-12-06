@@ -85,3 +85,9 @@ Existing historical sections above were not rewritten. This batch adds a propose
 - ADR-0017: owner answers applied (no fixed Phase Two week; mocks and no spending; suggested defaults; Corpus A = official dev set; seed confirmed; GitHub Discussions; Zenodo approved; push approved).
 - ADR-0018 (proposed): Mistral-Large-Instruct-2411 retired on 2026-05-31; same-family substitute not yet chosen. The pre-registration stays unlocked (v1.0-rc) and says why.
 - Corpus B draft candidate list added for the owner's review (not approved). Existing documents were edited only where the owner's answers changed them.
+
+## 2026-12-06 (America/New_York) — v0.6.0 pre-registration locked
+
+- Owner answered the five lock questions (5:52 AM). ADR-0018 accepted (Mistral Large 3 2512; retirement 2027-04-30 is a stated risk). ADR-0019: FP8 accepted, token-based energy estimates, macro-F1 over three labels, Corpus B reviewed as-is with a contamination caveat.
+- PREREGISTRATION.md locked as v1.0 with deviations D1-D7 and open conditions O1-O5 listed; the lock-commit hash is the timestamp (docs/PREREGISTRATION_TIMESTAMP.md; tag `preregistration-v1.0`).
+- A false statement was corrected: Corpus B was described as the "less-contaminated check", but its texts are famous and probably memorised.

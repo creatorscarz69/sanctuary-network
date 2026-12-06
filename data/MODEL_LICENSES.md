@@ -1,7 +1,7 @@
 # Model licenses (Phase One trio)
 
 **Status:** owner selected the three models on 2026-12-04 (ADR-0007, accepted). License notes below were checked against primary sources the same day (America/New_York).  
-**Still TBD:** quantization, hardware or API access, and the experiment random seed. Those were not specified by the owner and are not invented here.
+**Update 2026-12-06 (ADR-0018):** the cross-checker is now **Mistral Large 3 (2512)**, Apache-2.0 weights, because Mistral-Large-Instruct-2411 was retired on Mistral's API on 2026-05-31. Access is by hosted APIs (DeepInfra, Mistral API), not yet funded; the deviations are in PREREGISTRATION.md section 9.
 
 These notes are factual summaries of published license texts. They are not legal advice. Read the linked agreements before redistributing weights or using outputs in a commercial setting.
 
@@ -19,7 +19,17 @@ The agreement grants a non-exclusive, worldwide, non-transferable, royalty-free 
 
 ---
 
-## Cross-checker — Mistral-Large-2 (2411) / Mistral-Large-Instruct-2411 (Mistral AI)
+## Cross-checker — Mistral Large 3 (2512) (Mistral AI), selected 2026-12-06
+
+- Hugging Face: https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512
+- Licence: **Apache License 2.0** (model card `license: apache-2.0`; Mistral docs page lists "Apache 2.0"; checked 2026-12-06, see `docs/PROVIDER_CHECKS.md`). Apache 2.0 permits commercial use, so the research-only restriction described below for the retired model does **not** apply to this model's weights.
+- **Not reviewed:** Mistral's API terms of service for hosted use, which apply in addition.
+- **Availability risk:** Mistral marks it deprecated since 2026-10-31 and retires it on **2027-04-30**.
+- Not a legal opinion.
+
+## Retired, no longer used — Mistral-Large-2 (2411) / Mistral-Large-Instruct-2411 (Mistral AI)
+
+The notes below are kept as the record for the model originally pre-registered on 2026-12-04.
 
 - Hugging Face: https://huggingface.co/mistralai/Mistral-Large-Instruct-2411  
 - License name on the model card: `mrl`, license link: https://mistral.ai/licenses/MRL-0.1.md  
@@ -49,5 +59,5 @@ The agreement grants a non-exclusive, worldwide, non-transferable, royalty-free 
 ## Experiment implications
 
 - The three models are from different families, as required by the pre-registration.
-- Phase One, as a bounded research experiment, should be describable as research use. Do not start commercial packaging of this pipeline while the cross-checker remains Mistral-Large-Instruct-2411 under MRL-0.1, unless a Mistral commercial license is in hand.
-- Hosted-API use, if chosen later, may be under a provider’s own terms in addition to these weight licenses. That path is [HARDWARE / API ACCESS TBD].
+- Phase One, as a bounded research experiment, is describable as research use. The research-only constraint of MRL-0.1 applied to the retired Mistral-Large-Instruct-2411; with Mistral Large 3 2512 (Apache-2.0) it no longer applies to the cross-checker weights. Hosted-API terms and the Qwen and Llama licences still apply before any commercial packaging.
+- Hosted-API use, if chosen later, may be under a provider’s own terms in addition to these weight licenses. The chosen path is hosted APIs (DeepInfra for Qwen2.5-72B and Llama-3.3-70B Turbo, both FP8; Mistral API for Large 3 2512); provider terms were not reviewed and no account exists yet.

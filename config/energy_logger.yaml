@@ -14,6 +14,20 @@ tracker: offline            # offline: no network calls for geolocation or the C
 hardware_region_by_provider:
   deepinfra: {label: US, country_iso_code: USA, status: pending provider being funded}
   mistral: {label: EU, country_iso_code: null, status: pending provider being funded; hosting country not documented}
+# Hosted-API energy (owner decision 2026-12-06, ADR-0019; PREREGISTRATION.md D4): energy and CO2e per claim for REMOTE calls are
+# ESTIMATES from recorded token counts, always labelled as estimates:
+#   energy_kwh = (tokens_in * joules_per_input_token + tokens_out * joules_per_output_token) / 3.6e6
+#   co2e_kg    = energy_kwh * grid_kgco2e_per_kwh(region of the provider, table above)
+# The coefficients must come from a cited published source and be committed as a dated amendment BEFORE the first live run.
+# None is chosen yet (nothing is invented here). While a coefficient is null, the result is "not measured", never zero.
+hosted_api_estimate:
+  enabled: true
+  label: ESTIMATE from token counts (not a measurement of the remote GPUs)
+  coefficients:
+    qwen2.5-72b-instruct:        {joules_per_input_token: null, joules_per_output_token: null, source: null}
+    llama-3.3-70b-instruct:      {joules_per_input_token: null, joules_per_output_token: null, source: null}
+    mistral-large-2512:          {joules_per_input_token: null, joules_per_output_token: null, source: null}
+  grid_kgco2e_per_kwh: {US: null, EU: null}   # also needs a cited source
 # Default for local/mock runs on this box (the box's own location is not documented either; USA is a placeholder).
 # Override with env SANCTUARY_CODECARBON_COUNTRY.
 country_iso_code: USA

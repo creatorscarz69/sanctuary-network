@@ -277,11 +277,28 @@ The finding is documented in [data/DATA_CARD.md](data/DATA_CARD.md). This projec
 ## ADR-0018 — Pre-registration deviation: the cross-checker model is retired
 
 - **Date:** 2026-12-06
-- **Status:** proposed / pending owner approval. Not an owner decision.
+- **Status:** **Accepted by owner, 2026-12-06 (America/New_York, 5:52 AM)**, relayed by the Boris agent: "Mistral Large 3 2512 (not Medium 3.5)". Written first as a proposal; the text below is unchanged except where marked.
 
 **Context.** ADR-0007 fixed the cross-checker as Mistral-Large-Instruct-2411. Checked against Mistral's models overview on 2026-12-06: `mistral-large-2411` was deprecated 2026-02-27 and retired 2026-05-31 (named alternative: Mistral Medium 3.5). OpenRouter's model list has no such model. Mistral Large 3 (2512) is deprecated since 2026-10-31 and retires 2027-04-30; Mistral says to use Mistral Large 4. The owner's fallback rule forbids a different family. Evidence and prices: docs/PROVIDER_CHECKS.md.
 
 **Decision (proposed).** Log the retirement as pre-registration deviation D1, with the same-family substitute **Mistral Large 3 2512** proposed as the default (Apache-2.0 weights, $0.50/$1.50 per 1M tokens, live until 2027-04-30, which covers the window ending 2027-03-07), and **Mistral Large 4** as the alternative (current, $0.70/$2.10 on OpenRouter, licence unverified). Also record: FP8 hosting and the Turbo Llama variant (D3); no remote-GPU energy measurement from CodeCarbon (D4); temperature 0 not bit-deterministic across hosts. The substitute changes the cross-checker's licence from research-only (MRL-0.1) to Apache-2.0, which removes the commercial-use tension noted in data/MODEL_LICENSES.md for that model only. Nothing is bought; mocks stay.
 
-**Consequences.** The pre-registration cannot be locked until the owner picks a substitute. Estimated full-run cost about $0.8 to $4.2 for 400 claims, budget $5 (scripts/estimate_cost.py). H1 is tested against a different cross-checker than first planned, which must be stated in the preprint.
+**Owner's decision.** Large 3 2512 chosen (not Medium 3.5, not Large 4). Its retirement on 2027-04-30 is a recorded risk, with the fallback rule: same model from another provider, else stop and report. FP8 Llama and Qwen on DeepInfra accepted as a documented deviation (ADR-0019).
+
+**Consequences.** (Before the decision:) The pre-registration cannot be locked until the owner picks a substitute. Estimated full-run cost about $0.8 to $4.2 for 400 claims, budget $5 (scripts/estimate_cost.py). H1 is tested against a different cross-checker than first planned, which must be stated in the preprint.
+
+## ADR-0019 — Lock of PREREGISTRATION.md v1.0 and the remaining operational decisions
+
+- **Date:** 2026-12-06
+- **Status:** Accepted by owner for items 1-5, in his words relayed by the Boris agent at 5:52 AM (America/New_York). The lock (item 6) is the executor's application of those answers and the lock rule; it is a release action, not a new decision by the owner.
+
+**Decisions.**
+1. **FP8 accepted** for Qwen2.5-72B-Instruct and Llama-3.3-70B-Instruct (DeepInfra Turbo variant) as a documented deviation from "full precision via API" (PREREGISTRATION D3).
+2. **Energy** for remote calls = estimate from token counts, labelled as an estimate (D4). Implemented as `sanctuary_p1/energy.py: estimate_hosted` with empty coefficients in `config/energy_logger.yaml`; no coefficient is invented, so until sourced values are committed the result is "not measured", never zero.
+3. **Metric** = macro-F1 over supports, refutes and NEI; contested counts as NEI (D5, D6). H1's phrase "contradiction-detection macro-F1" is clarified to name that metric.
+4. **Corpus B:** the owner reviews the 74 drafted claims as they are; no broadening to ~100. Memorisation caveat added to PREREGISTRATION (sections 3, 7), DATA_CARD and the candidates file (D7). The earlier statement that Corpus B is the "less-contaminated check" was wrong for these texts and is removed.
+5. **Config:** `config/experiment.yaml` and `config/models.yaml` now use `mistral-large-2512` as the cross-checker; the 2411 entry stays as a retired record.
+6. **Lock:** PREREGISTRATION.md set to version 1.0, LOCKED, tag `preregistration-v1.0`. The lock is accurate because every deviation is stated (D1-D7) and what is still open is stated as operational conditions O1-O5 (funding, exact model IDs, energy coefficients, Corpus B approval and annotation, model availability) rather than hidden. No model output exists, no live model has been called, nothing has been spent. The timestamp of record is the hash of the lock commit (`docs/PREREGISTRATION_TIMESTAMP.md`).
+
+**Consequences.** The study cannot start until the owner funds access (O1). Any change to models, providers, precision or scoring after the lock is a dated amendment in the change log, made before the test split is run.
 

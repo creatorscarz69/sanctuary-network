@@ -24,7 +24,7 @@ Hypotheses, metrics, and the analysis plan are fixed in advance in [PREREGISTRAT
 - Corpus B: ~100 historical claims hand-annotated against public-domain primary sources.
 - Three conditions: each single model; majority vote; a cross-checked pipeline (Retriever, Verifier, Cross-checker from a different model family).
 - Every verdict exported as W3C PROV-O provenance (exporter not yet built); energy logged with CodeCarbon or a similar tool.
-- Models (owner-selected, 2026-12-04): Retriever/Verifier **Qwen2.5-72B-Instruct** (Alibaba Qwen); Cross-checker **Mistral-Large-Instruct-2411** (Mistral-Large-2, 2411); single-model baseline **Llama-3.3-70B-Instruct** (Meta Llama). Quantization and hardware/API access: [QUANTIZATION TBD], [HARDWARE / API ACCESS TBD]. Licenses: [data/MODEL_LICENSES.md](data/MODEL_LICENSES.md).
+- Models (owner-selected, 2026-12-04): Retriever/Verifier **Qwen2.5-72B-Instruct** (Alibaba Qwen); Cross-checker **Mistral Large 3 (2512)** (replaces the retired Mistral-Large-Instruct-2411; ADR-0018); single-model baseline **Llama-3.3-70B-Instruct** (Meta Llama). Access: hosted APIs (DeepInfra for Qwen and Llama in FP8, Mistral API), not yet funded, so only mock adapters have run; see PREREGISTRATION.md section 9. Licenses: [data/MODEL_LICENSES.md](data/MODEL_LICENSES.md).
 
 ## Out of scope for Phase One
 

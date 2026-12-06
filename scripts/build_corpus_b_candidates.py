@@ -21,7 +21,7 @@ SRC = ROOT / "data" / "external" / "corpus_b_sources"
 OUT = ROOT / "data" / "corpus_b" / "CANDIDATES_FOR_OWNER_REVIEW.csv"
 BANNER = ("# DRAFT - NOT APPROVED. Candidate Corpus B claims drafted for owner review. "
           "Labels are the drafter's PROPOSALS; gold_label is blank on purpose (owner and annotators decide). "
-          "Nothing here is annotated data. Lines starting with # are comments.")
+          "Nothing here is annotated data. CONTAMINATION CAVEAT: these are famous, widely reproduced American texts that the models have very likely memorised, so Corpus B is NOT a clean low-contamination check (owner reviewing as-is, 2026-12-06). Lines starting with # are comments.")
 
 
 def norm(s: str) -> str:

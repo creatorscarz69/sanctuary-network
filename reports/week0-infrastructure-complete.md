@@ -16,7 +16,7 @@ The file name follows the execution prompt. The honest status is **partial**. Ev
 | D. Schemas | Provenance, finding-record, and exchange-envelope records validated against the existing `schemas/*.schema.json` as JSON Schema 2020-12, with date-time/URI format checks. | `sanctuary_p1/records.py`, `sanctuary_p1/validate.py` |
 | D. PROV-O | Turtle exporter covering model versions, timestamps, energy per claim, and full prompt/response chains, with structural completeness checks. | `sanctuary_p1/prov_export.py` |
 | E. Dry run | 5 dev claims per condition, 25 traces, 45 mock calls. 0 parse failures, 0 schema errors, 0 PROV problems, energy logged for every trace, 0 gold-label leaks. | `sanctuary_p1/dry_run.py`, `reports/dry-run-mock-summary.json` |
-| E. Reproducibility | Split rebuilt identically in separate processes (verified twice). The dry-run digest of every prompt, response and verdict was identical across two separate runs (earlier split: `f6b5bdcd…0438`; with the official-dev split: `d158ec76…adb8`). Temperature 0. `pip freeze` lockfile. | `scripts/reproduce.sh`, `Makefile`, `requirements-lock.txt` |
+| E. Reproducibility | Split rebuilt identically in separate processes (verified twice). The dry-run digest of every prompt, response and verdict was identical across two separate runs (earlier split: `f6b5bdcd…0438`; with the official-dev split and the Large 3 2512 key: `9461d95c…a850`). Temperature 0. `pip freeze` lockfile. | `scripts/reproduce.sh`, `Makefile`, `requirements-lock.txt` |
 | Tests | 22 pytest tests pass (Python 3.13.5). | `tests/` |
 | F. Docs | This report, the infrastructure guide, OWNER_REVIEW_NEEDED.md, ADR-0016, CHANGELOG 0.4.0, a pre-Week-1 row in the 90-day plan (partial). | `docs/PHASE_ONE_INFRASTRUCTURE.md` |
 
@@ -38,3 +38,6 @@ The mock dry run's CodeCarbon total was about 4.3 × 10⁻⁷ kWh (estimate, CPU
 
 ## Update, 2026-12-06 (v0.5.0)
 Owner answers applied (ADR-0017). The pre-registered cross-checker Mistral-Large-Instruct-2411 was found retired on Mistral's API (2026-05-31); logged as a proposed deviation with a same-family substitute awaiting approval (ADR-0018, `docs/PROVIDER_CHECKS.md`). Still mocks only, nothing spent, pre-registration not locked.
+
+## Update, 2026-12-06 (v0.6.0)
+The owner chose Mistral Large 3 2512 as the cross-checker and accepted FP8 and token-based energy estimates (ADR-0018 accepted, ADR-0019). PREREGISTRATION.md is **locked as v1.0**. Still mocks only; nothing spent; no live model run.
