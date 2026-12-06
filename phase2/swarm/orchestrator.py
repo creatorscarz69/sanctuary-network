@@ -118,7 +118,7 @@ class Orchestrator:
             bad = [m for m in models if R.research_only(ctx.models_cfg, m)]
             if bad:
                 raise _Refuse(guards.Refusal(
-                    "payload_invalid", f"Tier {ctx.tier} needs research-license-only model(s) {bad} (e.g. Mistral MRL-0.1), "
+                    "payload_invalid", f"Tier {ctx.tier} needs research-license-only model(s) {bad} (for example the Mistral Research License MRL-0.1), "
                     "which may not be used for commercial work. Ask for a lower tier or end commercial use.", True))
         try:
             if ctx.tier == "single_model":
@@ -270,6 +270,16 @@ class Orchestrator:
         if finding["verdict"]["status"] in ("certain", "probable", "unresolved") or i.get("local_status") is not None:
             raise SwarmRecordInvalid("a Truth Beacon label was written into a Sanctuary record (never allowed)")
 
+    @staticmethod
+    def _license_note(ctx: R.Ctx) -> str:
+        used = sorted({st.model_key for st in ctx.steps if st.model_key})
+        bad = [m for m in used if R.research_only(ctx.models_cfg, m)]
+        if bad:
+            return (f"Research-license-only model(s) used: {', '.join(bad)}. No commercial use of this run. "
+                    "Licenses are read from config/models.yaml; check them before any real use.")
+        return ("No model used in this run is marked research-license-only in config/models.yaml. "
+                "Hosted-API terms were not reviewed. Check each license before any real or commercial use.")
+
     def _uncertainty(self, ctx: R.Ctx, is_mock: bool) -> str:
         parts = []
         if is_mock:
@@ -319,7 +329,7 @@ class Orchestrator:
             "truth_beacon": {"mapping_status": "unmapped", "status_written": None,
                              "note": "Nothing was sent to Truth Beacon. No swarm output is ever mapped to CERTAIN."},
             "about_people": "This run checks a claim against texts. It says nothing about any person.",
-            "license_note": "Mistral-Large-Instruct-2411 is research-license only: no commercial use of any swarm run that uses it.",
+            "license_note": self._license_note(ctx),
         }
 
 

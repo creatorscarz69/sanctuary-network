@@ -26,7 +26,7 @@ The byline is **resolved**: "Richard Paul Shover II (writing as Boris Scarz Sanc
 | 8 (approval) | Approve the revised Truth Beacon field mapping | Maintainer answers are in; owner sign-off is not |
 | 9 | Environmental accounting for the prototype itself: apply CodeCarbon, or keep "not measured"? | Currently "not measured" |
 | 10b | Real-user and real screen-reader testing, and whether a manual audit is wanted before any public release | Agent-run testing is not a substitute |
-| 12 | Model-license boundary for any later paid rewards or revenue-bearing swarm | Mistral-Large-Instruct-2411 is research-license only (and, separately, Phase One notes it was retired). v0.1 recognition uses no model |
+| 12 | Model-license boundary for any later paid rewards or revenue-bearing swarm | Phase One's cross-checker is now Mistral Large 3 2512 (Apache-2.0 weights, ADR-0018), so no model in the current config is research-only. The earlier Mistral-Large-Instruct-2411 (research license, retired) is no longer used. Hosted-API terms were not reviewed. The swarm still refuses commercial use of any model whose license says research or non-commercial. v0.1 recognition uses no model |
 | 13b | Delete vs. published exports (tombstones) | Still open when a server copy exists |
 | 14b | Pushing is for the Phase One worker under the owner's 2026-12-06 approval. This update is committed locally only | |
 | 15 | Matrix stage **names**, number, order, and how progress is recognized without ranking people | Required before any stage badges. Not found in the repo or handoff |
@@ -41,7 +41,7 @@ None in this update. v0.1 recognition is opt-in, non-monetary, non-ranking, and 
 | # | Question |
 |---|---|
 | S1 | **Approve [ADR-P2-0004](adr/ADR-P2-0004-integrity-swarm-first-build.md)**, including the narrow, bounded Spawn (depth 1, at most 2 children, one fixed child kind, a child never changes the verdict). `interfaces/spawn.md` still says "do not implement in Phase One" and ADR-0004 gates Spawn on owner approval. That stub was not edited |
-| S2 | **Which real models and access should the swarm use**, once Phase One's model-access question (API prices, own hardware) is answered? Until then every swarm call is a mock stand-in and nothing is verified. No money is spent |
+| S2 | **Which real models and access should the swarm use**, once Phase One's model-access question (API prices, own hardware) is answered? Phase One's cross-checker is now Mistral Large 3 2512 (Apache-2.0 weights; Mistral retires it 2027-04-30; hosted-API terms not reviewed). Until then every swarm call is a mock stand-in and nothing is verified. No money is spent |
 | S3 | **Ledger-side guard for Truth Beacon JSON import** (force `unresolved` and `rounds` 0, verify hashes). It is a change to Truth Beacon, owned by the TruthBeacon Maintainer, and needs the owner's approval. Not made. Until then safety rests on the file the swarm writes |
 | S4 | **Week 13 checkpoint:** should the Phase One result define pass or fail criteria for the swarm (for example, must the cross-checked tier beat single-model on the pre-registered metrics before any real-model swarm is used)? |
 | S5 | The person-claim guard is a crude, cautious text screen and will refuse some harmless claims that mention a person and a health or worth word. Acceptable for now, or should it be loosened or replaced? |

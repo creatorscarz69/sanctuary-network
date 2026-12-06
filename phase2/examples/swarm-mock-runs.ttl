@@ -23,8 +23,8 @@
 <urn:sanctuary:x:swarm-ee1eb2f55fb1:SW:swarm:ex001:role-1> a prov:Activity,
         sw:RoleRun ;
     dcterms:isPartOf <urn:sanctuary:x:swarm-ee1eb2f55fb1:SW:swarm:ex001:activity> ;
-    prov:endedAtTime "2026-12-06T05:51:52.899000-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:52.898000-05:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-06T05:58:21.938000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:21.938000-05:00"^^xsd:dateTime ;
     prov:wasAssociatedWith <urn:sanctuary:agent:swarm:scoper> ;
     sw:depth 0 ;
     sw:kind "code" ;
@@ -35,8 +35,8 @@
 <urn:sanctuary:x:swarm-ee1eb2f55fb1:SW:swarm:ex001:role-2> a prov:Activity,
         sw:RoleRun ;
     dcterms:isPartOf <urn:sanctuary:x:swarm-ee1eb2f55fb1:SW:swarm:ex001:activity> ;
-    prov:endedAtTime "2026-12-06T05:51:52.899000-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:52.899000-05:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-06T05:58:21.938000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:21.938000-05:00"^^xsd:dateTime ;
     prov:wasAssociatedWith <urn:sanctuary:agent:mock:qwen2.5-72b-instruct> ;
     sw:depth 0 ;
     sw:kind "model" ;
@@ -48,8 +48,8 @@
 <urn:sanctuary:x:swarm-ee1eb2f55fb1:SW:swarm:ex001:role-3> a prov:Activity,
         sw:RoleRun ;
     dcterms:isPartOf <urn:sanctuary:x:swarm-ee1eb2f55fb1:SW:swarm:ex001:activity> ;
-    prov:endedAtTime "2026-12-06T05:51:52.899000-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:52.899000-05:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-06T05:58:21.938000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:21.938000-05:00"^^xsd:dateTime ;
     prov:wasAssociatedWith <urn:sanctuary:agent:swarm:contradiction_finder> ;
     sw:depth 0 ;
     sw:kind "code" ;
@@ -60,8 +60,8 @@
 <urn:sanctuary:x:swarm-ee1eb2f55fb1:SW:swarm:ex001:role-4> a prov:Activity,
         sw:RoleRun ;
     dcterms:isPartOf <urn:sanctuary:x:swarm-ee1eb2f55fb1:SW:swarm:ex001:activity> ;
-    prov:endedAtTime "2026-12-06T05:51:52.899000-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:52.899000-05:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-06T05:58:21.938000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:21.938000-05:00"^^xsd:dateTime ;
     prov:wasAssociatedWith <urn:sanctuary:agent:swarm:gap_reporter> ;
     sw:depth 0 ;
     sw:kind "code" ;
@@ -112,7 +112,7 @@ Answer with JSON only:
 
 <urn:sanctuary:x:swarm-ee1eb2f55fb1:SW:swarm:ex001:call-1:response> a prov:Entity,
         sn:Response ;
-    prov:generatedAtTime "2026-12-06T05:51:52.899000-05:00"^^xsd:dateTime ;
+    prov:generatedAtTime "2026-12-06T05:58:21.938000-05:00"^^xsd:dateTime ;
     prov:value "{\"MOCK\": true, \"cited_sentences\": {\"example-source-a\": [0]}, \"cited_source_ids\": [\"example-source-a\"], \"confidence\": null, \"uncertainty\": \"mock output; no uncertainty estimate\", \"verdict\": \"not_enough_info\", \"warning\": \"MOCK OUTPUT - deterministic placeholder, not a model result, not evidence.\"}" ;
     prov:wasAttributedTo <urn:sanctuary:agent:mock:qwen2.5-72b-instruct> ;
     prov:wasGeneratedBy <urn:sanctuary:x:swarm-ee1eb2f55fb1:SW:swarm:ex001:call-1> .
@@ -124,8 +124,8 @@ Answer with JSON only:
 <urn:sanctuary:x:swarm-ee1eb2f55fb1:SW:swarm:ex001:call-1> a prov:Activity,
         sn:ModelCall ;
     dcterms:isPartOf <urn:sanctuary:x:swarm-ee1eb2f55fb1:SW:swarm:ex001:activity> ;
-    prov:endedAtTime "2026-12-06T05:51:52.899000-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:52.899000-05:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-06T05:58:21.938000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:21.938000-05:00"^^xsd:dateTime ;
     prov:used <urn:sanctuary:x:swarm-ee1eb2f55fb1:SW:swarm:ex001:call-1:prompt> ;
     prov:wasAssociatedWith <urn:sanctuary:agent:mock:qwen2.5-72b-instruct> ;
     sn:param_max_tokens 512 ;
@@ -139,19 +139,20 @@ Answer with JSON only:
     rdfs:label "MOCK adapter for Qwen2.5-72B-Instruct" ;
     sn:isMock true ;
     sn:modelFamily "Alibaba Qwen" ;
-    sn:modelVersion "MOCK-0.1 (stand-in for Qwen2.5-72B-Instruct; no model was run)" .
+    sn:modelVersion "MOCK-0.1 (stand-in for Qwen2.5-72B-Instruct; no model was run)" ;
+    sn:quantization "fp8 (as served by DeepInfra)" .
 
 <urn:sanctuary:x:swarm-ee1eb2f55fb1:SW:swarm:ex001:activity> a prov:Activity,
         sn:ClaimRun,
         sw:SwarmRun ;
     dcterms:isPartOf <urn:sanctuary:run:swarm-ee1eb2f55fb1> ;
-    prov:endedAtTime "2026-12-06T05:51:52.899000-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:52.899000-05:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-06T05:58:21.938000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:21.938000-05:00"^^xsd:dateTime ;
     prov:used <urn:sanctuary:claim:ex001> ;
-    sn:co2eKg 1.339651e-08 ;
+    sn:co2eKg 1.567819e-08 ;
     sn:condition "SW" ;
-    sn:durationSeconds 4.824421e-02 ;
-    sn:energyKwh 3.485045e-08 ;
+    sn:durationSeconds 5.499761e-02 ;
+    sn:energyKwh 4.078613e-08 ;
     sn:energyMeasured true ;
     sn:energyMethod "codecarbon (OfflineEmissionsTracker)" ;
     sn:energyMethodVersion "3.3.3" ;
@@ -177,14 +178,14 @@ Answer with JSON only:
         <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-4:response> ;
     prov:wasGeneratedBy <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:activity> ;
     sn:isMock true ;
-    sn:minorityView "cross_checker (mistral-large-instruct-2411): supports",
+    sn:minorityView "cross_checker (mistral-large-2512): supports",
         "qwen2.5-72b-instruct: refutes",
         "second_opinion_verifier (llama-3.3-70b-instruct; spawned child with a right to challenge its parent): not_enough_info (differs from both)" ;
     sn:provenanceRecord <urn:sanctuary:prov:swarm-38ba68be7f7e:SW:swarm:ex002> ;
     sn:verdictStatus "contested" ;
     sw:contradiction "A third checker (llama-3.3-70b-instruct) reached 'not_enough_info', which differs from both the verifier and the cross-checker.",
-        "The cross-checker (mistral-large-instruct-2411) did not confirm the verifier's verdict (agree=True, cross-checker label=supports, verifier label=refutes).",
-        "The cross-checker's own answer is inconsistent: agree=true but its label differs from the verifier's." ;
+        "The cross-checker (mistral-large-2512) did not confirm the verifier's verdict (agree=False, cross-checker label=supports, verifier label=refutes).",
+        "The cross-checker reports that the verifier's citations do not support its verdict (attribution_ok=false)." ;
     sw:epistemicClass "speculation_or_interpretation" ;
     sw:gap "Checker confidence was not calibrated; no confidence figure is reported.",
         "Only the 2 source(s) supplied with the request were considered. No retrieval from the web or any archive was performed, so evidence outside them is unchecked.",
@@ -194,8 +195,8 @@ Answer with JSON only:
 <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:role-1> a prov:Activity,
         sw:RoleRun ;
     dcterms:isPartOf <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:activity> ;
-    prov:endedAtTime "2026-12-06T05:51:52.999000-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:52.999000-05:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-06T05:58:22.052000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:22.052000-05:00"^^xsd:dateTime ;
     prov:wasAssociatedWith <urn:sanctuary:agent:swarm:scoper> ;
     sw:depth 0 ;
     sw:kind "code" ;
@@ -206,8 +207,8 @@ Answer with JSON only:
 <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:role-2> a prov:Activity,
         sw:RoleRun ;
     dcterms:isPartOf <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:activity> ;
-    prov:endedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:52.999000-05:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-06T05:58:22.052000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:22.052000-05:00"^^xsd:dateTime ;
     prov:wasAssociatedWith <urn:sanctuary:agent:mock:qwen2.5-72b-instruct> ;
     sw:depth 0 ;
     sw:kind "model" ;
@@ -219,8 +220,8 @@ Answer with JSON only:
 <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:role-3> a prov:Activity,
         sw:RoleRun ;
     dcterms:isPartOf <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:activity> ;
-    prov:endedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-06T05:58:22.052000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:22.052000-05:00"^^xsd:dateTime ;
     prov:wasAssociatedWith <urn:sanctuary:agent:mock:qwen2.5-72b-instruct> ;
     sw:depth 0 ;
     sw:kind "model" ;
@@ -232,20 +233,20 @@ Answer with JSON only:
 <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:role-5> a prov:Activity,
         sw:RoleRun ;
     dcterms:isPartOf <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:activity> ;
-    prov:endedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-06T05:58:22.052000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:22.052000-05:00"^^xsd:dateTime ;
     prov:wasAssociatedWith <urn:sanctuary:agent:swarm:contradiction_finder> ;
     sw:depth 0 ;
     sw:kind "code" ;
-    sw:outputSha256 "9dab51f861c8b5a4472fb99ea73a0fcddad3d60d90993705ba6cacfc6eef343a" ;
+    sw:outputSha256 "5199c12cb9d705ada356f0eda58362731a07fa6d330733554cadab3f81de4c54" ;
     sw:role "contradiction_finder" ;
     sw:sequence 5 .
 
 <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:role-6> a prov:Activity,
         sw:RoleRun ;
     dcterms:isPartOf <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:activity> ;
-    prov:endedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-06T05:58:22.052000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:22.052000-05:00"^^xsd:dateTime ;
     prov:wasAssociatedWith <urn:sanctuary:agent:mock:llama-3.3-70b-instruct> ;
     prov:wasInformedBy <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:role-4> ;
     sw:depth 1 ;
@@ -259,8 +260,8 @@ Answer with JSON only:
 <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:role-7> a prov:Activity,
         sw:RoleRun ;
     dcterms:isPartOf <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:activity> ;
-    prov:endedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-06T05:58:22.052000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:22.052000-05:00"^^xsd:dateTime ;
     prov:wasAssociatedWith <urn:sanctuary:agent:swarm:gap_reporter> ;
     sw:depth 0 ;
     sw:kind "code" ;
@@ -392,7 +393,7 @@ Answer with JSON only:
 
 <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-4:response> a prov:Entity,
         sn:Response ;
-    prov:generatedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
+    prov:generatedAtTime "2026-12-06T05:58:22.052000-05:00"^^xsd:dateTime ;
     prov:value "{\"MOCK\": true, \"cited_sentences\": {\"example-source-b\": [0]}, \"cited_source_ids\": [\"example-source-b\"], \"confidence\": null, \"uncertainty\": \"mock output; no uncertainty estimate\", \"verdict\": \"not_enough_info\", \"warning\": \"MOCK OUTPUT - deterministic placeholder, not a model result, not evidence.\"}" ;
     prov:wasAttributedTo <urn:sanctuary:agent:mock:llama-3.3-70b-instruct> ;
     prov:wasGeneratedBy <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-4> .
@@ -400,8 +401,8 @@ Answer with JSON only:
 <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-1> a prov:Activity,
         sn:ModelCall ;
     dcterms:isPartOf <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:activity> ;
-    prov:endedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-06T05:58:22.052000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:22.052000-05:00"^^xsd:dateTime ;
     prov:used <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-1:prompt> ;
     prov:wasAssociatedWith <urn:sanctuary:agent:mock:qwen2.5-72b-instruct> ;
     sn:param_max_tokens 512 ;
@@ -413,7 +414,7 @@ Answer with JSON only:
 
 <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-1:response> a prov:Entity,
         sn:Response ;
-    prov:generatedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
+    prov:generatedAtTime "2026-12-06T05:58:22.052000-05:00"^^xsd:dateTime ;
     prov:value "{\"MOCK\": true, \"ranked_source_ids\": [\"example-source-a\", \"example-source-b\"], \"relevant_sentences\": {\"example-source-a\": [0], \"example-source-b\": [0]}, \"warning\": \"MOCK OUTPUT - deterministic placeholder, not a model result, not evidence.\"}" ;
     prov:wasAttributedTo <urn:sanctuary:agent:mock:qwen2.5-72b-instruct> ;
     prov:wasGeneratedBy <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-1> .
@@ -421,8 +422,8 @@ Answer with JSON only:
 <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-2> a prov:Activity,
         sn:ModelCall ;
     dcterms:isPartOf <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:activity> ;
-    prov:endedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-06T05:58:22.052000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:22.052000-05:00"^^xsd:dateTime ;
     prov:used <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-2:prompt> ;
     prov:wasAssociatedWith <urn:sanctuary:agent:mock:qwen2.5-72b-instruct> ;
     sn:param_max_tokens 512 ;
@@ -434,7 +435,7 @@ Answer with JSON only:
 
 <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-2:response> a prov:Entity,
         sn:Response ;
-    prov:generatedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
+    prov:generatedAtTime "2026-12-06T05:58:22.052000-05:00"^^xsd:dateTime ;
     prov:value "{\"MOCK\": true, \"cited_sentences\": {\"example-source-b\": [0]}, \"cited_source_ids\": [\"example-source-b\"], \"confidence\": null, \"uncertainty\": \"mock output; no uncertainty estimate\", \"verdict\": \"refutes\", \"warning\": \"MOCK OUTPUT - deterministic placeholder, not a model result, not evidence.\"}" ;
     prov:wasAttributedTo <urn:sanctuary:agent:mock:qwen2.5-72b-instruct> ;
     prov:wasGeneratedBy <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-2> .
@@ -442,10 +443,10 @@ Answer with JSON only:
 <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-3> a prov:Activity,
         sn:ModelCall ;
     dcterms:isPartOf <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:activity> ;
-    prov:endedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-06T05:58:22.052000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:22.052000-05:00"^^xsd:dateTime ;
     prov:used <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-3:prompt> ;
-    prov:wasAssociatedWith <urn:sanctuary:agent:mock:mistral-large-instruct-2411> ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:mock:mistral-large-2512> ;
     sn:param_max_tokens 512 ;
     sn:param_seed 0 ;
     sn:param_temperature 0 ;
@@ -455,16 +456,16 @@ Answer with JSON only:
 
 <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-3:response> a prov:Entity,
         sn:Response ;
-    prov:generatedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
-    prov:value "{\"MOCK\": true, \"agree\": true, \"attribution_ok\": true, \"cited_source_ids\": [\"example-source-b\"], \"notes\": \"mock\", \"verdict\": \"supports\", \"warning\": \"MOCK OUTPUT - deterministic placeholder, not a model result, not evidence.\"}" ;
-    prov:wasAttributedTo <urn:sanctuary:agent:mock:mistral-large-instruct-2411> ;
+    prov:generatedAtTime "2026-12-06T05:58:22.052000-05:00"^^xsd:dateTime ;
+    prov:value "{\"MOCK\": true, \"agree\": false, \"attribution_ok\": false, \"cited_source_ids\": [\"example-source-a\"], \"notes\": \"mock\", \"verdict\": \"supports\", \"warning\": \"MOCK OUTPUT - deterministic placeholder, not a model result, not evidence.\"}" ;
+    prov:wasAttributedTo <urn:sanctuary:agent:mock:mistral-large-2512> ;
     prov:wasGeneratedBy <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-3> .
 
 <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-4> a prov:Activity,
         sn:ModelCall ;
     dcterms:isPartOf <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:activity> ;
-    prov:endedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-06T05:58:22.052000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:22.052000-05:00"^^xsd:dateTime ;
     prov:used <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-4:prompt> ;
     prov:wasAssociatedWith <urn:sanctuary:agent:mock:llama-3.3-70b-instruct> ;
     sn:param_max_tokens 512 ;
@@ -477,12 +478,12 @@ Answer with JSON only:
 <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:role-4> a prov:Activity,
         sw:RoleRun ;
     dcterms:isPartOf <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:activity> ;
-    prov:endedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
-    prov:wasAssociatedWith <urn:sanctuary:agent:mock:mistral-large-instruct-2411> ;
+    prov:endedAtTime "2026-12-06T05:58:22.052000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:22.052000-05:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:mock:mistral-large-2512> ;
     sw:depth 0 ;
     sw:kind "model" ;
-    sw:outputSha256 "4dbfce3b3278fb9ba3970519834e6e6c6d31c749fdd8b6180cea89114f8b27b2" ;
+    sw:outputSha256 "d3f82b4f3129c89bcf375ad553d02b49aea41ea5d6348af605f098db3e221773" ;
     sw:role "cross_checker" ;
     sw:sequence 4 ;
     sw:usedCall <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-3> .
@@ -491,13 +492,15 @@ Answer with JSON only:
     rdfs:label "MOCK adapter for Llama-3.3-70B-Instruct" ;
     sn:isMock true ;
     sn:modelFamily "Meta Llama" ;
-    sn:modelVersion "MOCK-0.1 (stand-in for Llama-3.3-70B-Instruct; no model was run)" .
+    sn:modelVersion "MOCK-0.1 (stand-in for Llama-3.3-70B-Instruct; no model was run)" ;
+    sn:quantization "fp8 (Turbo variant, as served by DeepInfra)" .
 
-<urn:sanctuary:agent:mock:mistral-large-instruct-2411> a prov:SoftwareAgent ;
-    rdfs:label "MOCK adapter for Mistral-Large-Instruct-2411" ;
+<urn:sanctuary:agent:mock:mistral-large-2512> a prov:SoftwareAgent ;
+    rdfs:label "MOCK adapter for Mistral Large 3 (2512)" ;
     sn:isMock true ;
     sn:modelFamily "Mistral AI" ;
-    sn:modelVersion "MOCK-0.1 (stand-in for Mistral-Large-Instruct-2411; no model was run)" .
+    sn:modelVersion "MOCK-0.1 (stand-in for Mistral Large 3 (2512); no model was run)" ;
+    sn:quantization "not stated on the pages checked; record at run time" .
 
 <urn:sanctuary:source:example-source-a> a prov:Entity,
         sn:Source ;
@@ -519,19 +522,20 @@ Answer with JSON only:
     rdfs:label "MOCK adapter for Qwen2.5-72B-Instruct" ;
     sn:isMock true ;
     sn:modelFamily "Alibaba Qwen" ;
-    sn:modelVersion "MOCK-0.1 (stand-in for Qwen2.5-72B-Instruct; no model was run)" .
+    sn:modelVersion "MOCK-0.1 (stand-in for Qwen2.5-72B-Instruct; no model was run)" ;
+    sn:quantization "fp8 (as served by DeepInfra)" .
 
 <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:activity> a prov:Activity,
         sn:ClaimRun,
         sw:SwarmRun ;
     dcterms:isPartOf <urn:sanctuary:run:swarm-38ba68be7f7e> ;
-    prov:endedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-06T05:58:22.052000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:22.052000-05:00"^^xsd:dateTime ;
     prov:used <urn:sanctuary:claim:ex002> ;
-    sn:co2eKg 9.181611e-09 ;
+    sn:co2eKg 4.887318e-09 ;
     sn:condition "SW" ;
-    sn:durationSeconds 1.216658e-02 ;
-    sn:energyKwh 2.388556e-08 ;
+    sn:durationSeconds 1.254063e-02 ;
+    sn:energyKwh 1.271415e-08 ;
     sn:energyMeasured true ;
     sn:energyMethod "codecarbon (OfflineEmissionsTracker)" ;
     sn:energyMethodVersion "3.3.3" ;
@@ -556,10 +560,12 @@ Answer with JSON only:
         <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:call-3:response> ;
     prov:wasGeneratedBy <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:activity> ;
     sn:isMock true ;
-    sn:minorityView "llama-3.3-70b-instruct: supports" ;
+    sn:minorityView "llama-3.3-70b-instruct: supports",
+        "mistral-large-2512: refutes",
+        "qwen2.5-72b-instruct: not_enough_info" ;
     sn:provenanceRecord <urn:sanctuary:prov:swarm-99eab7e3e514:SW:swarm:ex003> ;
-    sn:verdictStatus "not_enough_info" ;
-    sw:contradiction "Checkers disagree: {'qwen2.5-72b-instruct': 'not_enough_info', 'mistral-large-instruct-2411': 'not_enough_info', 'llama-3.3-70b-instruct': 'supports'}." ;
+    sn:verdictStatus "contested" ;
+    sw:contradiction "Checkers disagree: {'qwen2.5-72b-instruct': 'not_enough_info', 'mistral-large-2512': 'refutes', 'llama-3.3-70b-instruct': 'supports'}." ;
     sw:epistemicClass "speculation_or_interpretation" ;
     sw:gap "Checker confidence was not calibrated; no confidence figure is reported.",
         "Only the 1 source(s) supplied with the request were considered. No retrieval from the web or any archive was performed, so evidence outside them is unchecked.",
@@ -570,8 +576,8 @@ Answer with JSON only:
 <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:role-1> a prov:Activity,
         sw:RoleRun ;
     dcterms:isPartOf <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:activity> ;
-    prov:endedAtTime "2026-12-06T05:51:53.045000-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:53.045000-05:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-06T05:58:22.102000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:22.102000-05:00"^^xsd:dateTime ;
     prov:wasAssociatedWith <urn:sanctuary:agent:swarm:scoper> ;
     sw:depth 0 ;
     sw:kind "code" ;
@@ -582,8 +588,8 @@ Answer with JSON only:
 <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:role-2> a prov:Activity,
         sw:RoleRun ;
     dcterms:isPartOf <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:activity> ;
-    prov:endedAtTime "2026-12-06T05:51:53.045000-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:53.045000-05:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-06T05:58:22.102000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:22.102000-05:00"^^xsd:dateTime ;
     prov:wasAssociatedWith <urn:sanctuary:agent:mock:qwen2.5-72b-instruct> ;
     sw:depth 0 ;
     sw:kind "model" ;
@@ -595,12 +601,12 @@ Answer with JSON only:
 <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:role-3> a prov:Activity,
         sw:RoleRun ;
     dcterms:isPartOf <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:activity> ;
-    prov:endedAtTime "2026-12-06T05:51:53.046000-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:53.045000-05:00"^^xsd:dateTime ;
-    prov:wasAssociatedWith <urn:sanctuary:agent:mock:mistral-large-instruct-2411> ;
+    prov:endedAtTime "2026-12-06T05:58:22.102000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:22.102000-05:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:mock:mistral-large-2512> ;
     sw:depth 0 ;
     sw:kind "model" ;
-    sw:outputSha256 "f0a9e7d86cd8b728d80015c8a6c5399ab762cacb706bed2bf81b936d9433f1e2" ;
+    sw:outputSha256 "dca19924410a49a7abab02bfacb4d5d3828f7a7dd087f4f06e8f88030689baf8" ;
     sw:role "verifier" ;
     sw:sequence 3 ;
     sw:usedCall <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:call-2> .
@@ -608,8 +614,8 @@ Answer with JSON only:
 <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:role-4> a prov:Activity,
         sw:RoleRun ;
     dcterms:isPartOf <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:activity> ;
-    prov:endedAtTime "2026-12-06T05:51:53.046000-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:53.046000-05:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-06T05:58:22.102000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:22.102000-05:00"^^xsd:dateTime ;
     prov:wasAssociatedWith <urn:sanctuary:agent:mock:llama-3.3-70b-instruct> ;
     sw:depth 0 ;
     sw:kind "model" ;
@@ -621,20 +627,20 @@ Answer with JSON only:
 <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:role-5> a prov:Activity,
         sw:RoleRun ;
     dcterms:isPartOf <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:activity> ;
-    prov:endedAtTime "2026-12-06T05:51:53.046000-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:53.046000-05:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-06T05:58:22.102000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:22.102000-05:00"^^xsd:dateTime ;
     prov:wasAssociatedWith <urn:sanctuary:agent:swarm:contradiction_finder> ;
     sw:depth 0 ;
     sw:kind "code" ;
-    sw:outputSha256 "ae8a4eac5fba31eb129e89cecfdf62d1db24ab233484111e896c0df32e433bce" ;
+    sw:outputSha256 "b4c24ba8159ee3ec07b6668177bde6f4158501b9dd13d02676c2aa6c784dd283" ;
     sw:role "contradiction_finder" ;
     sw:sequence 5 .
 
 <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:role-6> a prov:Activity,
         sw:RoleRun ;
     dcterms:isPartOf <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:activity> ;
-    prov:endedAtTime "2026-12-06T05:51:53.046000-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:53.046000-05:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-06T05:58:22.103000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:22.103000-05:00"^^xsd:dateTime ;
     prov:wasAssociatedWith <urn:sanctuary:agent:swarm:gap_reporter> ;
     sw:depth 0 ;
     sw:kind "code" ;
@@ -721,7 +727,7 @@ Answer with JSON only:
 
 <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:call-3:response> a prov:Entity,
         sn:Response ;
-    prov:generatedAtTime "2026-12-06T05:51:53.046000-05:00"^^xsd:dateTime ;
+    prov:generatedAtTime "2026-12-06T05:58:22.102000-05:00"^^xsd:dateTime ;
     prov:value "{\"MOCK\": true, \"cited_sentences\": {\"example-source-c\": [0]}, \"cited_source_ids\": [\"example-source-c\"], \"confidence\": null, \"uncertainty\": \"mock output; no uncertainty estimate\", \"verdict\": \"supports\", \"warning\": \"MOCK OUTPUT - deterministic placeholder, not a model result, not evidence.\"}" ;
     prov:wasAttributedTo <urn:sanctuary:agent:mock:llama-3.3-70b-instruct> ;
     prov:wasGeneratedBy <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:call-3> .
@@ -729,8 +735,8 @@ Answer with JSON only:
 <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:call-1> a prov:Activity,
         sn:ModelCall ;
     dcterms:isPartOf <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:activity> ;
-    prov:endedAtTime "2026-12-06T05:51:53.045000-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:53.045000-05:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-06T05:58:22.102000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:22.102000-05:00"^^xsd:dateTime ;
     prov:used <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:call-1:prompt> ;
     prov:wasAssociatedWith <urn:sanctuary:agent:mock:qwen2.5-72b-instruct> ;
     sn:param_max_tokens 512 ;
@@ -742,7 +748,7 @@ Answer with JSON only:
 
 <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:call-1:response> a prov:Entity,
         sn:Response ;
-    prov:generatedAtTime "2026-12-06T05:51:53.045000-05:00"^^xsd:dateTime ;
+    prov:generatedAtTime "2026-12-06T05:58:22.102000-05:00"^^xsd:dateTime ;
     prov:value "{\"MOCK\": true, \"cited_sentences\": {\"example-source-c\": [0]}, \"cited_source_ids\": [\"example-source-c\"], \"confidence\": null, \"uncertainty\": \"mock output; no uncertainty estimate\", \"verdict\": \"not_enough_info\", \"warning\": \"MOCK OUTPUT - deterministic placeholder, not a model result, not evidence.\"}" ;
     prov:wasAttributedTo <urn:sanctuary:agent:mock:qwen2.5-72b-instruct> ;
     prov:wasGeneratedBy <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:call-1> .
@@ -750,10 +756,10 @@ Answer with JSON only:
 <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:call-2> a prov:Activity,
         sn:ModelCall ;
     dcterms:isPartOf <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:activity> ;
-    prov:endedAtTime "2026-12-06T05:51:53.046000-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:53.046000-05:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-06T05:58:22.102000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:22.102000-05:00"^^xsd:dateTime ;
     prov:used <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:call-2:prompt> ;
-    prov:wasAssociatedWith <urn:sanctuary:agent:mock:mistral-large-instruct-2411> ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:mock:mistral-large-2512> ;
     sn:param_max_tokens 512 ;
     sn:param_seed 0 ;
     sn:param_temperature 0 ;
@@ -763,16 +769,16 @@ Answer with JSON only:
 
 <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:call-2:response> a prov:Entity,
         sn:Response ;
-    prov:generatedAtTime "2026-12-06T05:51:53.046000-05:00"^^xsd:dateTime ;
-    prov:value "{\"MOCK\": true, \"cited_sentences\": {\"example-source-c\": [0]}, \"cited_source_ids\": [\"example-source-c\"], \"confidence\": null, \"uncertainty\": \"mock output; no uncertainty estimate\", \"verdict\": \"not_enough_info\", \"warning\": \"MOCK OUTPUT - deterministic placeholder, not a model result, not evidence.\"}" ;
-    prov:wasAttributedTo <urn:sanctuary:agent:mock:mistral-large-instruct-2411> ;
+    prov:generatedAtTime "2026-12-06T05:58:22.102000-05:00"^^xsd:dateTime ;
+    prov:value "{\"MOCK\": true, \"cited_sentences\": {\"example-source-c\": [0]}, \"cited_source_ids\": [\"example-source-c\"], \"confidence\": null, \"uncertainty\": \"mock output; no uncertainty estimate\", \"verdict\": \"refutes\", \"warning\": \"MOCK OUTPUT - deterministic placeholder, not a model result, not evidence.\"}" ;
+    prov:wasAttributedTo <urn:sanctuary:agent:mock:mistral-large-2512> ;
     prov:wasGeneratedBy <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:call-2> .
 
 <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:call-3> a prov:Activity,
         sn:ModelCall ;
     dcterms:isPartOf <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:activity> ;
-    prov:endedAtTime "2026-12-06T05:51:53.046000-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:53.046000-05:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-06T05:58:22.102000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:22.102000-05:00"^^xsd:dateTime ;
     prov:used <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:call-3:prompt> ;
     prov:wasAssociatedWith <urn:sanctuary:agent:mock:llama-3.3-70b-instruct> ;
     sn:param_max_tokens 512 ;
@@ -786,19 +792,22 @@ Answer with JSON only:
     rdfs:label "MOCK adapter for Llama-3.3-70B-Instruct" ;
     sn:isMock true ;
     sn:modelFamily "Meta Llama" ;
-    sn:modelVersion "MOCK-0.1 (stand-in for Llama-3.3-70B-Instruct; no model was run)" .
+    sn:modelVersion "MOCK-0.1 (stand-in for Llama-3.3-70B-Instruct; no model was run)" ;
+    sn:quantization "fp8 (Turbo variant, as served by DeepInfra)" .
 
-<urn:sanctuary:agent:mock:mistral-large-instruct-2411> a prov:SoftwareAgent ;
-    rdfs:label "MOCK adapter for Mistral-Large-Instruct-2411" ;
+<urn:sanctuary:agent:mock:mistral-large-2512> a prov:SoftwareAgent ;
+    rdfs:label "MOCK adapter for Mistral Large 3 (2512)" ;
     sn:isMock true ;
     sn:modelFamily "Mistral AI" ;
-    sn:modelVersion "MOCK-0.1 (stand-in for Mistral-Large-Instruct-2411; no model was run)" .
+    sn:modelVersion "MOCK-0.1 (stand-in for Mistral Large 3 (2512); no model was run)" ;
+    sn:quantization "not stated on the pages checked; record at run time" .
 
 <urn:sanctuary:agent:mock:qwen2.5-72b-instruct> a prov:SoftwareAgent ;
     rdfs:label "MOCK adapter for Qwen2.5-72B-Instruct" ;
     sn:isMock true ;
     sn:modelFamily "Alibaba Qwen" ;
-    sn:modelVersion "MOCK-0.1 (stand-in for Qwen2.5-72B-Instruct; no model was run)" .
+    sn:modelVersion "MOCK-0.1 (stand-in for Qwen2.5-72B-Instruct; no model was run)" ;
+    sn:quantization "fp8 (as served by DeepInfra)" .
 
 <urn:sanctuary:source:example-source-c> a prov:Entity,
         sn:Source ;
@@ -814,13 +823,13 @@ Answer with JSON only:
         sn:ClaimRun,
         sw:SwarmRun ;
     dcterms:isPartOf <urn:sanctuary:run:swarm-99eab7e3e514> ;
-    prov:endedAtTime "2026-12-06T05:51:53.046000-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:53.045000-05:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-06T05:58:22.102000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:22.102000-05:00"^^xsd:dateTime ;
     prov:used <urn:sanctuary:claim:ex003> ;
-    sn:co2eKg 8.851781e-09 ;
+    sn:co2eKg 8.764197e-09 ;
     sn:condition "SW" ;
-    sn:durationSeconds 1.182447e-02 ;
-    sn:energyKwh 2.302753e-08 ;
+    sn:durationSeconds 1.16555e-02 ;
+    sn:energyKwh 2.279968e-08 ;
     sn:energyMeasured true ;
     sn:energyMethod "codecarbon (OfflineEmissionsTracker)" ;
     sn:energyMethodVersion "3.3.3" ;
@@ -846,12 +855,13 @@ Answer with JSON only:
         <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-4:response> ;
     prov:wasGeneratedBy <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:activity> ;
     sn:isMock true ;
-    sn:minorityView "cross_checker (mistral-large-instruct-2411): supports",
+    sn:minorityView "cross_checker (mistral-large-2512): supports",
         "qwen2.5-72b-instruct: refutes",
         "second_opinion_verifier (llama-3.3-70b-instruct; spawned child with a right to challenge its parent): refutes (agrees with the verifier)" ;
     sn:provenanceRecord <urn:sanctuary:prov:swarm-31fcb0ad8e90:SW:swarm:ex004> ;
     sn:verdictStatus "contested" ;
-    sw:contradiction "The cross-checker (mistral-large-instruct-2411) did not confirm the verifier's verdict (agree=False, cross-checker label=supports, verifier label=refutes)." ;
+    sw:contradiction "The cross-checker (mistral-large-2512) did not confirm the verifier's verdict (agree=True, cross-checker label=supports, verifier label=refutes).",
+        "The cross-checker's own answer is inconsistent: agree=true but its label differs from the verifier's." ;
     sw:epistemicClass "speculation_or_interpretation" ;
     sw:gap "Checker confidence was not calibrated; no confidence figure is reported.",
         "Only the 1 source(s) supplied with the request were considered. No retrieval from the web or any archive was performed, so evidence outside them is unchecked.",
@@ -861,8 +871,8 @@ Answer with JSON only:
 <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:role-1> a prov:Activity,
         sw:RoleRun ;
     dcterms:isPartOf <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:activity> ;
-    prov:endedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-06T05:58:22.145000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:22.145000-05:00"^^xsd:dateTime ;
     prov:wasAssociatedWith <urn:sanctuary:agent:swarm:scoper> ;
     sw:depth 0 ;
     sw:kind "code" ;
@@ -873,8 +883,8 @@ Answer with JSON only:
 <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:role-2> a prov:Activity,
         sw:RoleRun ;
     dcterms:isPartOf <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:activity> ;
-    prov:endedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-06T05:58:22.146000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:22.145000-05:00"^^xsd:dateTime ;
     prov:wasAssociatedWith <urn:sanctuary:agent:mock:qwen2.5-72b-instruct> ;
     sw:depth 0 ;
     sw:kind "model" ;
@@ -886,8 +896,8 @@ Answer with JSON only:
 <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:role-3> a prov:Activity,
         sw:RoleRun ;
     dcterms:isPartOf <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:activity> ;
-    prov:endedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-06T05:58:22.146000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:22.146000-05:00"^^xsd:dateTime ;
     prov:wasAssociatedWith <urn:sanctuary:agent:mock:qwen2.5-72b-instruct> ;
     sw:depth 0 ;
     sw:kind "model" ;
@@ -899,20 +909,20 @@ Answer with JSON only:
 <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:role-5> a prov:Activity,
         sw:RoleRun ;
     dcterms:isPartOf <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:activity> ;
-    prov:endedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-06T05:58:22.146000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:22.146000-05:00"^^xsd:dateTime ;
     prov:wasAssociatedWith <urn:sanctuary:agent:swarm:contradiction_finder> ;
     sw:depth 0 ;
     sw:kind "code" ;
-    sw:outputSha256 "884ffaafafb45cca4974f0ff45b5c49055bec5411f52fca4787846613ec515ad" ;
+    sw:outputSha256 "bf42c156b46386a719c4c6ddeab581cbbf34702cd1e1a3da04eb62c82023b4f4" ;
     sw:role "contradiction_finder" ;
     sw:sequence 5 .
 
 <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:role-6> a prov:Activity,
         sw:RoleRun ;
     dcterms:isPartOf <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:activity> ;
-    prov:endedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-06T05:58:22.146000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:22.146000-05:00"^^xsd:dateTime ;
     prov:wasAssociatedWith <urn:sanctuary:agent:mock:llama-3.3-70b-instruct> ;
     prov:wasInformedBy <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:role-4> ;
     sw:depth 1 ;
@@ -926,8 +936,8 @@ Answer with JSON only:
 <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:role-7> a prov:Activity,
         sw:RoleRun ;
     dcterms:isPartOf <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:activity> ;
-    prov:endedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-06T05:58:22.146000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:22.146000-05:00"^^xsd:dateTime ;
     prov:wasAssociatedWith <urn:sanctuary:agent:swarm:gap_reporter> ;
     sw:depth 0 ;
     sw:kind "code" ;
@@ -1047,7 +1057,7 @@ Answer with JSON only:
 
 <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-4:response> a prov:Entity,
         sn:Response ;
-    prov:generatedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:generatedAtTime "2026-12-06T05:58:22.146000-05:00"^^xsd:dateTime ;
     prov:value "{\"MOCK\": true, \"cited_sentences\": {\"example-source-a\": [0]}, \"cited_source_ids\": [\"example-source-a\"], \"confidence\": null, \"uncertainty\": \"mock output; no uncertainty estimate\", \"verdict\": \"refutes\", \"warning\": \"MOCK OUTPUT - deterministic placeholder, not a model result, not evidence.\"}" ;
     prov:wasAttributedTo <urn:sanctuary:agent:mock:llama-3.3-70b-instruct> ;
     prov:wasGeneratedBy <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-4> .
@@ -1055,8 +1065,8 @@ Answer with JSON only:
 <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-1> a prov:Activity,
         sn:ModelCall ;
     dcterms:isPartOf <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:activity> ;
-    prov:endedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-06T05:58:22.145000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:22.145000-05:00"^^xsd:dateTime ;
     prov:used <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-1:prompt> ;
     prov:wasAssociatedWith <urn:sanctuary:agent:mock:qwen2.5-72b-instruct> ;
     sn:param_max_tokens 512 ;
@@ -1068,7 +1078,7 @@ Answer with JSON only:
 
 <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-1:response> a prov:Entity,
         sn:Response ;
-    prov:generatedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:generatedAtTime "2026-12-06T05:58:22.145000-05:00"^^xsd:dateTime ;
     prov:value "{\"MOCK\": true, \"ranked_source_ids\": [\"example-source-a\"], \"relevant_sentences\": {\"example-source-a\": [0]}, \"warning\": \"MOCK OUTPUT - deterministic placeholder, not a model result, not evidence.\"}" ;
     prov:wasAttributedTo <urn:sanctuary:agent:mock:qwen2.5-72b-instruct> ;
     prov:wasGeneratedBy <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-1> .
@@ -1076,8 +1086,8 @@ Answer with JSON only:
 <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-2> a prov:Activity,
         sn:ModelCall ;
     dcterms:isPartOf <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:activity> ;
-    prov:endedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-06T05:58:22.146000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:22.146000-05:00"^^xsd:dateTime ;
     prov:used <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-2:prompt> ;
     prov:wasAssociatedWith <urn:sanctuary:agent:mock:qwen2.5-72b-instruct> ;
     sn:param_max_tokens 512 ;
@@ -1089,7 +1099,7 @@ Answer with JSON only:
 
 <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-2:response> a prov:Entity,
         sn:Response ;
-    prov:generatedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:generatedAtTime "2026-12-06T05:58:22.146000-05:00"^^xsd:dateTime ;
     prov:value "{\"MOCK\": true, \"cited_sentences\": {\"example-source-a\": [0]}, \"cited_source_ids\": [\"example-source-a\"], \"confidence\": null, \"uncertainty\": \"mock output; no uncertainty estimate\", \"verdict\": \"refutes\", \"warning\": \"MOCK OUTPUT - deterministic placeholder, not a model result, not evidence.\"}" ;
     prov:wasAttributedTo <urn:sanctuary:agent:mock:qwen2.5-72b-instruct> ;
     prov:wasGeneratedBy <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-2> .
@@ -1097,10 +1107,10 @@ Answer with JSON only:
 <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-3> a prov:Activity,
         sn:ModelCall ;
     dcterms:isPartOf <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:activity> ;
-    prov:endedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-06T05:58:22.146000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:22.146000-05:00"^^xsd:dateTime ;
     prov:used <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-3:prompt> ;
-    prov:wasAssociatedWith <urn:sanctuary:agent:mock:mistral-large-instruct-2411> ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:mock:mistral-large-2512> ;
     sn:param_max_tokens 512 ;
     sn:param_seed 0 ;
     sn:param_temperature 0 ;
@@ -1110,16 +1120,16 @@ Answer with JSON only:
 
 <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-3:response> a prov:Entity,
         sn:Response ;
-    prov:generatedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
-    prov:value "{\"MOCK\": true, \"agree\": false, \"attribution_ok\": true, \"cited_source_ids\": [\"example-source-a\"], \"notes\": \"mock\", \"verdict\": \"supports\", \"warning\": \"MOCK OUTPUT - deterministic placeholder, not a model result, not evidence.\"}" ;
-    prov:wasAttributedTo <urn:sanctuary:agent:mock:mistral-large-instruct-2411> ;
+    prov:generatedAtTime "2026-12-06T05:58:22.146000-05:00"^^xsd:dateTime ;
+    prov:value "{\"MOCK\": true, \"agree\": true, \"attribution_ok\": true, \"cited_source_ids\": [\"example-source-a\"], \"notes\": \"mock\", \"verdict\": \"supports\", \"warning\": \"MOCK OUTPUT - deterministic placeholder, not a model result, not evidence.\"}" ;
+    prov:wasAttributedTo <urn:sanctuary:agent:mock:mistral-large-2512> ;
     prov:wasGeneratedBy <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-3> .
 
 <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-4> a prov:Activity,
         sn:ModelCall ;
     dcterms:isPartOf <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:activity> ;
-    prov:endedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-06T05:58:22.146000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:22.146000-05:00"^^xsd:dateTime ;
     prov:used <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-4:prompt> ;
     prov:wasAssociatedWith <urn:sanctuary:agent:mock:llama-3.3-70b-instruct> ;
     sn:param_max_tokens 512 ;
@@ -1132,12 +1142,12 @@ Answer with JSON only:
 <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:role-4> a prov:Activity,
         sw:RoleRun ;
     dcterms:isPartOf <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:activity> ;
-    prov:endedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
-    prov:wasAssociatedWith <urn:sanctuary:agent:mock:mistral-large-instruct-2411> ;
+    prov:endedAtTime "2026-12-06T05:58:22.146000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:22.146000-05:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:mock:mistral-large-2512> ;
     sw:depth 0 ;
     sw:kind "model" ;
-    sw:outputSha256 "481e1f2995f3f5607e223351a85502da292c4280599f8a9fa773b69a21df85a9" ;
+    sw:outputSha256 "c1fc4eee376dd5c7a0203a69a4ce4c4e9b8484dd8a0ec693bf6ecd953b0d116f" ;
     sw:role "cross_checker" ;
     sw:sequence 4 ;
     sw:usedCall <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-3> .
@@ -1146,13 +1156,15 @@ Answer with JSON only:
     rdfs:label "MOCK adapter for Llama-3.3-70B-Instruct" ;
     sn:isMock true ;
     sn:modelFamily "Meta Llama" ;
-    sn:modelVersion "MOCK-0.1 (stand-in for Llama-3.3-70B-Instruct; no model was run)" .
+    sn:modelVersion "MOCK-0.1 (stand-in for Llama-3.3-70B-Instruct; no model was run)" ;
+    sn:quantization "fp8 (Turbo variant, as served by DeepInfra)" .
 
-<urn:sanctuary:agent:mock:mistral-large-instruct-2411> a prov:SoftwareAgent ;
-    rdfs:label "MOCK adapter for Mistral-Large-Instruct-2411" ;
+<urn:sanctuary:agent:mock:mistral-large-2512> a prov:SoftwareAgent ;
+    rdfs:label "MOCK adapter for Mistral Large 3 (2512)" ;
     sn:isMock true ;
     sn:modelFamily "Mistral AI" ;
-    sn:modelVersion "MOCK-0.1 (stand-in for Mistral-Large-Instruct-2411; no model was run)" .
+    sn:modelVersion "MOCK-0.1 (stand-in for Mistral Large 3 (2512); no model was run)" ;
+    sn:quantization "not stated on the pages checked; record at run time" .
 
 <urn:sanctuary:source:example-source-a> a prov:Entity,
         sn:Source ;
@@ -1168,19 +1180,20 @@ Answer with JSON only:
     rdfs:label "MOCK adapter for Qwen2.5-72B-Instruct" ;
     sn:isMock true ;
     sn:modelFamily "Alibaba Qwen" ;
-    sn:modelVersion "MOCK-0.1 (stand-in for Qwen2.5-72B-Instruct; no model was run)" .
+    sn:modelVersion "MOCK-0.1 (stand-in for Qwen2.5-72B-Instruct; no model was run)" ;
+    sn:quantization "fp8 (as served by DeepInfra)" .
 
 <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:activity> a prov:Activity,
         sn:ClaimRun,
         sw:SwarmRun ;
     dcterms:isPartOf <urn:sanctuary:run:swarm-31fcb0ad8e90> ;
-    prov:endedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-06T05:58:22.146000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:58:22.145000-05:00"^^xsd:dateTime ;
     prov:used <urn:sanctuary:claim:ex004> ;
-    sn:co2eKg 4.064594e-09 ;
+    sn:co2eKg 5.488135e-09 ;
     sn:condition "SW" ;
-    sn:durationSeconds 1.105121e-02 ;
-    sn:energyKwh 1.057387e-08 ;
+    sn:durationSeconds 1.367463e-02 ;
+    sn:energyKwh 1.427715e-08 ;
     sn:energyMeasured true ;
     sn:energyMethod "codecarbon (OfflineEmissionsTracker)" ;
     sn:energyMethodVersion "3.3.3" ;

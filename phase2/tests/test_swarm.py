@@ -367,13 +367,34 @@ class Guards(unittest.TestCase):
         out = self.O.run("nonsense")
         self.assertEqual(out.envelope["error"]["code"], "payload_invalid")
 
+    def _research_only_cfg(self):
+        """Fixture: the shipped config with the cross-checker's license set to a research-only one (the guard logic is what is tested)."""
+        import copy
+        cfg = copy.deepcopy(yaml.safe_load(read(ROOT / "config/models.yaml")))
+        cfg["models"]["mistral-large-2512"]["license"] = "Mistral AI Research License MRL-0.1 (research / non-commercial)"
+        return cfg
+
     def test_commercial_use_refuses_research_only_models(self):
-        self.refused(req(tier="cross_checked", commercial_use=True), "payload_invalid")
-        self.refused(req(tier="majority_vote", commercial_use=True), "payload_invalid")
-        out = self.O.run(req(tier="single_model", commercial_use=True))
+        cfg = self._research_only_cfg()
+        o = Orchestrator(energy=False, models_cfg=cfg)
+        for tier in ("cross_checked",):
+            out = o.run(req(tier=tier, commercial_use=True))
+            self.assertFalse(out.ok)
+            self.assertEqual(out.envelope["error"]["code"], "payload_invalid")
+        out = o.run(req(tier="single_model", commercial_use=True))
         self.assertTrue(out.ok)  # the single_model verifier is Qwen, not research-only
-        o2 = Orchestrator(energy=False, config_overrides={"deployment": {"commercial_use": True}})
+        o2 = Orchestrator(energy=False, models_cfg=cfg, config_overrides={"deployment": {"commercial_use": True}})
         self.assertFalse(o2.run(req(tier="cross_checked")).ok)
+        # without commercial use the research-only fixture is not refused
+        self.assertTrue(o.run(req(tier="cross_checked")).ok)
+
+    def test_shipped_config_has_no_research_only_model_in_use(self):
+        from phase2.swarm import roles as R
+        cfg = yaml.safe_load(read(ROOT / "config/models.yaml"))
+        self.assertFalse(R.research_only(cfg, "mistral-large-2512"))
+        out = Orchestrator(energy=False).run(req(tier="cross_checked", commercial_use=True))
+        self.assertTrue(out.ok)
+        self.assertNotIn("2411", out.report["license_note"])
 
     def test_refusals_say_nothing_was_kept_or_measured_as_zero(self):
         out = self.refused(req(sources=[]), "payload_invalid")

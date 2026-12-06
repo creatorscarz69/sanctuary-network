@@ -7,6 +7,6 @@ limits:
   max_sources: 5              # hard ceiling 10
   max_claim_chars: 2000       # Truth Beacon hand-off limit (ARCHITECTURE section 4.2 (a))
 deployment:
-  commercial_use: false       # true makes research-only models (Mistral MRL-0.1) refuse. Seer rewards and app revenue are commercial.
+  commercial_use: false       # true makes any model whose license string says research or non-commercial refuse (none of the models in the current config does). Seer rewards and app revenue are commercial.
 owner_decision:
   live_model_access: undecided   # live adapters refuse unless this is "approved" AND models.yaml access_method is set

@@ -176,7 +176,7 @@ The handoff success criterion: *a claim can be investigated by the swarm and ret
 5. **No diagnosis of people.** A claim about a person's health, character, or worth is out of scope for automated verdicts.
 6. **Bounded, non-recursive Spawn only.** Recursive child swarms stay parked in [FUTURE.md](../FUTURE.md) and are impossible in the build (depth 1, at most 2 children, fixed allow-list of child kinds, model output cannot spawn). Children inherit every charter rule including no Seer paywalls. Pending owner approval (ADR-P2-0004).
 7. **Human data needs consent.** A claim the participant types is not sent to any checker unless consent covers `verify`.
-8. **License limits.** If the cross-checker is Mistral-Large-Instruct-2411 (research license, ADR-0007), the swarm must not be used for any revenue-bearing function, including Seer rewards funding.
+8. **License limits.** The cross-checker is now Mistral Large 3 2512 (Apache-2.0 weights, ADR-0018), so the earlier research-license limit no longer applies to the current config. Hosted-API terms were not reviewed. The swarm still refuses commercial use of any model whose license says research or non-commercial, and a model change must re-check this.
 9. **Honest limits.** Every swarm output must state its tier, which model families took part (or that none did), and what was not checked.
 
 ### 3.4 Build status (2026-12-06)
