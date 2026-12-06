@@ -220,8 +220,19 @@ The finding is documented in [data/DATA_CARD.md](data/DATA_CARD.md). This projec
 **Status.** Accepted by owner, 2026-12-06 (America/New_York), through the owner placeholder resolution form, signed Richard Paul Shover II.
 
 **Decision.**
-1. Owner name for authorship: **Richard Paul Shover II**. It replaces `[OWNER SURNAME TBD]` in the root LICENSE, PREREGISTRATION, README, CONTRIBUTORS and two-page summary. The full byline format (affiliation, ORCID, etc.) is still **[BYLINE FORMAT TBD]**. The originals in `repo-starter/` stay unchanged as an archive.
+1. Owner name for authorship: **Richard Paul Shover II**. It replaces `[OWNER SURNAME TBD]` in the root LICENSE, PREREGISTRATION, README, CONTRIBUTORS and two-page summary. The full byline format was later confirmed by the owner in ADR-0015 (2026-12-06). The originals in `repo-starter/` stay unchanged as an archive.
 2. Phase Two **starts in parallel** with the 90-day plan instead of waiting for the Week 13 go/no-go. This supersedes ADR-0004's default of waiting. The start week (**[PHASE TWO START WEEK TBD]**) and the justification were left blank and are pending from the owner.
 
-**Still open from the form:** byline format, quantization, hardware/API access for each of the three models, fallback plan, random seed, corpus split hash, OSF URL (or using the GitHub commit hash as the timestamp), feedback form platform.
+**Still open from the form:** ~~byline format~~ (resolved in ADR-0015), quantization, hardware/API access for each of the three models, fallback plan, random seed, corpus split hash, OSF URL (or using the GitHub commit hash as the timestamp), feedback form platform.
+
+## ADR-0015 — Confirmed byline (legal name and pen name)
+
+- **Date:** 2026-12-06
+- **Status:** Accepted by owner, 2026-12-06 (America/New_York), relayed through the owner's Boris agent in the owner's exact words.
+
+**Context.** ADR-0014 recorded the owner name Richard Paul Shover II and left the full byline format open. The owner then sent a draft byline using the pen name only, which conflicted with ADR-0014, and was asked which to use.
+
+**Decision.** The byline is **Richard Paul Shover II (writing as Boris Scarz Sanctuary Wolf)**, affiliation **Independent Researcher, The Sanctuary Network**. Legal name: Richard Paul Shover II. Declared pen name: Boris Scarz Sanctuary Wolf. Applied in the root PREREGISTRATION.md, README.md, CONTRIBUTORS.md, LICENSE (copyright line `Copyright 2026 Richard Paul Shover II (writing as Boris Scarz Sanctuary Wolf)`), data/DATA_CARD.md, sanctuary-network-two-page-summary.md, and the Phase One protocol. The contact email scarzfrmgod@gmail.com appears only where a contact is needed (README contact, CODE_OF_CONDUCT, the PREREGISTRATION contact line, and the summary). `repo-starter/` stays unchanged as an archive.
+
+**Consequences.** The byline is no longer an open owner question. ORCID or other identifiers were not supplied and are not invented.
 

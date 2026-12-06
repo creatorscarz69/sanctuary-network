@@ -6,7 +6,7 @@ A distributed, environmentally accountable research and knowledge infrastructure
 
 **Status:** v0.3.0 draft / pre-prototype (2026-12-04, America/New_York). No experiment code or results yet. Governance documents and schemas are **proposed, pending owner approval** unless an ADR is marked accepted. A negative result of the first experiment will be published.
 
-**Author:** Richard Paul Shover II  
+**Author:** Richard Paul Shover II (writing as Boris Scarz Sanctuary Wolf), Independent Researcher, The Sanctuary Network  
 **Contact:** scarzfrmgod@gmail.com  
 **Repository:** https://github.com/creatorscarz69/sanctuary-network
 

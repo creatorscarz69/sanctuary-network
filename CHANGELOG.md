@@ -5,6 +5,9 @@ The academic rewrite of the original proposal is documented separately in [chang
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versioning follows [SemVer](https://semver.org/). Dates are in America/New_York.
 
+## [0.3.3] - 2026-12-06
+- ADR-0015 (accepted by owner): byline confirmed as Richard Paul Shover II (writing as Boris Scarz Sanctuary Wolf), Independent Researcher, The Sanctuary Network. Applied to PREREGISTRATION, README, CONTRIBUTORS, LICENSE, DATA_CARD, the two-page summary, and the Phase One protocol; PREREGISTRATION gains a contact line.
+
 ## [0.3.2] - 2026-12-06
 - ADR-0014: owner name Richard Paul Shover II added to the byline docs; Phase Two runs in parallel (start week TBD).
 

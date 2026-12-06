@@ -72,3 +72,4 @@ Existing historical sections above were not rewritten. This batch adds a propose
 ## 2026-12-06
 - ADR-0013: owner confirmed MOS is Seer-facing; no paywalls in MOS.
 - ADR-0014: owner name Richard Paul Shover II; Phase Two in parallel, start week pending.
+- 2026-12-06 — ADR-0015: byline confirmed by the owner as Richard Paul Shover II (writing as Boris Scarz Sanctuary Wolf), Independent Researcher, The Sanctuary Network (legal name and declared pen name). repo-starter/ unchanged.

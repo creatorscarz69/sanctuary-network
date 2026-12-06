@@ -154,7 +154,7 @@ Additional protocol risks:
 
 ## 10. Open questions for Boris
 
-1. ~~Byline name~~ Resolved 2026-12-06: Richard Paul Shover II (full byline format still TBD). Contact email: scarzfrmgod@gmail.com.
+1. ~~Byline~~ Resolved 2026-12-06 (ADR-0015): Richard Paul Shover II (writing as Boris Scarz Sanctuary Wolf), Independent Researcher, The Sanctuary Network. Contact email: scarzfrmgod@gmail.com.
 2. What quantization, and which hardware or API access, should be used for the three selected models? ([QUANTIZATION TBD], [HARDWARE / API ACCESS TBD])
 3. Please confirm that the confirmatory metric is the pre-registration's contradiction-detection **macro-F1** on Corpus A, and how to treat the 90-day plan's slightly shorter wording.
 4. Should we register the pre-registration on OSF in Week 1, or only commit it here? The experiment `[SEED TBD]` and `[SPLIT FILE HASH TBD]` are still blank.

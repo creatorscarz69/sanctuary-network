@@ -1,6 +1,7 @@
 # Data card: Corpus A (SciFact)
 
 **Status:** verified against primary sources on 2026-12-04 (America/New_York).  
+**Card maintained for The Sanctuary Network by:** Richard Paul Shover II (writing as Boris Scarz Sanctuary Wolf), Independent Researcher, The Sanctuary Network. (SciFact itself is by Wadden et al., 2020; see the attribution below.)  
 **Corpus:** Phase One Corpus A, a fixed subset of about 300 claims from SciFact (exact subset, split, and `[SEED TBD]` still to be recorded in [PREREGISTRATION.md](../PREREGISTRATION.md)).  
 **This repository does not yet redistribute SciFact files.** When a subset is added, it must carry the attribution below and the asset-specific licenses in this card.
 

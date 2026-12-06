@@ -1,6 +1,6 @@
 # Pre-registration: Cross-Model Source Verification (RQ1)
 
-**Author:** Richard Paul Shover II  ·  **Date committed:** 2026-12-04 (America/New_York; first home-base commit)  ·  **Version:** 0.1 (draft)
+**Author:** Richard Paul Shover II (writing as Boris Scarz Sanctuary Wolf), Independent Researcher, The Sanctuary Network  ·  **Contact:** scarzfrmgod@gmail.com  ·  **Date committed:** 2026-12-04 (America/New_York; first home-base commit)  ·  **Version:** 0.1 (draft)
 Commit this file before any test-split data is run. A fuller operational protocol, which must not override the hypotheses or analysis plan here, is in [`phases/phase-1-source-verification.md`](phases/phase-1-source-verification.md). Changes after that are logged at the bottom with a date and reason.
 
 ## 1. Research question
@@ -46,3 +46,4 @@ Does cross-checking by 2-3 language models from different families beat the best
 |---|---|---|
 | 2026-12-04 | Working copy promoted to repo root; placeholders clarified; date committed filled; pointer added to the Phase One protocol. Hypotheses, metrics, and analysis plan unchanged. | Home-base v0.1.0. |
 | 2026-12-04 | Named the owner-selected model trio; recorded verified SciFact licenses and the Hugging Face metadata discrepancy; left quantization, hardware/API access, and seed as TBD. Hypotheses, metrics, and analysis plan unchanged. | Owner update; primary-source license check. |
+| 2026-12-06 | Author line set to the owner-confirmed byline (Richard Paul Shover II (writing as Boris Scarz Sanctuary Wolf), Independent Researcher, The Sanctuary Network) and a contact line added (ADR-0015). Hypotheses, metrics, and analysis plan unchanged. | Owner decision. |
