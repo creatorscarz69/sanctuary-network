@@ -15,3 +15,9 @@
 | 10 | Book promo at Home and at the end of each prototype-flow stage, never inside findings | Owner chose A & B, 2026-12-06 | PROMOTION_POLICY.md, ADR-P2-0002, app.js |
 | 11 | Promo dismissal remembered only if saving is on | Matches "nothing is kept unless you say so" | app.js |
 | 12 | Agent-run accessibility audit now; real-user and real screen-reader testing still pending | Owner: use an agent when one is free | ACCESSIBILITY_REPORT.md |
+| S1 | Swarm roles are code, not chat agents, and the candidate list was cut to seven | Each role must be testable and auditable. Roles that decide nothing (observer, dissent keeper, clerk, accountant) were merged | swarm/roles.py, ADR-P2-0004 |
+| S2 | Spawn is a bounded policy gate (depth 1, at most 2 children, one fixed child kind) | `spawn.md` asks for gating by need and approval. Recursion is impossible by construction. A child never changes the verdict | swarm/spawn.py |
+| S3 | The swarm performs no retrieval; sources must be supplied | Observe is a stub and the build has no network access. A claim with no sources is refused | swarm/guards.py |
+| S4 | A checker verdict is always `speculation_or_interpretation`. Measured facts are listed apart | Charter 3. Agreement among checkers is not proof | swarm/orchestrator.py |
+| S5 | Truth Beacon hand-off: `#c=` for a bare claim, JSON import for the full finding. JSON import files are written with `unresolved`, `rounds` 0 and no timestamps | The TruthBeacon Maintainer found that JSON merge trusts the file | ARCHITECTURE §4, swarm/tb_export.py |
+| S6 | Stored mock runs are shown in the prototype instead of calling the swarm | Keeps the server read-only and keeps typed text on the device | examples/swarm-mock-runs.json |

@@ -270,9 +270,11 @@ class Docs(_Quiet):
         self.assertIn("TBD", t)
         self.assertNotRegex(t, r"\$\s?\d|\d+\s?(USD|dollars|%|percent)")
 
-    def test_architecture_states_swarm_is_concept_and_covers_mappings(self):
+    def test_architecture_states_swarm_is_mock_only_and_covers_mappings(self):
         t = read(P2 / "ARCHITECTURE.md")
-        self.assertRegex(t, r"(?i)concept.{0,40}not (claimed as )?built|not built")
+        # The swarm now has a first local build; the doc must still say it is mock only and verifies nothing.
+        self.assertRegex(t, r"(?i)mock adapters only")
+        self.assertRegex(t, r"(?i)no real verification")
         for needle in ("Truth Beacon", "UNRESOLVED", "CERTAIN", "MOS", "SanctuaryConnector", "Integrity Swarm", "no Seer paywalls".lower()):
             self.assertIn(needle.lower(), t.lower(), needle)
 

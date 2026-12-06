@@ -19,7 +19,7 @@ EXAMPLES = HERE.parent / "examples"
 # URL prefix -> (directory, allowed file names or None for all)
 ROUTES = {
     "/static/": (STATIC, None),
-    "/data/": (EXAMPLES, {"example-findings.json", "prototype-accounting.json"}),
+    "/data/": (EXAMPLES, {"example-findings.json", "prototype-accounting.json", "swarm-mock-runs.json"}),
 }
 CSP = (
     "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; "

@@ -8,8 +8,10 @@ Authors: Richard Paul Shover II (writing as Boris Scarz Sanctuary Wolf), Indepen
 
 | Path | What |
 |---|---|
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Design: prototype, Integrity Swarm (concept only), Truth Beacon field mapping, MOS alignment |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Design: prototype, Integrity Swarm (first local mock build), Truth Beacon field mapping (maintainer answers incorporated), MOS alignment |
 | [prototype/](prototype/) | The runnable app: `server.py` and `static/` (HTML, CSS, JS) |
+| [swarm/](swarm/) | **Integrity Swarm, first local build, mock adapters only.** See [swarm/README.md](swarm/README.md) |
+| [notes/](notes/) | Filed answers from other agents (TruthBeacon Maintainer) |
 | [examples/](examples/) | Invented example findings and provenance, and the page's own accounting file |
 | [SEER_REWARDS_DESIGN_STUB.md](SEER_REWARDS_DESIGN_STUB.md) | v0.1 no-cost recognition structure. Amounts, stage names, and paid rewards TBD |
 | [OWNER_REVIEW_NEEDED.md](OWNER_REVIEW_NEEDED.md) | Blocked items and owner questions |
@@ -77,6 +79,22 @@ python3 phase2/examples/build_examples.py
 ## What is not tested or not claimed
 
 Screen-reader behavior, real browsers, mobile devices, a full WCAG audit, readability scores, load, or any real verification. See ARCHITECTURE §2.7.
+
+## Integrity Swarm (first local build, mock only)
+
+**Status:** proposed / pending owner approval ([ADR-P2-0004](adr/ADR-P2-0004-integrity-swarm-first-build.md)). Code: [swarm/](swarm/), documented in [swarm/README.md](swarm/README.md). **Every model call goes through a MOCK adapter. Mock verdicts are hash-chosen placeholders, not results.** Live model access refuses to run until the owner decides model access.
+
+```bash
+.venv/bin/python -m phase2.swarm --example example-finding-002 --tier cross_checked --out /tmp/swarm-out --truthbeacon-demo-file
+.venv/bin/python -m phase2.swarm --adapter live            # refuses (exit 2): owner-review-needed
+.venv/bin/python phase2/swarm/build_mock_runs.py           # regenerates examples/swarm-mock-runs.*
+.venv/bin/python -m unittest phase2.tests.test_swarm -v    # swarm tests
+NODE_PATH=/tmp/jsd/node_modules node --test phase2/tests/swarm_ui.test.js
+```
+
+The `.venv` is the Phase One environment (rdflib, jsonschema, PyYAML, codecarbon). The swarm tests skip, visibly, if those are missing.
+
+In the prototype, each example answer page has an optional **Investigate this claim (example / mock)** section (collapsed by default). It shows a stored mock run from `examples/swarm-mock-runs.json`. It runs nothing, and what a visitor types is never used.
 
 ## Rules this prototype keeps
 

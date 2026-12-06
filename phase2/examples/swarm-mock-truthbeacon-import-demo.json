@@ -1,0 +1,251 @@
+[
+  {
+    "id": "sn-8ae59d0de81002d4",
+    "text": "[EXAMPLE] Example Text A says the harbor lamp is lit at dusk.",
+    "status": "unresolved",
+    "rounds": 0,
+    "hash": "ab376886086d3ab9a96a38d69a7b739a8e328c6a99be48134f2c9832910f888a",
+    "hashAlgorithm": "SHA-256",
+    "tags": [
+      "sanctuary-finding",
+      "epistemic-interpretation",
+      "mock-output"
+    ],
+    "sources": [],
+    "notes": "MOCK OUTPUT. Imported from Sanctuary Network by the participant's own file import.\nSanctuary verdict (NOT a Truth Beacon label): not_enough_info at tier single_model. Kind of statement: speculation_or_interpretation.\nContradictions: none recorded\nGaps: Only the 1 source(s) supplied with the request were considered. No retrieval from the web or any archive was performed, so evidence outside them is unchecked.; The supplied sources were not checked for authenticity, accuracy, or independence from each other.; One checker only: there is no independent second opinion at this tier.; Checker confidence was not calibrated; no confidence figure is reported.\nRemaining uncertainty: MOCK RUN: every checker output is a deterministic placeholder chosen by hashing. It carries no information about the claim and is not evidence. Any verdict here is an interpretation of the supplied texts by automated checkers, not an established fact. Agreement among checkers is not proof, and repetition does not make a claim true.\nOther views kept: none recorded\nEnvironmental accounting: method=codecarbon (OfflineEmissionsTracker), measured=True.\nConvenience copy of ids (authoritative copy is in history and the sanctuary key): urn:sanctuary:finding:swarm-ee1eb2f55fb1:SW:swarm:ex001 / urn:sanctuary:prov:swarm-ee1eb2f55fb1:SW:swarm:ex001.",
+    "demo": true,
+    "history": [
+      {
+        "at": "2026-12-06T05:51:52.899-05:00",
+        "type": "imported-sanctuary",
+        "finding_id": "urn:sanctuary:finding:swarm-ee1eb2f55fb1:SW:swarm:ex001",
+        "provenance_id": "urn:sanctuary:prov:swarm-ee1eb2f55fb1:SW:swarm:ex001",
+        "senderStatus": "not_enough_info",
+        "hashMatched": true
+      }
+    ],
+    "sanctuary": {
+      "schema": "sanctuary-network/truthbeacon-extension/0.1",
+      "finding_id": "urn:sanctuary:finding:swarm-ee1eb2f55fb1:SW:swarm:ex001",
+      "provenance_id": "urn:sanctuary:prov:swarm-ee1eb2f55fb1:SW:swarm:ex001",
+      "sanctuary_verdict": {
+        "status": "not_enough_info",
+        "tier": "single_model",
+        "note": "A Sanctuary verdict, not a Truth Beacon label."
+      },
+      "epistemic_class": "speculation_or_interpretation",
+      "contradictions": [],
+      "gaps": [
+        "Only the 1 source(s) supplied with the request were considered. No retrieval from the web or any archive was performed, so evidence outside them is unchecked.",
+        "The supplied sources were not checked for authenticity, accuracy, or independence from each other.",
+        "One checker only: there is no independent second opinion at this tier.",
+        "Checker confidence was not calibrated; no confidence figure is reported."
+      ],
+      "remaining_uncertainty": "MOCK RUN: every checker output is a deterministic placeholder chosen by hashing. It carries no information about the claim and is not evidence. Any verdict here is an interpretation of the supplied texts by automated checkers, not an established fact. Agreement among checkers is not proof, and repetition does not make a claim true.",
+      "minority_views": [],
+      "cited_source_ids": [
+        "example-source-a"
+      ],
+      "sources_without_http_uri": [
+        "example-source-a"
+      ],
+      "environmental_accounting": {
+        "method": "codecarbon (OfflineEmissionsTracker)",
+        "measured": true
+      },
+      "mock": true,
+      "mapping_status": "unmapped"
+    }
+  },
+  {
+    "id": "sn-f6d73bd5ffb4c671",
+    "text": "[EXAMPLE] The harbor lamp is lit at dusk.",
+    "status": "unresolved",
+    "rounds": 0,
+    "hash": "0ed13f234e6e1e5e73dec49daf0f2f2b60e8ffc4af4b3d0d0294afc0f5c422ee",
+    "hashAlgorithm": "SHA-256",
+    "tags": [
+      "sanctuary-finding",
+      "epistemic-interpretation",
+      "mock-output"
+    ],
+    "sources": [],
+    "notes": "MOCK OUTPUT. Imported from Sanctuary Network by the participant's own file import.\nSanctuary verdict (NOT a Truth Beacon label): contested at tier cross_checked. Kind of statement: speculation_or_interpretation.\nContradictions: The cross-checker (mistral-large-instruct-2411) did not confirm the verifier's verdict (agree=True, cross-checker label=supports, verifier label=refutes).; The cross-checker's own answer is inconsistent: agree=true but its label differs from the verifier's.; A third checker (llama-3.3-70b-instruct) reached 'not_enough_info', which differs from both the verifier and the cross-checker.\nGaps: Only the 2 source(s) supplied with the request were considered. No retrieval from the web or any archive was performed, so evidence outside them is unchecked.; The supplied sources were not checked for authenticity, accuracy, or independence from each other.; Checker confidence was not calibrated; no confidence figure is reported.\nRemaining uncertainty: MOCK RUN: every checker output is a deterministic placeholder chosen by hashing. It carries no information about the claim and is not evidence. Any verdict here is an interpretation of the supplied texts by automated checkers, not an established fact. Agreement among checkers is not proof, and repetition does not make a claim true. The checkers disagree and nothing here decides between them. A spawned second opinion was recorded. It does not change the verdict: the swarm does not force or average consensus.\nOther views kept: qwen2.5-72b-instruct: refutes; cross_checker (mistral-large-instruct-2411): supports; second_opinion_verifier (llama-3.3-70b-instruct; spawned child with a right to challenge its parent): not_enough_info (differs from both)\nEnvironmental accounting: method=codecarbon (OfflineEmissionsTracker), measured=True.\nConvenience copy of ids (authoritative copy is in history and the sanctuary key): urn:sanctuary:finding:swarm-38ba68be7f7e:SW:swarm:ex002 / urn:sanctuary:prov:swarm-38ba68be7f7e:SW:swarm:ex002.",
+    "demo": true,
+    "history": [
+      {
+        "at": "2026-12-06T05:51:53.000-05:00",
+        "type": "imported-sanctuary",
+        "finding_id": "urn:sanctuary:finding:swarm-38ba68be7f7e:SW:swarm:ex002",
+        "provenance_id": "urn:sanctuary:prov:swarm-38ba68be7f7e:SW:swarm:ex002",
+        "senderStatus": "contested",
+        "hashMatched": true
+      }
+    ],
+    "sanctuary": {
+      "schema": "sanctuary-network/truthbeacon-extension/0.1",
+      "finding_id": "urn:sanctuary:finding:swarm-38ba68be7f7e:SW:swarm:ex002",
+      "provenance_id": "urn:sanctuary:prov:swarm-38ba68be7f7e:SW:swarm:ex002",
+      "sanctuary_verdict": {
+        "status": "contested",
+        "tier": "cross_checked",
+        "note": "A Sanctuary verdict, not a Truth Beacon label."
+      },
+      "epistemic_class": "speculation_or_interpretation",
+      "contradictions": [
+        "The cross-checker (mistral-large-instruct-2411) did not confirm the verifier's verdict (agree=True, cross-checker label=supports, verifier label=refutes).",
+        "The cross-checker's own answer is inconsistent: agree=true but its label differs from the verifier's.",
+        "A third checker (llama-3.3-70b-instruct) reached 'not_enough_info', which differs from both the verifier and the cross-checker."
+      ],
+      "gaps": [
+        "Only the 2 source(s) supplied with the request were considered. No retrieval from the web or any archive was performed, so evidence outside them is unchecked.",
+        "The supplied sources were not checked for authenticity, accuracy, or independence from each other.",
+        "Checker confidence was not calibrated; no confidence figure is reported."
+      ],
+      "remaining_uncertainty": "MOCK RUN: every checker output is a deterministic placeholder chosen by hashing. It carries no information about the claim and is not evidence. Any verdict here is an interpretation of the supplied texts by automated checkers, not an established fact. Agreement among checkers is not proof, and repetition does not make a claim true. The checkers disagree and nothing here decides between them. A spawned second opinion was recorded. It does not change the verdict: the swarm does not force or average consensus.",
+      "minority_views": [
+        "qwen2.5-72b-instruct: refutes",
+        "cross_checker (mistral-large-instruct-2411): supports",
+        "second_opinion_verifier (llama-3.3-70b-instruct; spawned child with a right to challenge its parent): not_enough_info (differs from both)"
+      ],
+      "cited_source_ids": [
+        "example-source-b"
+      ],
+      "sources_without_http_uri": [
+        "example-source-a",
+        "example-source-b"
+      ],
+      "environmental_accounting": {
+        "method": "codecarbon (OfflineEmissionsTracker)",
+        "measured": true
+      },
+      "mock": true,
+      "mapping_status": "unmapped"
+    }
+  },
+  {
+    "id": "sn-91d8c92c489f4ed6",
+    "text": "[EXAMPLE] The ferry runs on weekends.",
+    "status": "unresolved",
+    "rounds": 0,
+    "hash": "5b0baca0a6251b0ced478d8deba6d48a05bb9e6b8dd045a848847e4f8f4a485d",
+    "hashAlgorithm": "SHA-256",
+    "tags": [
+      "sanctuary-finding",
+      "epistemic-interpretation",
+      "mock-output"
+    ],
+    "sources": [],
+    "notes": "MOCK OUTPUT. Imported from Sanctuary Network by the participant's own file import.\nSanctuary verdict (NOT a Truth Beacon label): not_enough_info at tier majority_vote. Kind of statement: speculation_or_interpretation.\nContradictions: Checkers disagree: {'qwen2.5-72b-instruct': 'not_enough_info', 'mistral-large-instruct-2411': 'not_enough_info', 'llama-3.3-70b-instruct': 'supports'}.\nGaps: Only the 1 source(s) supplied with the request were considered. No retrieval from the web or any archive was performed, so evidence outside them is unchecked.; The supplied sources were not checked for authenticity, accuracy, or independence from each other.; Several checkers voted, but none was asked to audit another's reasoning or citations.; Checker confidence was not calibrated; no confidence figure is reported.\nRemaining uncertainty: MOCK RUN: every checker output is a deterministic placeholder chosen by hashing. It carries no information about the claim and is not evidence. Any verdict here is an interpretation of the supplied texts by automated checkers, not an established fact. Agreement among checkers is not proof, and repetition does not make a claim true.\nOther views kept: llama-3.3-70b-instruct: supports\nEnvironmental accounting: method=codecarbon (OfflineEmissionsTracker), measured=True.\nConvenience copy of ids (authoritative copy is in history and the sanctuary key): urn:sanctuary:finding:swarm-99eab7e3e514:SW:swarm:ex003 / urn:sanctuary:prov:swarm-99eab7e3e514:SW:swarm:ex003.",
+    "demo": true,
+    "history": [
+      {
+        "at": "2026-12-06T05:51:53.046-05:00",
+        "type": "imported-sanctuary",
+        "finding_id": "urn:sanctuary:finding:swarm-99eab7e3e514:SW:swarm:ex003",
+        "provenance_id": "urn:sanctuary:prov:swarm-99eab7e3e514:SW:swarm:ex003",
+        "senderStatus": "not_enough_info",
+        "hashMatched": true
+      }
+    ],
+    "sanctuary": {
+      "schema": "sanctuary-network/truthbeacon-extension/0.1",
+      "finding_id": "urn:sanctuary:finding:swarm-99eab7e3e514:SW:swarm:ex003",
+      "provenance_id": "urn:sanctuary:prov:swarm-99eab7e3e514:SW:swarm:ex003",
+      "sanctuary_verdict": {
+        "status": "not_enough_info",
+        "tier": "majority_vote",
+        "note": "A Sanctuary verdict, not a Truth Beacon label."
+      },
+      "epistemic_class": "speculation_or_interpretation",
+      "contradictions": [
+        "Checkers disagree: {'qwen2.5-72b-instruct': 'not_enough_info', 'mistral-large-instruct-2411': 'not_enough_info', 'llama-3.3-70b-instruct': 'supports'}."
+      ],
+      "gaps": [
+        "Only the 1 source(s) supplied with the request were considered. No retrieval from the web or any archive was performed, so evidence outside them is unchecked.",
+        "The supplied sources were not checked for authenticity, accuracy, or independence from each other.",
+        "Several checkers voted, but none was asked to audit another's reasoning or citations.",
+        "Checker confidence was not calibrated; no confidence figure is reported."
+      ],
+      "remaining_uncertainty": "MOCK RUN: every checker output is a deterministic placeholder chosen by hashing. It carries no information about the claim and is not evidence. Any verdict here is an interpretation of the supplied texts by automated checkers, not an established fact. Agreement among checkers is not proof, and repetition does not make a claim true.",
+      "minority_views": [
+        "llama-3.3-70b-instruct: supports"
+      ],
+      "cited_source_ids": [
+        "example-source-c"
+      ],
+      "sources_without_http_uri": [
+        "example-source-c"
+      ],
+      "environmental_accounting": {
+        "method": "codecarbon (OfflineEmissionsTracker)",
+        "measured": true
+      },
+      "mock": true,
+      "mapping_status": "unmapped"
+    }
+  },
+  {
+    "id": "sn-3b05d496354045db",
+    "text": "[EXAMPLE] The harbor lamp is a symbol of welcome.",
+    "status": "unresolved",
+    "rounds": 0,
+    "hash": "517e4698bc3d5ac38b9f300d03c8c48e950bfe6fc17501d3f5c84b71c62b7516",
+    "hashAlgorithm": "SHA-256",
+    "tags": [
+      "sanctuary-finding",
+      "epistemic-interpretation",
+      "mock-output"
+    ],
+    "sources": [],
+    "notes": "MOCK OUTPUT. Imported from Sanctuary Network by the participant's own file import.\nSanctuary verdict (NOT a Truth Beacon label): contested at tier cross_checked. Kind of statement: speculation_or_interpretation.\nContradictions: The cross-checker (mistral-large-instruct-2411) did not confirm the verifier's verdict (agree=False, cross-checker label=supports, verifier label=refutes).\nGaps: Only the 1 source(s) supplied with the request were considered. No retrieval from the web or any archive was performed, so evidence outside them is unchecked.; The supplied sources were not checked for authenticity, accuracy, or independence from each other.; Checker confidence was not calibrated; no confidence figure is reported.\nRemaining uncertainty: MOCK RUN: every checker output is a deterministic placeholder chosen by hashing. It carries no information about the claim and is not evidence. Any verdict here is an interpretation of the supplied texts by automated checkers, not an established fact. Agreement among checkers is not proof, and repetition does not make a claim true. The checkers disagree and nothing here decides between them. A spawned second opinion was recorded. It does not change the verdict: the swarm does not force or average consensus.\nOther views kept: qwen2.5-72b-instruct: refutes; cross_checker (mistral-large-instruct-2411): supports; second_opinion_verifier (llama-3.3-70b-instruct; spawned child with a right to challenge its parent): refutes (agrees with the verifier)\nEnvironmental accounting: method=codecarbon (OfflineEmissionsTracker), measured=True.\nConvenience copy of ids (authoritative copy is in history and the sanctuary key): urn:sanctuary:finding:swarm-31fcb0ad8e90:SW:swarm:ex004 / urn:sanctuary:prov:swarm-31fcb0ad8e90:SW:swarm:ex004.",
+    "demo": true,
+    "history": [
+      {
+        "at": "2026-12-06T05:51:53.084-05:00",
+        "type": "imported-sanctuary",
+        "finding_id": "urn:sanctuary:finding:swarm-31fcb0ad8e90:SW:swarm:ex004",
+        "provenance_id": "urn:sanctuary:prov:swarm-31fcb0ad8e90:SW:swarm:ex004",
+        "senderStatus": "contested",
+        "hashMatched": true
+      }
+    ],
+    "sanctuary": {
+      "schema": "sanctuary-network/truthbeacon-extension/0.1",
+      "finding_id": "urn:sanctuary:finding:swarm-31fcb0ad8e90:SW:swarm:ex004",
+      "provenance_id": "urn:sanctuary:prov:swarm-31fcb0ad8e90:SW:swarm:ex004",
+      "sanctuary_verdict": {
+        "status": "contested",
+        "tier": "cross_checked",
+        "note": "A Sanctuary verdict, not a Truth Beacon label."
+      },
+      "epistemic_class": "speculation_or_interpretation",
+      "contradictions": [
+        "The cross-checker (mistral-large-instruct-2411) did not confirm the verifier's verdict (agree=False, cross-checker label=supports, verifier label=refutes)."
+      ],
+      "gaps": [
+        "Only the 1 source(s) supplied with the request were considered. No retrieval from the web or any archive was performed, so evidence outside them is unchecked.",
+        "The supplied sources were not checked for authenticity, accuracy, or independence from each other.",
+        "Checker confidence was not calibrated; no confidence figure is reported."
+      ],
+      "remaining_uncertainty": "MOCK RUN: every checker output is a deterministic placeholder chosen by hashing. It carries no information about the claim and is not evidence. Any verdict here is an interpretation of the supplied texts by automated checkers, not an established fact. Agreement among checkers is not proof, and repetition does not make a claim true. The checkers disagree and nothing here decides between them. A spawned second opinion was recorded. It does not change the verdict: the swarm does not force or average consensus.",
+      "minority_views": [
+        "qwen2.5-72b-instruct: refutes",
+        "cross_checker (mistral-large-instruct-2411): supports",
+        "second_opinion_verifier (llama-3.3-70b-instruct; spawned child with a right to challenge its parent): refutes (agrees with the verifier)"
+      ],
+      "cited_source_ids": [
+        "example-source-a"
+      ],
+      "sources_without_http_uri": [
+        "example-source-a"
+      ],
+      "environmental_accounting": {
+        "method": "codecarbon (OfflineEmissionsTracker)",
+        "measured": true
+      },
+      "mock": true,
+      "mapping_status": "unmapped"
+    }
+  }
+]

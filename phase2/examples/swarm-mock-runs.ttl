@@ -1,0 +1,1191 @@
+# ---- example-finding-001
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sn: <https://github.com/creatorscarz69/sanctuary-network/ns/p1#> .
+@prefix sw: <https://github.com/creatorscarz69/sanctuary-network/ns/p2-swarm#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:sanctuary:finding:swarm-ee1eb2f55fb1:SW:swarm:ex001> a prov:Entity,
+        sn:Verdict ;
+    prov:wasDerivedFrom <urn:sanctuary:x:swarm-ee1eb2f55fb1:SW:swarm:ex001:call-1:response> ;
+    prov:wasGeneratedBy <urn:sanctuary:x:swarm-ee1eb2f55fb1:SW:swarm:ex001:activity> ;
+    sn:isMock true ;
+    sn:provenanceRecord <urn:sanctuary:prov:swarm-ee1eb2f55fb1:SW:swarm:ex001> ;
+    sn:verdictStatus "not_enough_info" ;
+    sw:epistemicClass "speculation_or_interpretation" ;
+    sw:gap "Checker confidence was not calibrated; no confidence figure is reported.",
+        "One checker only: there is no independent second opinion at this tier.",
+        "Only the 1 source(s) supplied with the request were considered. No retrieval from the web or any archive was performed, so evidence outside them is unchecked.",
+        "The supplied sources were not checked for authenticity, accuracy, or independence from each other." ;
+    sw:truthBeaconMapping "unmapped" .
+
+<urn:sanctuary:x:swarm-ee1eb2f55fb1:SW:swarm:ex001:role-1> a prov:Activity,
+        sw:RoleRun ;
+    dcterms:isPartOf <urn:sanctuary:x:swarm-ee1eb2f55fb1:SW:swarm:ex001:activity> ;
+    prov:endedAtTime "2026-12-06T05:51:52.899000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:52.898000-05:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:swarm:scoper> ;
+    sw:depth 0 ;
+    sw:kind "code" ;
+    sw:outputSha256 "a2ff89d8a892690e4e93b35ffe322bacb14f923692e23cac3c0a038c0777068e" ;
+    sw:role "scoper" ;
+    sw:sequence 1 .
+
+<urn:sanctuary:x:swarm-ee1eb2f55fb1:SW:swarm:ex001:role-2> a prov:Activity,
+        sw:RoleRun ;
+    dcterms:isPartOf <urn:sanctuary:x:swarm-ee1eb2f55fb1:SW:swarm:ex001:activity> ;
+    prov:endedAtTime "2026-12-06T05:51:52.899000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:52.899000-05:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:mock:qwen2.5-72b-instruct> ;
+    sw:depth 0 ;
+    sw:kind "model" ;
+    sw:outputSha256 "3feb70f1077aa8af89e95a9398a98b47d37175f1a62c67a35a66159d54f32c6f" ;
+    sw:role "verifier" ;
+    sw:sequence 2 ;
+    sw:usedCall <urn:sanctuary:x:swarm-ee1eb2f55fb1:SW:swarm:ex001:call-1> .
+
+<urn:sanctuary:x:swarm-ee1eb2f55fb1:SW:swarm:ex001:role-3> a prov:Activity,
+        sw:RoleRun ;
+    dcterms:isPartOf <urn:sanctuary:x:swarm-ee1eb2f55fb1:SW:swarm:ex001:activity> ;
+    prov:endedAtTime "2026-12-06T05:51:52.899000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:52.899000-05:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:swarm:contradiction_finder> ;
+    sw:depth 0 ;
+    sw:kind "code" ;
+    sw:outputSha256 "140bedbf9c3f6d56a9846d2ba7088798683f4da0c248231336e6a05679e4fdfe" ;
+    sw:role "contradiction_finder" ;
+    sw:sequence 3 .
+
+<urn:sanctuary:x:swarm-ee1eb2f55fb1:SW:swarm:ex001:role-4> a prov:Activity,
+        sw:RoleRun ;
+    dcterms:isPartOf <urn:sanctuary:x:swarm-ee1eb2f55fb1:SW:swarm:ex001:activity> ;
+    prov:endedAtTime "2026-12-06T05:51:52.899000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:52.899000-05:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:swarm:gap_reporter> ;
+    sw:depth 0 ;
+    sw:kind "code" ;
+    sw:outputSha256 "836e3ffcf74efa0dbd85073bdf1ebc150a4951dcce2fd56972aa88ff4286c41c" ;
+    sw:role "gap_reporter" ;
+    sw:sequence 4 .
+
+<urn:sanctuary:agent:swarm:contradiction_finder> a prov:SoftwareAgent ;
+    rdfs:label "Integrity Swarm code role: contradiction_finder" .
+
+<urn:sanctuary:agent:swarm:gap_reporter> a prov:SoftwareAgent ;
+    rdfs:label "Integrity Swarm code role: gap_reporter" .
+
+<urn:sanctuary:agent:swarm:scoper> a prov:SoftwareAgent ;
+    rdfs:label "Integrity Swarm code role: scoper" .
+
+<urn:sanctuary:run:swarm-ee1eb2f55fb1> a prov:Bundle,
+        sn:Run ;
+    rdfs:comment "MOCK DRY RUN - placeholder outputs, not results." ;
+    sn:isMock true ;
+    sn:prompt_version "v0.1" .
+
+<urn:sanctuary:source:example-source-a> a prov:Entity,
+        sn:Source ;
+    dcterms:license "ODC-By 1.0 (SciFact corpus abstracts from S2ORC; see data/DATA_CARD.md)" ;
+    dcterms:title "Example A (invented text)" ;
+    sn:sha256 "cd68238991f3486e72f9504394f4f21e9630a96d7e94d63319cba69d55deda98" .
+
+<urn:sanctuary:x:swarm-ee1eb2f55fb1:SW:swarm:ex001:call-1:prompt> a prov:Entity,
+        sn:Prompt ;
+    prov:value """You are the VERIFIER in a scientific claim-verification study. Status of this prompt: draft v0.1, proposed, revisable on the dev split only.
+
+Decide whether the sources below SUPPORT the claim, REFUTE it, or give NOT_ENOUGH_INFO. Use only the sources given. Do not use outside knowledge. Cite the source_id and the sentence numbers you relied on. If you are unsure, say so in "uncertainty".
+
+CLAIM:
+[EXAMPLE] Example Text A says the harbor lamp is lit at dusk.
+
+SOURCES:
+[SOURCE example-source-a] Example A (invented text)
+  (0) EXAMPLE TEXT A. The harbor lamp is lit at dusk.
+
+Answer with JSON only:
+{"verdict": "supports" | "refutes" | "not_enough_info", "cited_source_ids": [..], "cited_sentences": {"<source_id>": [sentence numbers]}, "confidence": number between 0 and 1 or null, "uncertainty": "<one sentence>"}
+""" ;
+    prov:wasDerivedFrom <urn:sanctuary:claim:ex001>,
+        <urn:sanctuary:source:example-source-a> ;
+    sn:templateSha256 "d48094fb76266b037ccd9cfa7eebb1003a0e0def69c2464502f38c4328ff3cf1" .
+
+<urn:sanctuary:x:swarm-ee1eb2f55fb1:SW:swarm:ex001:call-1:response> a prov:Entity,
+        sn:Response ;
+    prov:generatedAtTime "2026-12-06T05:51:52.899000-05:00"^^xsd:dateTime ;
+    prov:value "{\"MOCK\": true, \"cited_sentences\": {\"example-source-a\": [0]}, \"cited_source_ids\": [\"example-source-a\"], \"confidence\": null, \"uncertainty\": \"mock output; no uncertainty estimate\", \"verdict\": \"not_enough_info\", \"warning\": \"MOCK OUTPUT - deterministic placeholder, not a model result, not evidence.\"}" ;
+    prov:wasAttributedTo <urn:sanctuary:agent:mock:qwen2.5-72b-instruct> ;
+    prov:wasGeneratedBy <urn:sanctuary:x:swarm-ee1eb2f55fb1:SW:swarm:ex001:call-1> .
+
+<urn:sanctuary:claim:ex001> a prov:Entity,
+        sn:Claim ;
+    prov:value "[EXAMPLE] Example Text A says the harbor lamp is lit at dusk." .
+
+<urn:sanctuary:x:swarm-ee1eb2f55fb1:SW:swarm:ex001:call-1> a prov:Activity,
+        sn:ModelCall ;
+    dcterms:isPartOf <urn:sanctuary:x:swarm-ee1eb2f55fb1:SW:swarm:ex001:activity> ;
+    prov:endedAtTime "2026-12-06T05:51:52.899000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:52.899000-05:00"^^xsd:dateTime ;
+    prov:used <urn:sanctuary:x:swarm-ee1eb2f55fb1:SW:swarm:ex001:call-1:prompt> ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:mock:qwen2.5-72b-instruct> ;
+    sn:param_max_tokens 512 ;
+    sn:param_seed 0 ;
+    sn:param_temperature 0 ;
+    sn:param_top_p 1e+00 ;
+    sn:role "verifier" ;
+    sn:sequence 1 .
+
+<urn:sanctuary:agent:mock:qwen2.5-72b-instruct> a prov:SoftwareAgent ;
+    rdfs:label "MOCK adapter for Qwen2.5-72B-Instruct" ;
+    sn:isMock true ;
+    sn:modelFamily "Alibaba Qwen" ;
+    sn:modelVersion "MOCK-0.1 (stand-in for Qwen2.5-72B-Instruct; no model was run)" .
+
+<urn:sanctuary:x:swarm-ee1eb2f55fb1:SW:swarm:ex001:activity> a prov:Activity,
+        sn:ClaimRun,
+        sw:SwarmRun ;
+    dcterms:isPartOf <urn:sanctuary:run:swarm-ee1eb2f55fb1> ;
+    prov:endedAtTime "2026-12-06T05:51:52.899000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:52.899000-05:00"^^xsd:dateTime ;
+    prov:used <urn:sanctuary:claim:ex001> ;
+    sn:co2eKg 1.339651e-08 ;
+    sn:condition "SW" ;
+    sn:durationSeconds 4.824421e-02 ;
+    sn:energyKwh 3.485045e-08 ;
+    sn:energyMeasured true ;
+    sn:energyMethod "codecarbon (OfflineEmissionsTracker)" ;
+    sn:energyMethodVersion "3.3.3" ;
+    sn:hardwareDescription "CPU: Intel(R) Xeon(R) Processor x8; GPU: none; OS: Linux-6.12.113+-x86_64-with-glibc2.41" ;
+    sn:tier "single_model" ;
+    sn:variant "swarm" ;
+    sw:tier "single_model" .
+
+
+# ---- example-finding-002
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sn: <https://github.com/creatorscarz69/sanctuary-network/ns/p1#> .
+@prefix sw: <https://github.com/creatorscarz69/sanctuary-network/ns/p2-swarm#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:sanctuary:finding:swarm-38ba68be7f7e:SW:swarm:ex002> a prov:Entity,
+        sn:Verdict ;
+    prov:wasDerivedFrom <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-1:response>,
+        <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-2:response>,
+        <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-3:response>,
+        <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-4:response> ;
+    prov:wasGeneratedBy <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:activity> ;
+    sn:isMock true ;
+    sn:minorityView "cross_checker (mistral-large-instruct-2411): supports",
+        "qwen2.5-72b-instruct: refutes",
+        "second_opinion_verifier (llama-3.3-70b-instruct; spawned child with a right to challenge its parent): not_enough_info (differs from both)" ;
+    sn:provenanceRecord <urn:sanctuary:prov:swarm-38ba68be7f7e:SW:swarm:ex002> ;
+    sn:verdictStatus "contested" ;
+    sw:contradiction "A third checker (llama-3.3-70b-instruct) reached 'not_enough_info', which differs from both the verifier and the cross-checker.",
+        "The cross-checker (mistral-large-instruct-2411) did not confirm the verifier's verdict (agree=True, cross-checker label=supports, verifier label=refutes).",
+        "The cross-checker's own answer is inconsistent: agree=true but its label differs from the verifier's." ;
+    sw:epistemicClass "speculation_or_interpretation" ;
+    sw:gap "Checker confidence was not calibrated; no confidence figure is reported.",
+        "Only the 2 source(s) supplied with the request were considered. No retrieval from the web or any archive was performed, so evidence outside them is unchecked.",
+        "The supplied sources were not checked for authenticity, accuracy, or independence from each other." ;
+    sw:truthBeaconMapping "unmapped" .
+
+<urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:role-1> a prov:Activity,
+        sw:RoleRun ;
+    dcterms:isPartOf <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:activity> ;
+    prov:endedAtTime "2026-12-06T05:51:52.999000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:52.999000-05:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:swarm:scoper> ;
+    sw:depth 0 ;
+    sw:kind "code" ;
+    sw:outputSha256 "b25bf0a3a426f669ef0fa8c88e97dc8c7231731d4a5b435f970402753c9b8f3a" ;
+    sw:role "scoper" ;
+    sw:sequence 1 .
+
+<urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:role-2> a prov:Activity,
+        sw:RoleRun ;
+    dcterms:isPartOf <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:activity> ;
+    prov:endedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:52.999000-05:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:mock:qwen2.5-72b-instruct> ;
+    sw:depth 0 ;
+    sw:kind "model" ;
+    sw:outputSha256 "69bb4af8f5289598a52b2c226dc284f96681955b7502c8d51c77a5330c0f08be" ;
+    sw:role "retriever" ;
+    sw:sequence 2 ;
+    sw:usedCall <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-1> .
+
+<urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:role-3> a prov:Activity,
+        sw:RoleRun ;
+    dcterms:isPartOf <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:activity> ;
+    prov:endedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:mock:qwen2.5-72b-instruct> ;
+    sw:depth 0 ;
+    sw:kind "model" ;
+    sw:outputSha256 "fdc9f2149b772c3b65653d6d6958eb5382bbe051db2172cc3c8f09365374a8ac" ;
+    sw:role "verifier" ;
+    sw:sequence 3 ;
+    sw:usedCall <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-2> .
+
+<urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:role-5> a prov:Activity,
+        sw:RoleRun ;
+    dcterms:isPartOf <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:activity> ;
+    prov:endedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:swarm:contradiction_finder> ;
+    sw:depth 0 ;
+    sw:kind "code" ;
+    sw:outputSha256 "9dab51f861c8b5a4472fb99ea73a0fcddad3d60d90993705ba6cacfc6eef343a" ;
+    sw:role "contradiction_finder" ;
+    sw:sequence 5 .
+
+<urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:role-6> a prov:Activity,
+        sw:RoleRun ;
+    dcterms:isPartOf <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:activity> ;
+    prov:endedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:mock:llama-3.3-70b-instruct> ;
+    prov:wasInformedBy <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:role-4> ;
+    sw:depth 1 ;
+    sw:kind "model" ;
+    sw:outputSha256 "855ac154e295776297cec0e1069b46a456bdb66e7c93ed93c3a075569602a96d" ;
+    sw:role "second_opinion_verifier" ;
+    sw:sequence 6 ;
+    sw:spawnedBy <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:role-4> ;
+    sw:usedCall <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-4> .
+
+<urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:role-7> a prov:Activity,
+        sw:RoleRun ;
+    dcterms:isPartOf <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:activity> ;
+    prov:endedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:swarm:gap_reporter> ;
+    sw:depth 0 ;
+    sw:kind "code" ;
+    sw:outputSha256 "8717eabd1bfd3fe57d1f8019dcb5750ea6694016890695b4e12c0ff052afff77" ;
+    sw:role "gap_reporter" ;
+    sw:sequence 7 .
+
+<urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:spawn-1> a prov:Entity,
+        sw:SpawnDecision ;
+    prov:wasGeneratedBy <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:activity> ;
+    sw:approved true ;
+    sw:childKind "second_opinion_verifier" ;
+    sw:parentDepth 0 ;
+    sw:reason "approved: within depth, count and cost limits" ;
+    sw:trigger "unresolved_disagreement" .
+
+<urn:sanctuary:agent:swarm:contradiction_finder> a prov:SoftwareAgent ;
+    rdfs:label "Integrity Swarm code role: contradiction_finder" .
+
+<urn:sanctuary:agent:swarm:gap_reporter> a prov:SoftwareAgent ;
+    rdfs:label "Integrity Swarm code role: gap_reporter" .
+
+<urn:sanctuary:agent:swarm:scoper> a prov:SoftwareAgent ;
+    rdfs:label "Integrity Swarm code role: scoper" .
+
+<urn:sanctuary:run:swarm-38ba68be7f7e> a prov:Bundle,
+        sn:Run ;
+    rdfs:comment "MOCK DRY RUN - placeholder outputs, not results." ;
+    sn:isMock true ;
+    sn:prompt_version "v0.1" .
+
+<urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-1:prompt> a prov:Entity,
+        sn:Prompt ;
+    prov:value """You are the RETRIEVER in a scientific claim-verification study. Status of this prompt: draft v0.1, proposed, revisable on the dev split only.
+
+Rank the candidate sources by how relevant they are for checking the claim. Do not judge whether the claim is true. Return the source_ids, most relevant first, and the sentence numbers most relevant in each.
+
+CLAIM:
+[EXAMPLE] The harbor lamp is lit at dusk.
+
+CANDIDATE SOURCES:
+[SOURCE example-source-a] Example A (invented text)
+  (0) EXAMPLE TEXT A. The harbor lamp is lit at dusk.
+[SOURCE example-source-b] Example B (invented text)
+  (0) EXAMPLE TEXT B. The harbor lamp is lit at dawn.
+
+Answer with JSON only:
+{"ranked_source_ids": [..], "relevant_sentences": {"<source_id>": [sentence numbers]}}
+""" ;
+    prov:wasDerivedFrom <urn:sanctuary:claim:ex002>,
+        <urn:sanctuary:source:example-source-a>,
+        <urn:sanctuary:source:example-source-b> ;
+    sn:templateSha256 "f34e45cb1ed77ca67b8bca82b5cc2e763ba59e5005331ca8b68c47170e59e3b1" .
+
+<urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-2:prompt> a prov:Entity,
+        sn:Prompt ;
+    prov:value """You are the VERIFIER in a scientific claim-verification study. Status of this prompt: draft v0.1, proposed, revisable on the dev split only.
+
+Decide whether the sources below SUPPORT the claim, REFUTE it, or give NOT_ENOUGH_INFO. Use only the sources given. Do not use outside knowledge. Cite the source_id and the sentence numbers you relied on. If you are unsure, say so in "uncertainty".
+
+CLAIM:
+[EXAMPLE] The harbor lamp is lit at dusk.
+
+SOURCES:
+[SOURCE example-source-a] Example A (invented text)
+  (0) EXAMPLE TEXT A. The harbor lamp is lit at dusk.
+[SOURCE example-source-b] Example B (invented text)
+  (0) EXAMPLE TEXT B. The harbor lamp is lit at dawn.
+
+Answer with JSON only:
+{"verdict": "supports" | "refutes" | "not_enough_info", "cited_source_ids": [..], "cited_sentences": {"<source_id>": [sentence numbers]}, "confidence": number between 0 and 1 or null, "uncertainty": "<one sentence>"}
+""" ;
+    prov:wasDerivedFrom <urn:sanctuary:claim:ex002>,
+        <urn:sanctuary:source:example-source-a>,
+        <urn:sanctuary:source:example-source-b>,
+        <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-1:response> ;
+    sn:templateSha256 "d48094fb76266b037ccd9cfa7eebb1003a0e0def69c2464502f38c4328ff3cf1" .
+
+<urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-3:prompt> a prov:Entity,
+        sn:Prompt ;
+    prov:value """You are the CROSS-CHECKER in a scientific claim-verification study, from a different model family than the verifier. Status of this prompt: draft v0.1, proposed, revisable on the dev split only.
+
+Audit the verifier's answer. Check (1) whether the cited sentences really say what the verdict needs, and (2) whether the verdict label is right. Use only the sources given. Disagreement is allowed and will be recorded, not erased.
+
+CLAIM:
+[EXAMPLE] The harbor lamp is lit at dusk.
+
+SOURCES:
+[SOURCE example-source-a] Example A (invented text)
+  (0) EXAMPLE TEXT A. The harbor lamp is lit at dusk.
+[SOURCE example-source-b] Example B (invented text)
+  (0) EXAMPLE TEXT B. The harbor lamp is lit at dawn.
+
+VERIFIER ANSWER:
+{"MOCK": true, "cited_sentences": {"example-source-b": [0]}, "cited_source_ids": ["example-source-b"], "confidence": null, "uncertainty": "mock output; no uncertainty estimate", "verdict": "refutes", "warning": "MOCK OUTPUT - deterministic placeholder, not a model result, not evidence."}
+
+Answer with JSON only:
+{"agree": true | false, "verdict": "supports" | "refutes" | "not_enough_info", "attribution_ok": true | false, "cited_source_ids": [..], "notes": "<one sentence>"}
+""" ;
+    prov:wasDerivedFrom <urn:sanctuary:claim:ex002>,
+        <urn:sanctuary:source:example-source-a>,
+        <urn:sanctuary:source:example-source-b>,
+        <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-2:response> ;
+    sn:templateSha256 "2ac61240a2fec15da8f2511cf26cc0b779aa669b773cdbfc0154381406771d58" .
+
+<urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-4:prompt> a prov:Entity,
+        sn:Prompt ;
+    prov:value """You are the VERIFIER in a scientific claim-verification study. Status of this prompt: draft v0.1, proposed, revisable on the dev split only.
+
+Decide whether the sources below SUPPORT the claim, REFUTE it, or give NOT_ENOUGH_INFO. Use only the sources given. Do not use outside knowledge. Cite the source_id and the sentence numbers you relied on. If you are unsure, say so in "uncertainty".
+
+CLAIM:
+[EXAMPLE] The harbor lamp is lit at dusk.
+
+SOURCES:
+[SOURCE example-source-a] Example A (invented text)
+  (0) EXAMPLE TEXT A. The harbor lamp is lit at dusk.
+[SOURCE example-source-b] Example B (invented text)
+  (0) EXAMPLE TEXT B. The harbor lamp is lit at dawn.
+
+Answer with JSON only:
+{"verdict": "supports" | "refutes" | "not_enough_info", "cited_source_ids": [..], "cited_sentences": {"<source_id>": [sentence numbers]}, "confidence": number between 0 and 1 or null, "uncertainty": "<one sentence>"}
+""" ;
+    prov:wasDerivedFrom <urn:sanctuary:claim:ex002>,
+        <urn:sanctuary:source:example-source-a>,
+        <urn:sanctuary:source:example-source-b>,
+        <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-3:response> ;
+    sn:templateSha256 "d48094fb76266b037ccd9cfa7eebb1003a0e0def69c2464502f38c4328ff3cf1" .
+
+<urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-4:response> a prov:Entity,
+        sn:Response ;
+    prov:generatedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
+    prov:value "{\"MOCK\": true, \"cited_sentences\": {\"example-source-b\": [0]}, \"cited_source_ids\": [\"example-source-b\"], \"confidence\": null, \"uncertainty\": \"mock output; no uncertainty estimate\", \"verdict\": \"not_enough_info\", \"warning\": \"MOCK OUTPUT - deterministic placeholder, not a model result, not evidence.\"}" ;
+    prov:wasAttributedTo <urn:sanctuary:agent:mock:llama-3.3-70b-instruct> ;
+    prov:wasGeneratedBy <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-4> .
+
+<urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-1> a prov:Activity,
+        sn:ModelCall ;
+    dcterms:isPartOf <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:activity> ;
+    prov:endedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
+    prov:used <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-1:prompt> ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:mock:qwen2.5-72b-instruct> ;
+    sn:param_max_tokens 512 ;
+    sn:param_seed 0 ;
+    sn:param_temperature 0 ;
+    sn:param_top_p 1e+00 ;
+    sn:role "retriever" ;
+    sn:sequence 1 .
+
+<urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-1:response> a prov:Entity,
+        sn:Response ;
+    prov:generatedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
+    prov:value "{\"MOCK\": true, \"ranked_source_ids\": [\"example-source-a\", \"example-source-b\"], \"relevant_sentences\": {\"example-source-a\": [0], \"example-source-b\": [0]}, \"warning\": \"MOCK OUTPUT - deterministic placeholder, not a model result, not evidence.\"}" ;
+    prov:wasAttributedTo <urn:sanctuary:agent:mock:qwen2.5-72b-instruct> ;
+    prov:wasGeneratedBy <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-1> .
+
+<urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-2> a prov:Activity,
+        sn:ModelCall ;
+    dcterms:isPartOf <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:activity> ;
+    prov:endedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
+    prov:used <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-2:prompt> ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:mock:qwen2.5-72b-instruct> ;
+    sn:param_max_tokens 512 ;
+    sn:param_seed 0 ;
+    sn:param_temperature 0 ;
+    sn:param_top_p 1e+00 ;
+    sn:role "verifier" ;
+    sn:sequence 2 .
+
+<urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-2:response> a prov:Entity,
+        sn:Response ;
+    prov:generatedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
+    prov:value "{\"MOCK\": true, \"cited_sentences\": {\"example-source-b\": [0]}, \"cited_source_ids\": [\"example-source-b\"], \"confidence\": null, \"uncertainty\": \"mock output; no uncertainty estimate\", \"verdict\": \"refutes\", \"warning\": \"MOCK OUTPUT - deterministic placeholder, not a model result, not evidence.\"}" ;
+    prov:wasAttributedTo <urn:sanctuary:agent:mock:qwen2.5-72b-instruct> ;
+    prov:wasGeneratedBy <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-2> .
+
+<urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-3> a prov:Activity,
+        sn:ModelCall ;
+    dcterms:isPartOf <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:activity> ;
+    prov:endedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
+    prov:used <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-3:prompt> ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:mock:mistral-large-instruct-2411> ;
+    sn:param_max_tokens 512 ;
+    sn:param_seed 0 ;
+    sn:param_temperature 0 ;
+    sn:param_top_p 1e+00 ;
+    sn:role "cross_checker" ;
+    sn:sequence 3 .
+
+<urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-3:response> a prov:Entity,
+        sn:Response ;
+    prov:generatedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
+    prov:value "{\"MOCK\": true, \"agree\": true, \"attribution_ok\": true, \"cited_source_ids\": [\"example-source-b\"], \"notes\": \"mock\", \"verdict\": \"supports\", \"warning\": \"MOCK OUTPUT - deterministic placeholder, not a model result, not evidence.\"}" ;
+    prov:wasAttributedTo <urn:sanctuary:agent:mock:mistral-large-instruct-2411> ;
+    prov:wasGeneratedBy <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-3> .
+
+<urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-4> a prov:Activity,
+        sn:ModelCall ;
+    dcterms:isPartOf <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:activity> ;
+    prov:endedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
+    prov:used <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-4:prompt> ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:mock:llama-3.3-70b-instruct> ;
+    sn:param_max_tokens 512 ;
+    sn:param_seed 0 ;
+    sn:param_temperature 0 ;
+    sn:param_top_p 1e+00 ;
+    sn:role "verifier" ;
+    sn:sequence 4 .
+
+<urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:role-4> a prov:Activity,
+        sw:RoleRun ;
+    dcterms:isPartOf <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:activity> ;
+    prov:endedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:mock:mistral-large-instruct-2411> ;
+    sw:depth 0 ;
+    sw:kind "model" ;
+    sw:outputSha256 "4dbfce3b3278fb9ba3970519834e6e6c6d31c749fdd8b6180cea89114f8b27b2" ;
+    sw:role "cross_checker" ;
+    sw:sequence 4 ;
+    sw:usedCall <urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:call-3> .
+
+<urn:sanctuary:agent:mock:llama-3.3-70b-instruct> a prov:SoftwareAgent ;
+    rdfs:label "MOCK adapter for Llama-3.3-70B-Instruct" ;
+    sn:isMock true ;
+    sn:modelFamily "Meta Llama" ;
+    sn:modelVersion "MOCK-0.1 (stand-in for Llama-3.3-70B-Instruct; no model was run)" .
+
+<urn:sanctuary:agent:mock:mistral-large-instruct-2411> a prov:SoftwareAgent ;
+    rdfs:label "MOCK adapter for Mistral-Large-Instruct-2411" ;
+    sn:isMock true ;
+    sn:modelFamily "Mistral AI" ;
+    sn:modelVersion "MOCK-0.1 (stand-in for Mistral-Large-Instruct-2411; no model was run)" .
+
+<urn:sanctuary:source:example-source-a> a prov:Entity,
+        sn:Source ;
+    dcterms:license "ODC-By 1.0 (SciFact corpus abstracts from S2ORC; see data/DATA_CARD.md)" ;
+    dcterms:title "Example A (invented text)" ;
+    sn:sha256 "cd68238991f3486e72f9504394f4f21e9630a96d7e94d63319cba69d55deda98" .
+
+<urn:sanctuary:source:example-source-b> a prov:Entity,
+        sn:Source ;
+    dcterms:license "ODC-By 1.0 (SciFact corpus abstracts from S2ORC; see data/DATA_CARD.md)" ;
+    dcterms:title "Example B (invented text)" ;
+    sn:sha256 "f572d22d0b5f0a7da7fbdc1736c8caf58c5d8f2eaccb4426959e382a1896bf7b" .
+
+<urn:sanctuary:claim:ex002> a prov:Entity,
+        sn:Claim ;
+    prov:value "[EXAMPLE] The harbor lamp is lit at dusk." .
+
+<urn:sanctuary:agent:mock:qwen2.5-72b-instruct> a prov:SoftwareAgent ;
+    rdfs:label "MOCK adapter for Qwen2.5-72B-Instruct" ;
+    sn:isMock true ;
+    sn:modelFamily "Alibaba Qwen" ;
+    sn:modelVersion "MOCK-0.1 (stand-in for Qwen2.5-72B-Instruct; no model was run)" .
+
+<urn:sanctuary:x:swarm-38ba68be7f7e:SW:swarm:ex002:activity> a prov:Activity,
+        sn:ClaimRun,
+        sw:SwarmRun ;
+    dcterms:isPartOf <urn:sanctuary:run:swarm-38ba68be7f7e> ;
+    prov:endedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:53-05:00"^^xsd:dateTime ;
+    prov:used <urn:sanctuary:claim:ex002> ;
+    sn:co2eKg 9.181611e-09 ;
+    sn:condition "SW" ;
+    sn:durationSeconds 1.216658e-02 ;
+    sn:energyKwh 2.388556e-08 ;
+    sn:energyMeasured true ;
+    sn:energyMethod "codecarbon (OfflineEmissionsTracker)" ;
+    sn:energyMethodVersion "3.3.3" ;
+    sn:hardwareDescription "CPU: Intel(R) Xeon(R) Processor x8; GPU: none; OS: Linux-6.12.113+-x86_64-with-glibc2.41" ;
+    sn:tier "cross_checked" ;
+    sn:variant "swarm" ;
+    sw:tier "cross_checked" .
+
+
+# ---- example-finding-003
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sn: <https://github.com/creatorscarz69/sanctuary-network/ns/p1#> .
+@prefix sw: <https://github.com/creatorscarz69/sanctuary-network/ns/p2-swarm#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:sanctuary:finding:swarm-99eab7e3e514:SW:swarm:ex003> a prov:Entity,
+        sn:Verdict ;
+    prov:wasDerivedFrom <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:call-1:response>,
+        <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:call-2:response>,
+        <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:call-3:response> ;
+    prov:wasGeneratedBy <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:activity> ;
+    sn:isMock true ;
+    sn:minorityView "llama-3.3-70b-instruct: supports" ;
+    sn:provenanceRecord <urn:sanctuary:prov:swarm-99eab7e3e514:SW:swarm:ex003> ;
+    sn:verdictStatus "not_enough_info" ;
+    sw:contradiction "Checkers disagree: {'qwen2.5-72b-instruct': 'not_enough_info', 'mistral-large-instruct-2411': 'not_enough_info', 'llama-3.3-70b-instruct': 'supports'}." ;
+    sw:epistemicClass "speculation_or_interpretation" ;
+    sw:gap "Checker confidence was not calibrated; no confidence figure is reported.",
+        "Only the 1 source(s) supplied with the request were considered. No retrieval from the web or any archive was performed, so evidence outside them is unchecked.",
+        "Several checkers voted, but none was asked to audit another's reasoning or citations.",
+        "The supplied sources were not checked for authenticity, accuracy, or independence from each other." ;
+    sw:truthBeaconMapping "unmapped" .
+
+<urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:role-1> a prov:Activity,
+        sw:RoleRun ;
+    dcterms:isPartOf <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:activity> ;
+    prov:endedAtTime "2026-12-06T05:51:53.045000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:53.045000-05:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:swarm:scoper> ;
+    sw:depth 0 ;
+    sw:kind "code" ;
+    sw:outputSha256 "11e443f5f4b429bebdf1eef1d1ec8293691bb9e65c40dba985908f2f61bc3933" ;
+    sw:role "scoper" ;
+    sw:sequence 1 .
+
+<urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:role-2> a prov:Activity,
+        sw:RoleRun ;
+    dcterms:isPartOf <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:activity> ;
+    prov:endedAtTime "2026-12-06T05:51:53.045000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:53.045000-05:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:mock:qwen2.5-72b-instruct> ;
+    sw:depth 0 ;
+    sw:kind "model" ;
+    sw:outputSha256 "f0a9e7d86cd8b728d80015c8a6c5399ab762cacb706bed2bf81b936d9433f1e2" ;
+    sw:role "verifier" ;
+    sw:sequence 2 ;
+    sw:usedCall <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:call-1> .
+
+<urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:role-3> a prov:Activity,
+        sw:RoleRun ;
+    dcterms:isPartOf <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:activity> ;
+    prov:endedAtTime "2026-12-06T05:51:53.046000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:53.045000-05:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:mock:mistral-large-instruct-2411> ;
+    sw:depth 0 ;
+    sw:kind "model" ;
+    sw:outputSha256 "f0a9e7d86cd8b728d80015c8a6c5399ab762cacb706bed2bf81b936d9433f1e2" ;
+    sw:role "verifier" ;
+    sw:sequence 3 ;
+    sw:usedCall <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:call-2> .
+
+<urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:role-4> a prov:Activity,
+        sw:RoleRun ;
+    dcterms:isPartOf <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:activity> ;
+    prov:endedAtTime "2026-12-06T05:51:53.046000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:53.046000-05:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:mock:llama-3.3-70b-instruct> ;
+    sw:depth 0 ;
+    sw:kind "model" ;
+    sw:outputSha256 "416522188dbeab15d04106a6cc04445d955c0d4ca3b906001359d9b25c3f5bcd" ;
+    sw:role "verifier" ;
+    sw:sequence 4 ;
+    sw:usedCall <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:call-3> .
+
+<urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:role-5> a prov:Activity,
+        sw:RoleRun ;
+    dcterms:isPartOf <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:activity> ;
+    prov:endedAtTime "2026-12-06T05:51:53.046000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:53.046000-05:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:swarm:contradiction_finder> ;
+    sw:depth 0 ;
+    sw:kind "code" ;
+    sw:outputSha256 "ae8a4eac5fba31eb129e89cecfdf62d1db24ab233484111e896c0df32e433bce" ;
+    sw:role "contradiction_finder" ;
+    sw:sequence 5 .
+
+<urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:role-6> a prov:Activity,
+        sw:RoleRun ;
+    dcterms:isPartOf <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:activity> ;
+    prov:endedAtTime "2026-12-06T05:51:53.046000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:53.046000-05:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:swarm:gap_reporter> ;
+    sw:depth 0 ;
+    sw:kind "code" ;
+    sw:outputSha256 "71d67f628e840bbacd9c0a608d12cb2c8c14a212701df278246543b697b7683c" ;
+    sw:role "gap_reporter" ;
+    sw:sequence 6 .
+
+<urn:sanctuary:agent:swarm:contradiction_finder> a prov:SoftwareAgent ;
+    rdfs:label "Integrity Swarm code role: contradiction_finder" .
+
+<urn:sanctuary:agent:swarm:gap_reporter> a prov:SoftwareAgent ;
+    rdfs:label "Integrity Swarm code role: gap_reporter" .
+
+<urn:sanctuary:agent:swarm:scoper> a prov:SoftwareAgent ;
+    rdfs:label "Integrity Swarm code role: scoper" .
+
+<urn:sanctuary:run:swarm-99eab7e3e514> a prov:Bundle,
+        sn:Run ;
+    rdfs:comment "MOCK DRY RUN - placeholder outputs, not results." ;
+    sn:isMock true ;
+    sn:prompt_version "v0.1" .
+
+<urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:call-1:prompt> a prov:Entity,
+        sn:Prompt ;
+    prov:value """You are the VERIFIER in a scientific claim-verification study. Status of this prompt: draft v0.1, proposed, revisable on the dev split only.
+
+Decide whether the sources below SUPPORT the claim, REFUTE it, or give NOT_ENOUGH_INFO. Use only the sources given. Do not use outside knowledge. Cite the source_id and the sentence numbers you relied on. If you are unsure, say so in "uncertainty".
+
+CLAIM:
+[EXAMPLE] The ferry runs on weekends.
+
+SOURCES:
+[SOURCE example-source-c] Example C (invented text)
+  (0) EXAMPLE TEXT C. The ferry runs on weekdays.
+
+Answer with JSON only:
+{"verdict": "supports" | "refutes" | "not_enough_info", "cited_source_ids": [..], "cited_sentences": {"<source_id>": [sentence numbers]}, "confidence": number between 0 and 1 or null, "uncertainty": "<one sentence>"}
+""" ;
+    prov:wasDerivedFrom <urn:sanctuary:claim:ex003>,
+        <urn:sanctuary:source:example-source-c> ;
+    sn:templateSha256 "d48094fb76266b037ccd9cfa7eebb1003a0e0def69c2464502f38c4328ff3cf1" .
+
+<urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:call-2:prompt> a prov:Entity,
+        sn:Prompt ;
+    prov:value """You are the VERIFIER in a scientific claim-verification study. Status of this prompt: draft v0.1, proposed, revisable on the dev split only.
+
+Decide whether the sources below SUPPORT the claim, REFUTE it, or give NOT_ENOUGH_INFO. Use only the sources given. Do not use outside knowledge. Cite the source_id and the sentence numbers you relied on. If you are unsure, say so in "uncertainty".
+
+CLAIM:
+[EXAMPLE] The ferry runs on weekends.
+
+SOURCES:
+[SOURCE example-source-c] Example C (invented text)
+  (0) EXAMPLE TEXT C. The ferry runs on weekdays.
+
+Answer with JSON only:
+{"verdict": "supports" | "refutes" | "not_enough_info", "cited_source_ids": [..], "cited_sentences": {"<source_id>": [sentence numbers]}, "confidence": number between 0 and 1 or null, "uncertainty": "<one sentence>"}
+""" ;
+    prov:wasDerivedFrom <urn:sanctuary:claim:ex003>,
+        <urn:sanctuary:source:example-source-c>,
+        <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:call-1:response> ;
+    sn:templateSha256 "d48094fb76266b037ccd9cfa7eebb1003a0e0def69c2464502f38c4328ff3cf1" .
+
+<urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:call-3:prompt> a prov:Entity,
+        sn:Prompt ;
+    prov:value """You are the VERIFIER in a scientific claim-verification study. Status of this prompt: draft v0.1, proposed, revisable on the dev split only.
+
+Decide whether the sources below SUPPORT the claim, REFUTE it, or give NOT_ENOUGH_INFO. Use only the sources given. Do not use outside knowledge. Cite the source_id and the sentence numbers you relied on. If you are unsure, say so in "uncertainty".
+
+CLAIM:
+[EXAMPLE] The ferry runs on weekends.
+
+SOURCES:
+[SOURCE example-source-c] Example C (invented text)
+  (0) EXAMPLE TEXT C. The ferry runs on weekdays.
+
+Answer with JSON only:
+{"verdict": "supports" | "refutes" | "not_enough_info", "cited_source_ids": [..], "cited_sentences": {"<source_id>": [sentence numbers]}, "confidence": number between 0 and 1 or null, "uncertainty": "<one sentence>"}
+""" ;
+    prov:wasDerivedFrom <urn:sanctuary:claim:ex003>,
+        <urn:sanctuary:source:example-source-c>,
+        <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:call-2:response> ;
+    sn:templateSha256 "d48094fb76266b037ccd9cfa7eebb1003a0e0def69c2464502f38c4328ff3cf1" .
+
+<urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:call-3:response> a prov:Entity,
+        sn:Response ;
+    prov:generatedAtTime "2026-12-06T05:51:53.046000-05:00"^^xsd:dateTime ;
+    prov:value "{\"MOCK\": true, \"cited_sentences\": {\"example-source-c\": [0]}, \"cited_source_ids\": [\"example-source-c\"], \"confidence\": null, \"uncertainty\": \"mock output; no uncertainty estimate\", \"verdict\": \"supports\", \"warning\": \"MOCK OUTPUT - deterministic placeholder, not a model result, not evidence.\"}" ;
+    prov:wasAttributedTo <urn:sanctuary:agent:mock:llama-3.3-70b-instruct> ;
+    prov:wasGeneratedBy <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:call-3> .
+
+<urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:call-1> a prov:Activity,
+        sn:ModelCall ;
+    dcterms:isPartOf <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:activity> ;
+    prov:endedAtTime "2026-12-06T05:51:53.045000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:53.045000-05:00"^^xsd:dateTime ;
+    prov:used <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:call-1:prompt> ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:mock:qwen2.5-72b-instruct> ;
+    sn:param_max_tokens 512 ;
+    sn:param_seed 0 ;
+    sn:param_temperature 0 ;
+    sn:param_top_p 1e+00 ;
+    sn:role "verifier" ;
+    sn:sequence 1 .
+
+<urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:call-1:response> a prov:Entity,
+        sn:Response ;
+    prov:generatedAtTime "2026-12-06T05:51:53.045000-05:00"^^xsd:dateTime ;
+    prov:value "{\"MOCK\": true, \"cited_sentences\": {\"example-source-c\": [0]}, \"cited_source_ids\": [\"example-source-c\"], \"confidence\": null, \"uncertainty\": \"mock output; no uncertainty estimate\", \"verdict\": \"not_enough_info\", \"warning\": \"MOCK OUTPUT - deterministic placeholder, not a model result, not evidence.\"}" ;
+    prov:wasAttributedTo <urn:sanctuary:agent:mock:qwen2.5-72b-instruct> ;
+    prov:wasGeneratedBy <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:call-1> .
+
+<urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:call-2> a prov:Activity,
+        sn:ModelCall ;
+    dcterms:isPartOf <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:activity> ;
+    prov:endedAtTime "2026-12-06T05:51:53.046000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:53.046000-05:00"^^xsd:dateTime ;
+    prov:used <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:call-2:prompt> ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:mock:mistral-large-instruct-2411> ;
+    sn:param_max_tokens 512 ;
+    sn:param_seed 0 ;
+    sn:param_temperature 0 ;
+    sn:param_top_p 1e+00 ;
+    sn:role "verifier" ;
+    sn:sequence 2 .
+
+<urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:call-2:response> a prov:Entity,
+        sn:Response ;
+    prov:generatedAtTime "2026-12-06T05:51:53.046000-05:00"^^xsd:dateTime ;
+    prov:value "{\"MOCK\": true, \"cited_sentences\": {\"example-source-c\": [0]}, \"cited_source_ids\": [\"example-source-c\"], \"confidence\": null, \"uncertainty\": \"mock output; no uncertainty estimate\", \"verdict\": \"not_enough_info\", \"warning\": \"MOCK OUTPUT - deterministic placeholder, not a model result, not evidence.\"}" ;
+    prov:wasAttributedTo <urn:sanctuary:agent:mock:mistral-large-instruct-2411> ;
+    prov:wasGeneratedBy <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:call-2> .
+
+<urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:call-3> a prov:Activity,
+        sn:ModelCall ;
+    dcterms:isPartOf <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:activity> ;
+    prov:endedAtTime "2026-12-06T05:51:53.046000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:53.046000-05:00"^^xsd:dateTime ;
+    prov:used <urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:call-3:prompt> ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:mock:llama-3.3-70b-instruct> ;
+    sn:param_max_tokens 512 ;
+    sn:param_seed 0 ;
+    sn:param_temperature 0 ;
+    sn:param_top_p 1e+00 ;
+    sn:role "verifier" ;
+    sn:sequence 3 .
+
+<urn:sanctuary:agent:mock:llama-3.3-70b-instruct> a prov:SoftwareAgent ;
+    rdfs:label "MOCK adapter for Llama-3.3-70B-Instruct" ;
+    sn:isMock true ;
+    sn:modelFamily "Meta Llama" ;
+    sn:modelVersion "MOCK-0.1 (stand-in for Llama-3.3-70B-Instruct; no model was run)" .
+
+<urn:sanctuary:agent:mock:mistral-large-instruct-2411> a prov:SoftwareAgent ;
+    rdfs:label "MOCK adapter for Mistral-Large-Instruct-2411" ;
+    sn:isMock true ;
+    sn:modelFamily "Mistral AI" ;
+    sn:modelVersion "MOCK-0.1 (stand-in for Mistral-Large-Instruct-2411; no model was run)" .
+
+<urn:sanctuary:agent:mock:qwen2.5-72b-instruct> a prov:SoftwareAgent ;
+    rdfs:label "MOCK adapter for Qwen2.5-72B-Instruct" ;
+    sn:isMock true ;
+    sn:modelFamily "Alibaba Qwen" ;
+    sn:modelVersion "MOCK-0.1 (stand-in for Qwen2.5-72B-Instruct; no model was run)" .
+
+<urn:sanctuary:source:example-source-c> a prov:Entity,
+        sn:Source ;
+    dcterms:license "ODC-By 1.0 (SciFact corpus abstracts from S2ORC; see data/DATA_CARD.md)" ;
+    dcterms:title "Example C (invented text)" ;
+    sn:sha256 "559b9d71031c2f747e771faf4f71d72de4457960771371c3de090018ae18865f" .
+
+<urn:sanctuary:claim:ex003> a prov:Entity,
+        sn:Claim ;
+    prov:value "[EXAMPLE] The ferry runs on weekends." .
+
+<urn:sanctuary:x:swarm-99eab7e3e514:SW:swarm:ex003:activity> a prov:Activity,
+        sn:ClaimRun,
+        sw:SwarmRun ;
+    dcterms:isPartOf <urn:sanctuary:run:swarm-99eab7e3e514> ;
+    prov:endedAtTime "2026-12-06T05:51:53.046000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:53.045000-05:00"^^xsd:dateTime ;
+    prov:used <urn:sanctuary:claim:ex003> ;
+    sn:co2eKg 8.851781e-09 ;
+    sn:condition "SW" ;
+    sn:durationSeconds 1.182447e-02 ;
+    sn:energyKwh 2.302753e-08 ;
+    sn:energyMeasured true ;
+    sn:energyMethod "codecarbon (OfflineEmissionsTracker)" ;
+    sn:energyMethodVersion "3.3.3" ;
+    sn:hardwareDescription "CPU: Intel(R) Xeon(R) Processor x8; GPU: none; OS: Linux-6.12.113+-x86_64-with-glibc2.41" ;
+    sn:tier "majority_vote" ;
+    sn:variant "swarm" ;
+    sw:tier "majority_vote" .
+
+
+# ---- example-finding-004
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sn: <https://github.com/creatorscarz69/sanctuary-network/ns/p1#> .
+@prefix sw: <https://github.com/creatorscarz69/sanctuary-network/ns/p2-swarm#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:sanctuary:finding:swarm-31fcb0ad8e90:SW:swarm:ex004> a prov:Entity,
+        sn:Verdict ;
+    prov:wasDerivedFrom <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-1:response>,
+        <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-2:response>,
+        <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-3:response>,
+        <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-4:response> ;
+    prov:wasGeneratedBy <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:activity> ;
+    sn:isMock true ;
+    sn:minorityView "cross_checker (mistral-large-instruct-2411): supports",
+        "qwen2.5-72b-instruct: refutes",
+        "second_opinion_verifier (llama-3.3-70b-instruct; spawned child with a right to challenge its parent): refutes (agrees with the verifier)" ;
+    sn:provenanceRecord <urn:sanctuary:prov:swarm-31fcb0ad8e90:SW:swarm:ex004> ;
+    sn:verdictStatus "contested" ;
+    sw:contradiction "The cross-checker (mistral-large-instruct-2411) did not confirm the verifier's verdict (agree=False, cross-checker label=supports, verifier label=refutes)." ;
+    sw:epistemicClass "speculation_or_interpretation" ;
+    sw:gap "Checker confidence was not calibrated; no confidence figure is reported.",
+        "Only the 1 source(s) supplied with the request were considered. No retrieval from the web or any archive was performed, so evidence outside them is unchecked.",
+        "The supplied sources were not checked for authenticity, accuracy, or independence from each other." ;
+    sw:truthBeaconMapping "unmapped" .
+
+<urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:role-1> a prov:Activity,
+        sw:RoleRun ;
+    dcterms:isPartOf <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:activity> ;
+    prov:endedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:swarm:scoper> ;
+    sw:depth 0 ;
+    sw:kind "code" ;
+    sw:outputSha256 "b25bf0a3a426f669ef0fa8c88e97dc8c7231731d4a5b435f970402753c9b8f3a" ;
+    sw:role "scoper" ;
+    sw:sequence 1 .
+
+<urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:role-2> a prov:Activity,
+        sw:RoleRun ;
+    dcterms:isPartOf <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:activity> ;
+    prov:endedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:mock:qwen2.5-72b-instruct> ;
+    sw:depth 0 ;
+    sw:kind "model" ;
+    sw:outputSha256 "21b54c694e819cf94afd591e8da48fe45ffd547b595e31d2ebdc58c16e031895" ;
+    sw:role "retriever" ;
+    sw:sequence 2 ;
+    sw:usedCall <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-1> .
+
+<urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:role-3> a prov:Activity,
+        sw:RoleRun ;
+    dcterms:isPartOf <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:activity> ;
+    prov:endedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:mock:qwen2.5-72b-instruct> ;
+    sw:depth 0 ;
+    sw:kind "model" ;
+    sw:outputSha256 "8e9661125fbe60499a67287ef918743024d06c870ed53141918734c334e3dcce" ;
+    sw:role "verifier" ;
+    sw:sequence 3 ;
+    sw:usedCall <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-2> .
+
+<urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:role-5> a prov:Activity,
+        sw:RoleRun ;
+    dcterms:isPartOf <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:activity> ;
+    prov:endedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:swarm:contradiction_finder> ;
+    sw:depth 0 ;
+    sw:kind "code" ;
+    sw:outputSha256 "884ffaafafb45cca4974f0ff45b5c49055bec5411f52fca4787846613ec515ad" ;
+    sw:role "contradiction_finder" ;
+    sw:sequence 5 .
+
+<urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:role-6> a prov:Activity,
+        sw:RoleRun ;
+    dcterms:isPartOf <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:activity> ;
+    prov:endedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:mock:llama-3.3-70b-instruct> ;
+    prov:wasInformedBy <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:role-4> ;
+    sw:depth 1 ;
+    sw:kind "model" ;
+    sw:outputSha256 "8e9661125fbe60499a67287ef918743024d06c870ed53141918734c334e3dcce" ;
+    sw:role "second_opinion_verifier" ;
+    sw:sequence 6 ;
+    sw:spawnedBy <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:role-4> ;
+    sw:usedCall <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-4> .
+
+<urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:role-7> a prov:Activity,
+        sw:RoleRun ;
+    dcterms:isPartOf <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:activity> ;
+    prov:endedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:swarm:gap_reporter> ;
+    sw:depth 0 ;
+    sw:kind "code" ;
+    sw:outputSha256 "11a37bd23bc29a33cc4ce354fa9a5ab1fca17378c4d1fafc9fb3c1d90f599409" ;
+    sw:role "gap_reporter" ;
+    sw:sequence 7 .
+
+<urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:spawn-1> a prov:Entity,
+        sw:SpawnDecision ;
+    prov:wasGeneratedBy <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:activity> ;
+    sw:approved true ;
+    sw:childKind "second_opinion_verifier" ;
+    sw:parentDepth 0 ;
+    sw:reason "approved: within depth, count and cost limits" ;
+    sw:trigger "unresolved_disagreement" .
+
+<urn:sanctuary:agent:swarm:contradiction_finder> a prov:SoftwareAgent ;
+    rdfs:label "Integrity Swarm code role: contradiction_finder" .
+
+<urn:sanctuary:agent:swarm:gap_reporter> a prov:SoftwareAgent ;
+    rdfs:label "Integrity Swarm code role: gap_reporter" .
+
+<urn:sanctuary:agent:swarm:scoper> a prov:SoftwareAgent ;
+    rdfs:label "Integrity Swarm code role: scoper" .
+
+<urn:sanctuary:run:swarm-31fcb0ad8e90> a prov:Bundle,
+        sn:Run ;
+    rdfs:comment "MOCK DRY RUN - placeholder outputs, not results." ;
+    sn:isMock true ;
+    sn:prompt_version "v0.1" .
+
+<urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-1:prompt> a prov:Entity,
+        sn:Prompt ;
+    prov:value """You are the RETRIEVER in a scientific claim-verification study. Status of this prompt: draft v0.1, proposed, revisable on the dev split only.
+
+Rank the candidate sources by how relevant they are for checking the claim. Do not judge whether the claim is true. Return the source_ids, most relevant first, and the sentence numbers most relevant in each.
+
+CLAIM:
+[EXAMPLE] The harbor lamp is a symbol of welcome.
+
+CANDIDATE SOURCES:
+[SOURCE example-source-a] Example A (invented text)
+  (0) EXAMPLE TEXT A. The harbor lamp is lit at dusk.
+
+Answer with JSON only:
+{"ranked_source_ids": [..], "relevant_sentences": {"<source_id>": [sentence numbers]}}
+""" ;
+    prov:wasDerivedFrom <urn:sanctuary:claim:ex004>,
+        <urn:sanctuary:source:example-source-a> ;
+    sn:templateSha256 "f34e45cb1ed77ca67b8bca82b5cc2e763ba59e5005331ca8b68c47170e59e3b1" .
+
+<urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-2:prompt> a prov:Entity,
+        sn:Prompt ;
+    prov:value """You are the VERIFIER in a scientific claim-verification study. Status of this prompt: draft v0.1, proposed, revisable on the dev split only.
+
+Decide whether the sources below SUPPORT the claim, REFUTE it, or give NOT_ENOUGH_INFO. Use only the sources given. Do not use outside knowledge. Cite the source_id and the sentence numbers you relied on. If you are unsure, say so in "uncertainty".
+
+CLAIM:
+[EXAMPLE] The harbor lamp is a symbol of welcome.
+
+SOURCES:
+[SOURCE example-source-a] Example A (invented text)
+  (0) EXAMPLE TEXT A. The harbor lamp is lit at dusk.
+
+Answer with JSON only:
+{"verdict": "supports" | "refutes" | "not_enough_info", "cited_source_ids": [..], "cited_sentences": {"<source_id>": [sentence numbers]}, "confidence": number between 0 and 1 or null, "uncertainty": "<one sentence>"}
+""" ;
+    prov:wasDerivedFrom <urn:sanctuary:claim:ex004>,
+        <urn:sanctuary:source:example-source-a>,
+        <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-1:response> ;
+    sn:templateSha256 "d48094fb76266b037ccd9cfa7eebb1003a0e0def69c2464502f38c4328ff3cf1" .
+
+<urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-3:prompt> a prov:Entity,
+        sn:Prompt ;
+    prov:value """You are the CROSS-CHECKER in a scientific claim-verification study, from a different model family than the verifier. Status of this prompt: draft v0.1, proposed, revisable on the dev split only.
+
+Audit the verifier's answer. Check (1) whether the cited sentences really say what the verdict needs, and (2) whether the verdict label is right. Use only the sources given. Disagreement is allowed and will be recorded, not erased.
+
+CLAIM:
+[EXAMPLE] The harbor lamp is a symbol of welcome.
+
+SOURCES:
+[SOURCE example-source-a] Example A (invented text)
+  (0) EXAMPLE TEXT A. The harbor lamp is lit at dusk.
+
+VERIFIER ANSWER:
+{"MOCK": true, "cited_sentences": {"example-source-a": [0]}, "cited_source_ids": ["example-source-a"], "confidence": null, "uncertainty": "mock output; no uncertainty estimate", "verdict": "refutes", "warning": "MOCK OUTPUT - deterministic placeholder, not a model result, not evidence."}
+
+Answer with JSON only:
+{"agree": true | false, "verdict": "supports" | "refutes" | "not_enough_info", "attribution_ok": true | false, "cited_source_ids": [..], "notes": "<one sentence>"}
+""" ;
+    prov:wasDerivedFrom <urn:sanctuary:claim:ex004>,
+        <urn:sanctuary:source:example-source-a>,
+        <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-2:response> ;
+    sn:templateSha256 "2ac61240a2fec15da8f2511cf26cc0b779aa669b773cdbfc0154381406771d58" .
+
+<urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-4:prompt> a prov:Entity,
+        sn:Prompt ;
+    prov:value """You are the VERIFIER in a scientific claim-verification study. Status of this prompt: draft v0.1, proposed, revisable on the dev split only.
+
+Decide whether the sources below SUPPORT the claim, REFUTE it, or give NOT_ENOUGH_INFO. Use only the sources given. Do not use outside knowledge. Cite the source_id and the sentence numbers you relied on. If you are unsure, say so in "uncertainty".
+
+CLAIM:
+[EXAMPLE] The harbor lamp is a symbol of welcome.
+
+SOURCES:
+[SOURCE example-source-a] Example A (invented text)
+  (0) EXAMPLE TEXT A. The harbor lamp is lit at dusk.
+
+Answer with JSON only:
+{"verdict": "supports" | "refutes" | "not_enough_info", "cited_source_ids": [..], "cited_sentences": {"<source_id>": [sentence numbers]}, "confidence": number between 0 and 1 or null, "uncertainty": "<one sentence>"}
+""" ;
+    prov:wasDerivedFrom <urn:sanctuary:claim:ex004>,
+        <urn:sanctuary:source:example-source-a>,
+        <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-3:response> ;
+    sn:templateSha256 "d48094fb76266b037ccd9cfa7eebb1003a0e0def69c2464502f38c4328ff3cf1" .
+
+<urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-4:response> a prov:Entity,
+        sn:Response ;
+    prov:generatedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:value "{\"MOCK\": true, \"cited_sentences\": {\"example-source-a\": [0]}, \"cited_source_ids\": [\"example-source-a\"], \"confidence\": null, \"uncertainty\": \"mock output; no uncertainty estimate\", \"verdict\": \"refutes\", \"warning\": \"MOCK OUTPUT - deterministic placeholder, not a model result, not evidence.\"}" ;
+    prov:wasAttributedTo <urn:sanctuary:agent:mock:llama-3.3-70b-instruct> ;
+    prov:wasGeneratedBy <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-4> .
+
+<urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-1> a prov:Activity,
+        sn:ModelCall ;
+    dcterms:isPartOf <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:activity> ;
+    prov:endedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:used <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-1:prompt> ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:mock:qwen2.5-72b-instruct> ;
+    sn:param_max_tokens 512 ;
+    sn:param_seed 0 ;
+    sn:param_temperature 0 ;
+    sn:param_top_p 1e+00 ;
+    sn:role "retriever" ;
+    sn:sequence 1 .
+
+<urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-1:response> a prov:Entity,
+        sn:Response ;
+    prov:generatedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:value "{\"MOCK\": true, \"ranked_source_ids\": [\"example-source-a\"], \"relevant_sentences\": {\"example-source-a\": [0]}, \"warning\": \"MOCK OUTPUT - deterministic placeholder, not a model result, not evidence.\"}" ;
+    prov:wasAttributedTo <urn:sanctuary:agent:mock:qwen2.5-72b-instruct> ;
+    prov:wasGeneratedBy <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-1> .
+
+<urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-2> a prov:Activity,
+        sn:ModelCall ;
+    dcterms:isPartOf <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:activity> ;
+    prov:endedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:used <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-2:prompt> ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:mock:qwen2.5-72b-instruct> ;
+    sn:param_max_tokens 512 ;
+    sn:param_seed 0 ;
+    sn:param_temperature 0 ;
+    sn:param_top_p 1e+00 ;
+    sn:role "verifier" ;
+    sn:sequence 2 .
+
+<urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-2:response> a prov:Entity,
+        sn:Response ;
+    prov:generatedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:value "{\"MOCK\": true, \"cited_sentences\": {\"example-source-a\": [0]}, \"cited_source_ids\": [\"example-source-a\"], \"confidence\": null, \"uncertainty\": \"mock output; no uncertainty estimate\", \"verdict\": \"refutes\", \"warning\": \"MOCK OUTPUT - deterministic placeholder, not a model result, not evidence.\"}" ;
+    prov:wasAttributedTo <urn:sanctuary:agent:mock:qwen2.5-72b-instruct> ;
+    prov:wasGeneratedBy <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-2> .
+
+<urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-3> a prov:Activity,
+        sn:ModelCall ;
+    dcterms:isPartOf <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:activity> ;
+    prov:endedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:used <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-3:prompt> ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:mock:mistral-large-instruct-2411> ;
+    sn:param_max_tokens 512 ;
+    sn:param_seed 0 ;
+    sn:param_temperature 0 ;
+    sn:param_top_p 1e+00 ;
+    sn:role "cross_checker" ;
+    sn:sequence 3 .
+
+<urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-3:response> a prov:Entity,
+        sn:Response ;
+    prov:generatedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:value "{\"MOCK\": true, \"agree\": false, \"attribution_ok\": true, \"cited_source_ids\": [\"example-source-a\"], \"notes\": \"mock\", \"verdict\": \"supports\", \"warning\": \"MOCK OUTPUT - deterministic placeholder, not a model result, not evidence.\"}" ;
+    prov:wasAttributedTo <urn:sanctuary:agent:mock:mistral-large-instruct-2411> ;
+    prov:wasGeneratedBy <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-3> .
+
+<urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-4> a prov:Activity,
+        sn:ModelCall ;
+    dcterms:isPartOf <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:activity> ;
+    prov:endedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:used <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-4:prompt> ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:mock:llama-3.3-70b-instruct> ;
+    sn:param_max_tokens 512 ;
+    sn:param_seed 0 ;
+    sn:param_temperature 0 ;
+    sn:param_top_p 1e+00 ;
+    sn:role "verifier" ;
+    sn:sequence 4 .
+
+<urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:role-4> a prov:Activity,
+        sw:RoleRun ;
+    dcterms:isPartOf <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:activity> ;
+    prov:endedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith <urn:sanctuary:agent:mock:mistral-large-instruct-2411> ;
+    sw:depth 0 ;
+    sw:kind "model" ;
+    sw:outputSha256 "481e1f2995f3f5607e223351a85502da292c4280599f8a9fa773b69a21df85a9" ;
+    sw:role "cross_checker" ;
+    sw:sequence 4 ;
+    sw:usedCall <urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:call-3> .
+
+<urn:sanctuary:agent:mock:llama-3.3-70b-instruct> a prov:SoftwareAgent ;
+    rdfs:label "MOCK adapter for Llama-3.3-70B-Instruct" ;
+    sn:isMock true ;
+    sn:modelFamily "Meta Llama" ;
+    sn:modelVersion "MOCK-0.1 (stand-in for Llama-3.3-70B-Instruct; no model was run)" .
+
+<urn:sanctuary:agent:mock:mistral-large-instruct-2411> a prov:SoftwareAgent ;
+    rdfs:label "MOCK adapter for Mistral-Large-Instruct-2411" ;
+    sn:isMock true ;
+    sn:modelFamily "Mistral AI" ;
+    sn:modelVersion "MOCK-0.1 (stand-in for Mistral-Large-Instruct-2411; no model was run)" .
+
+<urn:sanctuary:source:example-source-a> a prov:Entity,
+        sn:Source ;
+    dcterms:license "ODC-By 1.0 (SciFact corpus abstracts from S2ORC; see data/DATA_CARD.md)" ;
+    dcterms:title "Example A (invented text)" ;
+    sn:sha256 "cd68238991f3486e72f9504394f4f21e9630a96d7e94d63319cba69d55deda98" .
+
+<urn:sanctuary:claim:ex004> a prov:Entity,
+        sn:Claim ;
+    prov:value "[EXAMPLE] The harbor lamp is a symbol of welcome." .
+
+<urn:sanctuary:agent:mock:qwen2.5-72b-instruct> a prov:SoftwareAgent ;
+    rdfs:label "MOCK adapter for Qwen2.5-72B-Instruct" ;
+    sn:isMock true ;
+    sn:modelFamily "Alibaba Qwen" ;
+    sn:modelVersion "MOCK-0.1 (stand-in for Qwen2.5-72B-Instruct; no model was run)" .
+
+<urn:sanctuary:x:swarm-31fcb0ad8e90:SW:swarm:ex004:activity> a prov:Activity,
+        sn:ClaimRun,
+        sw:SwarmRun ;
+    dcterms:isPartOf <urn:sanctuary:run:swarm-31fcb0ad8e90> ;
+    prov:endedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-06T05:51:53.084000-05:00"^^xsd:dateTime ;
+    prov:used <urn:sanctuary:claim:ex004> ;
+    sn:co2eKg 4.064594e-09 ;
+    sn:condition "SW" ;
+    sn:durationSeconds 1.105121e-02 ;
+    sn:energyKwh 1.057387e-08 ;
+    sn:energyMeasured true ;
+    sn:energyMethod "codecarbon (OfflineEmissionsTracker)" ;
+    sn:energyMethodVersion "3.3.3" ;
+    sn:hardwareDescription "CPU: Intel(R) Xeon(R) Processor x8; GPU: none; OS: Linux-6.12.113+-x86_64-with-glibc2.41" ;
+    sn:tier "cross_checked" ;
+    sn:variant "swarm" ;
+    sw:tier "cross_checked" .
+

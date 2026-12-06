@@ -1,0 +1,12 @@
+# Integrity Swarm limits. Status: proposed / pending owner approval (ADR-P2-0002).
+# Code enforces HARD ceilings (config.py) that this file can lower but never raise.
+limits:
+  max_spawn_depth: 1          # 1 = a role may spawn a child; a child may not spawn. 0 turns Spawn off.
+  max_children_per_run: 1     # hard ceiling 2
+  max_model_calls_per_run: 6  # hard ceiling 12; also drives the proportional-tier downgrade
+  max_sources: 5              # hard ceiling 10
+  max_claim_chars: 2000       # Truth Beacon hand-off limit (ARCHITECTURE section 4.2 (a))
+deployment:
+  commercial_use: false       # true makes research-only models (Mistral MRL-0.1) refuse. Seer rewards and app revenue are commercial.
+owner_decision:
+  live_model_access: undecided   # live adapters refuse unless this is "approved" AND models.yaml access_method is set

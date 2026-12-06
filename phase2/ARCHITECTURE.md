@@ -9,9 +9,9 @@
 
 | Part | State |
 |---|---|
-| Accessible Sanctuary prototype ([prototype/](prototype/)) | **Built as a small local demo.** Runs on one machine, uses invented example data, investigates nothing. |
-| Monstrum Integrity Swarm | **Concept and design only. Not built, not claimed as built.** No Integrity Swarm API exists on disk. |
-| Truth Beacon interconnect | **Field mapping on paper only.** Nothing is implemented, and Truth Beacon was not edited. |
+| Accessible Sanctuary prototype ([prototype/](prototype/)) | **Built as a small local demo.** Runs on one machine, uses invented example data, investigates nothing real. Each example page has an optional, labeled **mock** swarm run (stored output, §3.5). |
+| Monstrum Integrity Swarm | **First local build, MOCK adapters only** ([swarm/](swarm/), [ADR-P2-0004](adr/ADR-P2-0004-integrity-swarm-first-build.md), proposed). Orchestrator, code roles, tiers, bounded spawn, PROV-O, validation, accounting. **No real verification exists.** Live models refuse to run. |
+| Truth Beacon interconnect | **Field mapping revised after the TruthBeacon Maintainer's answers (§4), still unapproved.** A Truth Beacon JSON-import file writer exists for mock and demo output only ([swarm/tb_export.py](swarm/tb_export.py)). Nothing is sent, and Truth Beacon was not edited. |
 | MOS connector alignment | **Cross-reference on paper only.** The connector itself is specified in [interfaces/mos-connector.md](../interfaces/mos-connector.md) and is not implemented. |
 | Seer rewards program | **Owner-defined concept only.** Amounts and mechanics are TBD. See [SEER_REWARDS_DESIGN_STUB.md](SEER_REWARDS_DESIGN_STUB.md). |
 
@@ -135,12 +135,12 @@ Per [docs/PROMOTION_POLICY.md](../docs/PROMOTION_POLICY.md): one clearly labeled
 
 No cookies, accounts, analytics, or outside requests. A Content-Security-Policy (`default-src 'none'`, no inline script or style) is sent. The server is read-only (POST returns 405), blocks path traversal, serves only an allow-list of data files, binds to `127.0.0.1`, and does not log client addresses. The UI is built with `textContent` only, never `innerHTML`.
 
-## 3. Monstrum Integrity Swarm (concept and design, not built)
+## 3. Monstrum Integrity Swarm (first local build, mock only)
 
 ### 3.1 What exists
 
 - The original proposal describes an "existing Monstrum Integrity Swarm concept" to be extended into division A: independent source verification, contradiction detection, historical reconstruction, provenance and attribution tracking, identification of missing evidence, comparative analysis across AI models, continuous evaluation of model accuracy and limitations.
-- The two-page summary lists it as a concept, not a built prototype. No Integrity Swarm API or code is on disk.
+- The two-page summary lists it as a concept, not a built prototype. No Integrity Swarm API or code existed before the Phase Two build in [swarm/](swarm/) (2026-12-06).
 - It is **not** Truth Beacon's SWARM tab. That tab is local attestations only, "not a real peer network or an AI verifier."
 - Phase One's Retriever / Verifier / Cross-checker are code roles inside one experiment. They must not be advertised as the swarm.
 
@@ -174,16 +174,24 @@ The handoff success criterion: *a claim can be investigated by the swarm and ret
 3. **No claim becomes true by being repeated.** Repetition, agreement among models, and hashing are not proof. This mirrors Truth Beacon's own disclaimer.
 4. **Challenge rights.** Any role, and any person, may challenge another role, the lead agent, or the founder. Challenges are recorded in the decision log.
 5. **No diagnosis of people.** A claim about a person's health, character, or worth is out of scope for automated verdicts.
-6. **No Spawn.** Recursive child swarms stay parked in [FUTURE.md](../FUTURE.md) (spawn.md). Children, if ever created, inherit every charter rule including no Seer paywalls.
+6. **Bounded, non-recursive Spawn only.** Recursive child swarms stay parked in [FUTURE.md](../FUTURE.md) and are impossible in the build (depth 1, at most 2 children, fixed allow-list of child kinds, model output cannot spawn). Children inherit every charter rule including no Seer paywalls. Pending owner approval (ADR-P2-0004).
 7. **Human data needs consent.** A claim the participant types is not sent to any checker unless consent covers `verify`.
 8. **License limits.** If the cross-checker is Mistral-Large-Instruct-2411 (research license, ADR-0007), the swarm must not be used for any revenue-bearing function, including Seer rewards funding.
 9. **Honest limits.** Every swarm output must state its tier, which model families took part (or that none did), and what was not checked.
 
-### 3.4 Not decided
+### 3.4 Build status (2026-12-06)
 
-Which of these roles are code roles and which are model agents; whether the swarm needs more than Phase One's trio; the evidence needed before any swarm is built (the 90-day plan's Week 13 rule says no swarm expansion until a measured result justifies it; ADR-0014 started Phase Two in parallel, but **this document builds only the prototype and the design, not the swarm**); and compute and budget (owner-pending, see Phase One blockers).
+Built as `phase2/swarm/` under the owner's "progressive movement" directive. The Week 13 Phase One result is an **evaluation checkpoint**, not a start gate. The candidate roles above were reduced to a minimal code-only set: `scoper`, `retriever`, `verifier`, `cross_checker` (different family), `contradiction_finder`, `gap_reporter`, plus the spawn-only `second_opinion_verifier`. Observer, dissent keeper, provenance clerk, and environmental accountant were merged into intake, `gap_reporter`, and the orchestrator because they decide nothing. See [swarm/README.md](swarm/README.md) and [ADR-P2-0004](adr/ADR-P2-0004-integrity-swarm-first-build.md). Every model call is a mock stand-in. Rules 1 to 9 are enforced by code and tests, including: tiers can be lowered but never raised, a disagreement is `contested` with all views kept, requests about people are refused, and no output is ever mapped to a Truth Beacon label.
 
-## 4. Truth Beacon interconnect: field mapping (proposed, unapproved, not implemented)
+### 3.5 In the prototype
+
+Each example finding page has a collapsed **Investigate this claim (example / mock)** section that shows a stored mock run from [examples/swarm-mock-runs.json](examples/swarm-mock-runs.json). It runs nothing. Whatever a visitor types never reaches the swarm. The server stays read-only. The output is labeled MOCK throughout.
+
+### 3.6 Not decided
+
+Whether the swarm needs more than Phase One's trio; which real models and access it will use (owner-pending with Phase One's model-access question; no spending); the Week 13 pass or fail criteria for the swarm (an evaluation checkpoint); and approval of the narrow Spawn implementation (ADR-P2-0004).
+
+## 4. Truth Beacon interconnect: field mapping (proposed, unapproved; maintainer answers incorporated)
 
 ### 4.1 Facts about Truth Beacon used here
 
@@ -197,40 +205,57 @@ From `/workspace/monstrum-truth-beacon/README.md` (read only, not verified again
 
 Truth Beacon is owned and maintained by the TruthBeacon Maintainer agent. This design changes nothing there.
 
-### 4.2 Mapping, Sanctuary → Truth Beacon
+### 4.2 Mapping, Sanctuary → Truth Beacon (revised 2026-12-06 after the TruthBeacon Maintainer's answers)
 
-| Sanctuary field | Truth Beacon field | Proposed rule | Loss or risk |
+The answers are filed in [notes/truthbeacon-maintainer-answers-2026-12-06.md](notes/truthbeacon-maintainer-answers-2026-12-06.md) and were checked by the maintainer against `/workspace/artifacts/index.html`. The first draft of this table was wrong on eight points, (a) to (h) in §4.5. The rules below replace it. Truth Beacon has two import behaviours that matter: `#c=` links and feed import recompute the hash and force `UNRESOLVED`, while **JSON import (merge) trusts the file** (it keeps whatever `status`, `rounds`, `hash`, and `updatedAt` it is given). So the Sanctuary side must write a safe file itself.
+
+| Sanctuary field | Truth Beacon field | Rule | Loss or risk |
 |---|---|---|---|
-| `claim_text` | `text` | Copy exactly, trimmed. Refuse over 2,000 characters; never truncate | Long claims cannot travel |
-| *(none today)* | `hash`, `hashAlgorithm` | Compute SHA-256 of the trimmed UTF-8 `claim_text`. Record `"SHA-256"`. Truth Beacon must recompute and match | The finding record has no claim-text hash, only source hashes. Store the computed value in `truthbeacon_interop.hash` |
-| `verdict.status` | **not mapped to `status`** | Imports always arrive as `unresolved`, `rounds` 0. The verdict travels in `notes` | Prevents a Sanctuary verdict from reading as a Truth Beacon label, and the reverse |
-| `epistemic_class` | `tags` and `notes` | Tag `epistemic-<class>` so it survives a tag-only view. Full value also in `notes` | Tag vocabulary is a proposal |
-| `contradictions`, `gaps`, `remaining_uncertainty`, `minority_views` | `notes` | Human-readable block with all four, none dropped | Truth Beacon has no structured fields for these. Feeds do not carry `notes`' structure, so uncertainty is lost in a feed. Must be listed as a gap in the custody step |
-| provenance `sources[].identity.uri` (http/https only) | `sources` | Copy URIs. A source without an http(s) URI (for example a corpus id) cannot travel | Recorded as a mapping gap |
-| `finding_id`, `provenance_id`, record schema versions, finding content hash | `notes` | Include so the hand-off can be traced back | Notes are free text |
-| environmental accounting summary | `notes` | Short line: method and `measured`. Never a bare number without method | |
-| `consent` | *(none)* | The hand-off requires the participant's own action (see §4.4). Withdrawn or opted-out records are not forwarded | |
-| example data | `demo` | Example findings must import with `demo: true` so they never reach a feed | Truth Beacon excludes demo claims from feeds |
-| `created_at`, `updated_at` | `createdAt`, `updatedAt` | Truth Beacon sets its own. Sanctuary times go in `notes` | |
-| *(not set by Sanctuary)* | `broadcasts`, `lastBroadcastAt`, `rounds` | Never written by Sanctuary | Keeps Truth Beacon's ledger its own |
-| custody step "projected to truth-beacon" | `history` | Format owned by Truth Beacon. Needs the maintainer to say how an import is recorded | Open question |
+| `claim_text` | `text` | Copy exactly, trimmed. **Refuse in Sanctuary, before any hand-off, if over 2,000 characters.** Never truncate. (a) The prefill link truncates silently and JSON import has no cap, so Truth Beacon cannot be relied on to refuse | Long claims cannot travel |
+| *(none today)* | `hash`, `hashAlgorithm` | (b) Write the SHA-256 of the exact trimmed UTF-8 text actually stored, with `"SHA-256"`, or omit `hash` and let Truth Beacon compute it. JSON merge does **not** recompute a supplied hash. Also store it in `truthbeacon_interop.hash` | A wrong supplied hash would be kept as-is |
+| `verdict.status` | **not mapped to `status`** | (c) Write `status: "unresolved"` and `rounds: 0` explicitly, because JSON merge keeps the file's values. Never use a verdict word as `status` (Truth Beacon's `statusOf` maps `verified` to `certain` and `disputed` to `probable`). The Sanctuary verdict goes in `history` and the `sanctuary` extension key (see below) and is repeated in `notes` for readers | Prevents a Sanctuary verdict from reading as a Truth Beacon label, and the reverse |
+| `epistemic_class` | `tags` | Tag `epistemic-empirical` or `epistemic-interpretation`, **lowercase** (JSON import does not normalize). Also in the `sanctuary` extension key | Tags are free-form with no reservation, so `sanctuary-finding` and `epistemic-*` do not clash with anything today |
+| *(origin)* | `tags`, `notes`, `history` | Record origin in **all three**, like Truth Beacon's own imports: tag `sanctuary-finding`; a `notes` line; and `history: [{at, type: "imported-sanctuary", finding_id, provenance_id, senderStatus, hashMatched}]`. Always set `type` and an ISO `at`, because merge combines history by `(at, type)` | History entries have no fixed schema. The maintainer suggested these field names |
+| tag budget | `tags` | At most 10 tags of 60 characters or fewer (feed and `#c=` keep only that many, and `from-feed` or `received` takes one slot). Sanctuary uses at most 3. Never write `demo`, `from-feed`, or `received` as tags | |
+| `contradictions`, `gaps`, `remaining_uncertainty`, `minority_views` | `notes` **and** the `sanctuary` extension key | (d) `notes` must be a **string** (`normalize` calls `String()`, so an object becomes `"[object Object]"`). `notes` can be overwritten (a REVIEW reason replaces the whole field) and is published in RSS `<description>` once a claim is `CERTAIN`. So the same four fields also go in `history` and a `sanctuary` sibling object, which survives JSON export, merge and edits | `#c=`, CSV, JSON Feed, cite and ClaimReview drop unknown keys. After a feed or share link the structure is gone, so say so in the custody step |
+| provenance `sources[].identity.uri` | `sources` | (f) JSON import and the form accept any string, but links and feeds filter to http(s). Copy http(s) URIs only, so the claim looks the same on every path. A source without one (for example a corpus id) is listed in the extension key and as a mapping gap | |
+| `finding_id`, `provenance_id`, schema versions, finding content hash | `history` and `sanctuary` extension key | **Not only in `notes`.** Notes are a convenience copy | |
+| environmental accounting summary | `notes` and extension key | Short line: method and `measured`. Never a bare number without method | |
+| `consent` | *(none)* | The hand-off needs the participant's own action (§4.4). Withdrawn or opted-out records are not exported | |
+| example or mock data | `demo` | (g) Must be the boolean `true` (demo exclusion tests `demo === true`, not the tag). All Sanctuary example and mock output exports with `demo: true` | |
+| `created_at`, `updated_at` | `createdAt`, `updatedAt` | (e) **Omit both on JSON.** Truth Beacon fills them in only when missing or invalid, and merge keeps whichever record has the newer `updatedAt`. Sanctuary's own times go in `history[].at` and the extension key | |
+| `id` | `id` | Stable and fresh: derived from the finding id (`sn-` plus 16 hex of SHA-256), so re-exporting the same finding gives the same id. Merge matches by `id` only, never by hash, so a different id for the same text would create a duplicate | |
+| *(not set by Sanctuary)* | `broadcasts`, `lastBroadcastAt` | Never written by Sanctuary | Keeps Truth Beacon's ledger its own |
 
-`truthbeacon_interop.mapping_status` stays `unmapped` until the owner and the TruthBeacon Maintainer approve this table.
+`truthbeacon_interop.mapping_status` stays `unmapped` until the owner approves this table. Nothing in this table has been run against a live Truth Beacon ledger.
 
 ### 4.3 Mapping, Truth Beacon → Sanctuary
 
-A Truth Beacon claim can become a `verify.request`: `text` → `claim_text`, `hash` → `truthbeacon_interop.hash`, `sources` → source locators. Its `status` is stored only as `truthbeacon_interop.local_status` and is **never** used as a verdict, evidence, or tier. A fingerprint mismatch is recorded as a mismatch, not resolved by Sanctuary.
+A Truth Beacon claim can become a `verify.request`: `text` → `claim_text`, `hash` → `truthbeacon_interop.hash`, `sources` → source locators. Its `status` is stored only as `truthbeacon_interop.local_status` and is **never** used as a verdict, evidence, or tier. A fingerprint mismatch is recorded as a mismatch, not resolved by Sanctuary. Merge matches by `id` only, so Sanctuary should key on `id` and also compare `hash` when it reads a ledger.
 
-### 4.4 Hand-off mechanism proposed first
+### 4.4 Hand-off mechanism (revised)
 
-The smallest hand-off that needs no new API and no stored copy: Sanctuary builds a Truth Beacon prefill link (`?text=…&url=…`, one source at most) and the **participant presses Submit** in Truth Beacon. The claim arrives `UNRESOLVED`. The richer notes block would be shown for the participant to paste if they choose. This keeps consent explicit and avoids pushing anyone's claim into a public feed. Whether the prefill link has a practical length limit is unknown.
+(h) The prefill link cannot carry `notes`, tags, or history: it carries only the text (silently truncated to 2,000 characters) and one http(s) URL, and Submit sets `notes: ""`. So the hand-off has two paths:
 
-### 4.5 Questions for the TruthBeacon Maintainer (not asked yet)
+1. **A bare claim:** use the `#c=` share link (preferred) or the `?text=&url=` prefill. Truth Beacon rechecks the hash, saves the claim as `UNRESOLVED` with a new id, and writes its own origin history (`received-link`). The participant presses Submit or Save. Refuse in Sanctuary over 2,000 characters first.
+2. **The full finding:** a Truth Beacon **JSON file import** made by the participant. The file follows every rule in §4.2. The participant picks it and confirms in Truth Beacon's own import dialog, which keeps a local pre-import backup.
 
-1. How should an imported claim record its origin in `history` or `notes`?
-2. Are tags free-form, and may `sanctuary-finding` and `epistemic-*` be reserved?
-3. Can the ledger carry a larger structured `notes` or extension block without breaking JSON export and merge?
-4. Is the prefill link the preferred hand-off?
+Later, JSON Feed is the way to publish for others to follow, but a feed carries no `notes` and no structure. Consent stays explicit on every path and nothing is pushed into a public feed. The `#c=` encoding is not written here, and the swarm does not generate `#c=` links, because the encoding is Truth Beacon's to define.
+
+**A ledger-side guard would need the owner's approval.** Because JSON merge trusts the file, a guard in Truth Beacon (JSON import forcing `UNRESOLVED` and `rounds` 0, and verifying hashes) would close the gap from the other side. That is a change to Truth Beacon, which the TruthBeacon Maintainer owns. It has **not** been made, and it needs the owner's go-ahead. Until then the safety rests on the file Sanctuary writes (implemented in `phase2/swarm/tb_export.py`, mock and demo only).
+
+### 4.5 Questions for the TruthBeacon Maintainer: answered 2026-12-06
+
+| # | Question | Answer (summary) |
+|---|---|---|
+| 1 | How should an imported claim record its origin? | In both places: tag plus notes string plus `history` with type `imported-sanctuary` (always `type` and ISO `at`). Do not keep ids only in notes |
+| 2 | Are tags free-form; may `sanctuary-finding` and `epistemic-*` be reserved? | Free-form, no reservation mechanism, no clash. Write lowercase. At most 10 tags of 60 characters for feeds and `#c=` |
+| 3 | Can the ledger carry a larger structured notes or extension block? | `notes` must be a string. A sibling extension object survives JSON export, merge and edits but is dropped by `#c=`, CSV, JSON Feed, cite and ClaimReview |
+| 4 | Is the prefill link the preferred hand-off? | Only for a bare claim. Use `#c=` for a single claim and JSON import for the full finding |
+
+Conflicts the maintainer found in the first draft, all now fixed above: (a) truncation versus "never truncate", (b) hash recomputation holds for feed and `#c=` but not JSON merge, (c) JSON merge keeps `status` and `rounds`, (d) ids and verdict only in notes can be overwritten or published, (e) `createdAt` and `updatedAt` are only set when missing, (f) non-http sources can travel through JSON and the form, (g) `demo` must be the boolean `true`, (h) the prefill cannot carry the notes block.
+
+Still open for the owner: approve the table (which would let `mapping_status` move to `proposed` or `approved`), and decide whether to ask for the ledger-side guard.
 
 ## 5. MOS connector alignment
 
@@ -248,7 +273,7 @@ The connector is the machine-facing side (on the MOS side, `SanctuaryConnector` 
 | Environmental accounting shown | envelope `environmental_accounting` always present, `measured` honest | Aligned |
 | No payment anywhere | error `seer_paywall_forbidden`; ADR-0013 makes MOS Seer-facing | **Aligned**. A MOS paywall on core features would be refused by this rule |
 | Promotions only on Home | promotions must not be in envelopes, findings, or experiment outputs | Aligned |
-| No Spawn | `spawn_not_supported` | Aligned |
+| No Spawn offered to MOS | `spawn_not_supported` | **Aligned.** The swarm's own bounded child (depth 1, internal only) is not offered through the connector, and `offered_interfaces` must not claim `spawn` |
 | Resonance score and council outputs | `speculation_or_interpretation`, never a Verify source, never a rank | The prototype has no equivalent surface. If one is added it must show them as interpretation and never in "What the sources show" |
 
 **Gaps found:** (1) a person who visits and declines has no schema status; (2) intake of a bare question has no valid provenance shape; (3) deletion of data already cited in a published export is not explained to the participant anywhere yet; (4) the connector's handshake needs a concrete `verify_available` rule, and the prototype's answer today is `false`.
@@ -258,10 +283,10 @@ The connector is the machine-facing side (on the MOS side, `SanctuaryConnector` 
 | Handoff criterion | Status |
 |---|---|
 | A person can enter, explore a question voluntarily, and receive structured feedback without being labeled or required to prove worth | **Partly met.** The flow and layout exist with example data. No real investigation happens |
-| A claim can be investigated by the Integrity Swarm and returned via Truth Beacon with provenance, contradictions, gaps, remaining uncertainty | **Not met.** Design and field mapping only |
+| A claim can be investigated by the Integrity Swarm and returned via Truth Beacon with provenance, contradictions, gaps, remaining uncertainty | **Partly met, in mock form.** The swarm returns a finding with provenance, contradictions, gaps, remaining uncertainty and minority views, validated against the schemas. All checkers are mock stand-ins, so nothing is actually verified. Return via Truth Beacon is a file the participant imports by hand (§4.4), unapproved and never CERTAIN |
 | Findings flow between apps without creating new walls | **Not met.** Interfaces and mapping are on paper. The prototype offers a data export as an open format |
 | Participants control what they share and when they step back | **Met for the local prototype.** Consent choice, step back, export, and delete all work |
 
 ## 7. Out of scope here
 
-A server-side database, accounts, real verification, any model call, a Truth Beacon or MOS network link, translations, payments, rewards payouts, and publishing. None was started.
+A server-side database, accounts, real verification, any live model call, a Truth Beacon or MOS network link, translations, payments, rewards payouts, and publishing. None was started.

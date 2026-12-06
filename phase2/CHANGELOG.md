@@ -3,6 +3,25 @@
 Entries here are Phase Two only, to avoid colliding with Phase One edits to the root `CHANGELOG.md`. The lead can fold these into the root changelog on the next version. Dates are America/New_York.
 
 
+## [Unreleased] - 2026-12-06 (Integrity Swarm first build)
+
+### Added
+- `phase2/swarm/`: first working Monstrum Integrity Swarm, **mock adapters only**. Local orchestrator (`verify.request` in, `verify.result` or `verify.refusal` out), code roles (`scoper`, `retriever`, `verifier`, `cross_checker`, `contradiction_finder`, `gap_reporter`, spawn-only `second_opinion_verifier`), proportional tiers, bounded non-recursive Spawn (depth 1, at most 2 children, model-call budget, decisions logged), per-run CodeCarbon accounting, PROV-O export through Phase One's exporter plus role and spawn triples, schema validation, request guards (people, consent, self-reflection sources, license), live adapters that refuse. See `phase2/swarm/README.md`.
+- `phase2/swarm/tb_export.py`: Truth Beacon JSON-import file writer for demo and mock output, following the TruthBeacon Maintainer's rules (`unresolved`, `rounds` 0, lowercase tags, `imported-sanctuary` history, ids outside notes, no `createdAt` or `updatedAt`, stable ids). `mapping_status` stays `unmapped`.
+- `phase2/adr/ADR-P2-0004-integrity-swarm-first-build.md` (proposed). The brief suggested 0002, which was already taken.
+- Prototype: optional, collapsed **Investigate this claim (example / mock)** section on each example finding page, from stored output in `phase2/examples/swarm-mock-runs.json` (also `.ttl` and a Truth Beacon demo import file). Runs nothing; typed text never reaches the swarm.
+- Tests: `phase2/tests/test_swarm.py` (Python, scripted test double for disagreement cases) and `phase2/tests/swarm_ui.test.js` (jsdom, optional).
+- `phase2/notes/truthbeacon-maintainer-answers-2026-12-06.md`.
+
+### Changed
+- `ARCHITECTURE.md` §4.2 to §4.5 rewritten to match the TruthBeacon Maintainer's answers (items 1 to 4, conflicts (a) to (h)): §4.5 marked answered, the hand-off is now `#c=` for a bare claim plus Truth Beacon JSON import for the full finding, and a ledger-side guard is noted as needing the owner's approval. §0, §3, §5, §6 updated for the swarm build.
+- `OWNER_REVIEW_NEEDED.md` item 7: build started. New section D (S1 to S5).
+- Prototype server allow-list gains `swarm-mock-runs.json`. About page text updated to say mock swarm runs are shown for examples only.
+
+### Notes
+- No Phase One files, `PREREGISTRATION.md`, `data/`, Truth Beacon, or MOS files were edited. Nothing was pushed, published, or sent. No other agent was messaged.
+- No real verification exists. Mock verdicts are hash-chosen placeholders.
+
 ## [Unreleased] - 2026-12-06 (owner answers applied)
 
 ### Added

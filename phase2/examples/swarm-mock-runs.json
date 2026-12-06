@@ -1,0 +1,2165 @@
+{
+  "label": "MOCK OUTPUT ONLY. These are pretend runs of the Integrity Swarm's plumbing over invented example texts. The verdicts are placeholders chosen by hashing. They carry no information about any claim and are not results.",
+  "meta": {
+    "label": "MOCK OUTPUT ONLY. These are pretend runs of the Integrity Swarm's plumbing over invented example texts. The verdicts are placeholders chosen by hashing. They carry no information about any claim and are not results.",
+    "generated_by": "phase2/swarm/build_mock_runs.py",
+    "adapter": "mock",
+    "swarm_version": "0.1.0",
+    "truth_beacon_mapping_status": "unmapped"
+  },
+  "runs": [
+    {
+      "example_finding_id": "example-finding-001",
+      "finding": {
+        "schema_version": "0.1.0",
+        "finding_id": "urn:sanctuary:finding:swarm-ee1eb2f55fb1:SW:swarm:ex001",
+        "claim_text": "[EXAMPLE] Example Text A says the harbor lamp is lit at dusk.",
+        "corpus": null,
+        "gold_label": null,
+        "epistemic_class": "speculation_or_interpretation",
+        "verdict": {
+          "status": "not_enough_info",
+          "tier": "single_model",
+          "condition": null,
+          "verifier": {
+            "agent_id": "urn:sanctuary:agent:swarm:orchestrator",
+            "agent_type": "software",
+            "display_name": "Monstrum Integrity Swarm orchestrator (Phase Two, local, mock adapters only)",
+            "model_family": null,
+            "model_version": null,
+            "quantization": null,
+            "prompt_hash": null,
+            "role": "other"
+          },
+          "confidence": null
+        },
+        "provenance_id": "urn:sanctuary:prov:swarm-ee1eb2f55fb1:SW:swarm:ex001",
+        "cited_source_ids": [
+          "example-source-a"
+        ],
+        "contradictions": [],
+        "gaps": [
+          "Only the 1 source(s) supplied with the request were considered. No retrieval from the web or any archive was performed, so evidence outside them is unchecked.",
+          "The supplied sources were not checked for authenticity, accuracy, or independence from each other.",
+          "One checker only: there is no independent second opinion at this tier.",
+          "Checker confidence was not calibrated; no confidence figure is reported."
+        ],
+        "remaining_uncertainty": "MOCK RUN: every checker output is a deterministic placeholder chosen by hashing. It carries no information about the claim and is not evidence. Any verdict here is an interpretation of the supplied texts by automated checkers, not an established fact. Agreement among checkers is not proof, and repetition does not make a claim true.",
+        "minority_views": [],
+        "consent": {
+          "human_data_involved": false,
+          "consent_status": "not_applicable",
+          "opt_out_available": true,
+          "opted_out_or_withdrawn_at": null,
+          "retention_or_deletion_note": "Supplied inline by the requester; the swarm keeps nothing."
+        },
+        "environmental_accounting_ref": "urn:sanctuary:prov:swarm-ee1eb2f55fb1:SW:swarm:ex001",
+        "truthbeacon_interop": {
+          "id": "sn-8ae59d0de81002d4",
+          "hash": "ab376886086d3ab9a96a38d69a7b739a8e328c6a99be48134f2c9832910f888a",
+          "hashAlgorithm": "SHA-256",
+          "mapping_status": "unmapped"
+        },
+        "created_at": "2026-12-06T05:51:52.899-05:00",
+        "notes": "MOCK DRY RUN - placeholder outputs from a deterministic mock adapter. Not a result. Not evidence. Swarm run swarm-ee1eb2f55fb1."
+      },
+      "provenance": {
+        "schema_version": "0.1.0",
+        "provenance_id": "urn:sanctuary:prov:swarm-ee1eb2f55fb1:SW:swarm:ex001",
+        "finding_id": "urn:sanctuary:finding:swarm-ee1eb2f55fb1:SW:swarm:ex001",
+        "created_at": "2026-12-06T05:51:52.899-05:00",
+        "sources": [
+          {
+            "source_id": "example-source-a",
+            "identity": {
+              "display_name": "Example A (invented text)",
+              "uri": null,
+              "publisher": null,
+              "identifier_type": "request-supplied",
+              "identifier_value": "example-source-a",
+              "license": "Invented example text (no license issue)",
+              "accessed_locator": null,
+              "archive_uri": null
+            },
+            "retrieved_at": "2026-12-06T05:51:51.470-05:00",
+            "retrieval_method": "supplied inline in the verify.request payload (no retrieval performed)",
+            "content_hash": {
+              "algorithm": "sha-256",
+              "value": "cd68238991f3486e72f9504394f4f21e9630a96d7e94d63319cba69d55deda98",
+              "canonicalization": "utf-8; title + LF + abstract sentences stripped and LF-joined"
+            }
+          }
+        ],
+        "chain_of_custody": [
+          {
+            "step_id": "observe",
+            "sequence": 1,
+            "activity": "observe_supplied_sources",
+            "agent": {
+              "agent_id": "urn:sanctuary:agent:swarm:orchestrator",
+              "agent_type": "software",
+              "display_name": "Monstrum Integrity Swarm orchestrator (Phase Two, local, mock adapters only)",
+              "model_family": null,
+              "model_version": null,
+              "quantization": null,
+              "prompt_hash": null,
+              "role": "other"
+            },
+            "started_at": "2026-12-06T05:51:51.470-05:00",
+            "ended_at": "2026-12-06T05:51:51.470-05:00",
+            "input_hashes": [],
+            "output_hash": null,
+            "notes": "Fingerprinted 1 source(s) supplied in the request. No retrieval was performed."
+          },
+          {
+            "step_id": "role-1",
+            "sequence": 2,
+            "activity": "scoper",
+            "agent": {
+              "agent_id": "urn:sanctuary:agent:swarm:scoper",
+              "agent_type": "software",
+              "display_name": "Integrity Swarm code role: scoper",
+              "model_family": null,
+              "model_version": null,
+              "quantization": null,
+              "prompt_hash": null,
+              "role": "scoper"
+            },
+            "started_at": "2026-12-06T05:51:52.898-05:00",
+            "ended_at": "2026-12-06T05:51:52.899-05:00",
+            "input_hashes": [],
+            "output_hash": {
+              "algorithm": "sha-256",
+              "value": "a2ff89d8a892690e4e93b35ffe322bacb14f923692e23cac3c0a038c0777068e",
+              "canonicalization": "utf-8"
+            },
+            "notes": "depth=0; 0.0000s; basis: requested tier"
+          },
+          {
+            "step_id": "role-2",
+            "sequence": 3,
+            "activity": "verifier",
+            "agent": {
+              "agent_id": "urn:sanctuary:agent:mock:qwen2.5-72b-instruct",
+              "agent_type": "software",
+              "display_name": "MOCK adapter standing in for Qwen2.5-72B-Instruct",
+              "model_family": "Alibaba Qwen",
+              "model_version": "MOCK-0.1 (stand-in for Qwen2.5-72B-Instruct; no model was run)",
+              "quantization": null,
+              "prompt_hash": {
+                "algorithm": "sha-256",
+                "value": "d48094fb76266b037ccd9cfa7eebb1003a0e0def69c2464502f38c4328ff3cf1",
+                "canonicalization": "utf-8 prompt template file"
+              },
+              "role": "verifier"
+            },
+            "started_at": "2026-12-06T05:51:52.899-05:00",
+            "ended_at": "2026-12-06T05:51:52.899-05:00",
+            "input_hashes": [
+              {
+                "algorithm": "sha-256",
+                "value": "25f4b0927061a72c5163cdaa6c928bc105e67a85ecb7114c1824c21bd2340f48",
+                "canonicalization": "utf-8"
+              }
+            ],
+            "output_hash": {
+              "algorithm": "sha-256",
+              "value": "3feb70f1077aa8af89e95a9398a98b47d37175f1a62c67a35a66159d54f32c6f",
+              "canonicalization": "utf-8"
+            },
+            "notes": "MOCK. depth=0; 0.0002s; label=not_enough_info"
+          },
+          {
+            "step_id": "role-3",
+            "sequence": 4,
+            "activity": "contradiction_finder",
+            "agent": {
+              "agent_id": "urn:sanctuary:agent:swarm:contradiction_finder",
+              "agent_type": "software",
+              "display_name": "Integrity Swarm code role: contradiction_finder",
+              "model_family": null,
+              "model_version": null,
+              "quantization": null,
+              "prompt_hash": null,
+              "role": "contradiction_finder"
+            },
+            "started_at": "2026-12-06T05:51:52.899-05:00",
+            "ended_at": "2026-12-06T05:51:52.899-05:00",
+            "input_hashes": [],
+            "output_hash": {
+              "algorithm": "sha-256",
+              "value": "140bedbf9c3f6d56a9846d2ba7088798683f4da0c248231336e6a05679e4fdfe",
+              "canonicalization": "utf-8"
+            },
+            "notes": "depth=0; 0.0000s; 0 contradiction(s) found"
+          },
+          {
+            "step_id": "role-4",
+            "sequence": 5,
+            "activity": "gap_reporter",
+            "agent": {
+              "agent_id": "urn:sanctuary:agent:swarm:gap_reporter",
+              "agent_type": "software",
+              "display_name": "Integrity Swarm code role: gap_reporter",
+              "model_family": null,
+              "model_version": null,
+              "quantization": null,
+              "prompt_hash": null,
+              "role": "gap_reporter"
+            },
+            "started_at": "2026-12-06T05:51:52.899-05:00",
+            "ended_at": "2026-12-06T05:51:52.899-05:00",
+            "input_hashes": [],
+            "output_hash": {
+              "algorithm": "sha-256",
+              "value": "836e3ffcf74efa0dbd85073bdf1ebc150a4951dcce2fd56972aa88ff4286c41c",
+              "canonicalization": "utf-8"
+            },
+            "notes": "depth=0; 0.0000s; 4 gap(s); 0 minority view(s)"
+          },
+          {
+            "step_id": "assemble",
+            "sequence": 6,
+            "activity": "assemble_and_validate",
+            "agent": {
+              "agent_id": "urn:sanctuary:agent:swarm:orchestrator",
+              "agent_type": "software",
+              "display_name": "Monstrum Integrity Swarm orchestrator (Phase Two, local, mock adapters only)",
+              "model_family": null,
+              "model_version": null,
+              "quantization": null,
+              "prompt_hash": null,
+              "role": "other"
+            },
+            "started_at": "2026-12-06T05:51:52.899-05:00",
+            "ended_at": "2026-12-06T05:51:52.899-05:00",
+            "input_hashes": [],
+            "output_hash": null,
+            "notes": "Findings and provenance assembled and validated against schemas/."
+          }
+        ],
+        "verification": {
+          "status": "not_enough_info",
+          "tier": "single_model",
+          "verifier": {
+            "agent_id": "urn:sanctuary:agent:swarm:orchestrator",
+            "agent_type": "software",
+            "display_name": "Monstrum Integrity Swarm orchestrator (Phase Two, local, mock adapters only)",
+            "model_family": null,
+            "model_version": null,
+            "quantization": null,
+            "prompt_hash": null,
+            "role": "other"
+          },
+          "confidence": null,
+          "label_note": "MOCK DRY RUN - placeholder outputs from a deterministic mock adapter. Not a result. Not evidence."
+        },
+        "epistemic_class": "speculation_or_interpretation",
+        "consent": {
+          "human_data_involved": false,
+          "consent_status": "not_applicable",
+          "opt_out_available": true,
+          "opted_out_or_withdrawn_at": null,
+          "retention_or_deletion_note": "Supplied inline by the requester; the swarm keeps nothing."
+        },
+        "environmental_accounting": {
+          "measured": true,
+          "method": "codecarbon (OfflineEmissionsTracker)",
+          "method_version": "3.3.3",
+          "energy_kwh_estimate": 3.485045028585987e-08,
+          "co2e_kg_estimate": 1.3396513089884533e-08,
+          "duration_seconds": 0.04824420600198209,
+          "hardware_description": "CPU: Intel(R) Xeon(R) Processor x8; GPU: none; OS: Linux-6.12.113+-x86_64-with-glibc2.41",
+          "notes": "Estimate. tracking_mode=process; country=USA (config placeholder); PUE=1.0. CodeCarbon falls back to CPU-load/TDP estimation when RAPL counters are unreadable; see the CodeCarbon log for the mode used. MOCK RUN: this measures the Python orchestration and the mock adapter only. No model ran, so it says nothing about the energy cost of real inference."
+        },
+        "prov_export": {
+          "format": "turtle",
+          "serialization": "rdflib turtle via sanctuary_p1.prov_export + phase2/swarm/prov.py",
+          "validated": true
+        },
+        "notes": "MOCK DRY RUN - placeholder outputs from a deterministic mock adapter. Not a result. Not evidence. Swarm run swarm-ee1eb2f55fb1."
+      },
+      "report": {
+        "kind": "swarm_report/0.1",
+        "is_mock": true,
+        "label": "MOCK OUTPUT. A pretend run of the swarm's plumbing. The verdict is a hash-chosen placeholder and says nothing about the claim.",
+        "tier": {
+          "requested": "single_model",
+          "assigned": "single_model",
+          "lowered": false,
+          "reasons": [
+            "basis: requested tier"
+          ],
+          "raised": false
+        },
+        "roles": [
+          {
+            "index": 1,
+            "role": "scoper",
+            "kind": "code",
+            "depth": 0,
+            "parent": null,
+            "model_family": null,
+            "model_key": null,
+            "stand_in": false,
+            "duration_seconds": 1.6e-05,
+            "summary": "basis: requested tier"
+          },
+          {
+            "index": 2,
+            "role": "verifier",
+            "kind": "model",
+            "depth": 0,
+            "parent": null,
+            "model_family": "Alibaba Qwen",
+            "model_key": "qwen2.5-72b-instruct",
+            "stand_in": true,
+            "duration_seconds": 0.000234,
+            "summary": "label=not_enough_info"
+          },
+          {
+            "index": 3,
+            "role": "contradiction_finder",
+            "kind": "code",
+            "depth": 0,
+            "parent": null,
+            "model_family": null,
+            "model_key": null,
+            "stand_in": false,
+            "duration_seconds": 7e-06,
+            "summary": "0 contradiction(s) found"
+          },
+          {
+            "index": 4,
+            "role": "gap_reporter",
+            "kind": "code",
+            "depth": 0,
+            "parent": null,
+            "model_family": null,
+            "model_key": null,
+            "stand_in": false,
+            "duration_seconds": 9e-06,
+            "summary": "4 gap(s); 0 minority view(s)"
+          }
+        ],
+        "families_participating": [
+          "Alibaba Qwen"
+        ],
+        "families_note": "MOCK stand-ins for: Alibaba Qwen",
+        "empirical": [
+          {
+            "check": "source_sha256",
+            "source_id": "example-source-a",
+            "sha256": "cd68238991f3486e72f9504394f4f21e9630a96d7e94d63319cba69d55deda98"
+          },
+          {
+            "check": "citation",
+            "source_id": "example-source-a",
+            "valid": true,
+            "issue": null,
+            "by": "qwen2.5-72b-instruct"
+          },
+          {
+            "check": "run_duration_seconds",
+            "value": 0.04824420600198209,
+            "measured": true,
+            "method": "codecarbon (OfflineEmissionsTracker)",
+            "note": "run-level only; per-role energy is not metered"
+          }
+        ],
+        "interpretive": [
+          {
+            "role": "verifier",
+            "key": "qwen2.5-72b-instruct",
+            "model_family": "Alibaba Qwen",
+            "label": "not_enough_info",
+            "stand_in": true
+          }
+        ],
+        "spawn_log": [],
+        "spawn_limits": {
+          "max_depth": 1,
+          "max_children": 1,
+          "max_model_calls": 6,
+          "children_approved": 0,
+          "model_calls_used": 1
+        },
+        "ignored_model_requests": [],
+        "not_checked": [
+          "Only the 1 source(s) supplied with the request were considered. No retrieval from the web or any archive was performed, so evidence outside them is unchecked.",
+          "The supplied sources were not checked for authenticity, accuracy, or independence from each other.",
+          "One checker only: there is no independent second opinion at this tier.",
+          "Checker confidence was not calibrated; no confidence figure is reported."
+        ],
+        "truth_beacon": {
+          "mapping_status": "unmapped",
+          "status_written": null,
+          "note": "Nothing was sent to Truth Beacon. No swarm output is ever mapped to CERTAIN."
+        },
+        "about_people": "This run checks a claim against texts. It says nothing about any person.",
+        "license_note": "Mistral-Large-Instruct-2411 is research-license only: no commercial use of any swarm run that uses it."
+      }
+    },
+    {
+      "example_finding_id": "example-finding-002",
+      "finding": {
+        "schema_version": "0.1.0",
+        "finding_id": "urn:sanctuary:finding:swarm-38ba68be7f7e:SW:swarm:ex002",
+        "claim_text": "[EXAMPLE] The harbor lamp is lit at dusk.",
+        "corpus": null,
+        "gold_label": null,
+        "epistemic_class": "speculation_or_interpretation",
+        "verdict": {
+          "status": "contested",
+          "tier": "cross_checked",
+          "condition": null,
+          "verifier": {
+            "agent_id": "urn:sanctuary:agent:swarm:orchestrator",
+            "agent_type": "software",
+            "display_name": "Monstrum Integrity Swarm orchestrator (Phase Two, local, mock adapters only)",
+            "model_family": null,
+            "model_version": null,
+            "quantization": null,
+            "prompt_hash": null,
+            "role": "other"
+          },
+          "confidence": null
+        },
+        "provenance_id": "urn:sanctuary:prov:swarm-38ba68be7f7e:SW:swarm:ex002",
+        "cited_source_ids": [
+          "example-source-b"
+        ],
+        "contradictions": [
+          "The cross-checker (mistral-large-instruct-2411) did not confirm the verifier's verdict (agree=True, cross-checker label=supports, verifier label=refutes).",
+          "The cross-checker's own answer is inconsistent: agree=true but its label differs from the verifier's.",
+          "A third checker (llama-3.3-70b-instruct) reached 'not_enough_info', which differs from both the verifier and the cross-checker."
+        ],
+        "gaps": [
+          "Only the 2 source(s) supplied with the request were considered. No retrieval from the web or any archive was performed, so evidence outside them is unchecked.",
+          "The supplied sources were not checked for authenticity, accuracy, or independence from each other.",
+          "Checker confidence was not calibrated; no confidence figure is reported."
+        ],
+        "remaining_uncertainty": "MOCK RUN: every checker output is a deterministic placeholder chosen by hashing. It carries no information about the claim and is not evidence. Any verdict here is an interpretation of the supplied texts by automated checkers, not an established fact. Agreement among checkers is not proof, and repetition does not make a claim true. The checkers disagree and nothing here decides between them. A spawned second opinion was recorded. It does not change the verdict: the swarm does not force or average consensus.",
+        "minority_views": [
+          "qwen2.5-72b-instruct: refutes",
+          "cross_checker (mistral-large-instruct-2411): supports",
+          "second_opinion_verifier (llama-3.3-70b-instruct; spawned child with a right to challenge its parent): not_enough_info (differs from both)"
+        ],
+        "consent": {
+          "human_data_involved": false,
+          "consent_status": "not_applicable",
+          "opt_out_available": true,
+          "opted_out_or_withdrawn_at": null,
+          "retention_or_deletion_note": "Supplied inline by the requester; the swarm keeps nothing."
+        },
+        "environmental_accounting_ref": "urn:sanctuary:prov:swarm-38ba68be7f7e:SW:swarm:ex002",
+        "truthbeacon_interop": {
+          "id": "sn-f6d73bd5ffb4c671",
+          "hash": "0ed13f234e6e1e5e73dec49daf0f2f2b60e8ffc4af4b3d0d0294afc0f5c422ee",
+          "hashAlgorithm": "SHA-256",
+          "mapping_status": "unmapped"
+        },
+        "created_at": "2026-12-06T05:51:53.000-05:00",
+        "notes": "MOCK DRY RUN - placeholder outputs from a deterministic mock adapter. Not a result. Not evidence. Swarm run swarm-38ba68be7f7e."
+      },
+      "provenance": {
+        "schema_version": "0.1.0",
+        "provenance_id": "urn:sanctuary:prov:swarm-38ba68be7f7e:SW:swarm:ex002",
+        "finding_id": "urn:sanctuary:finding:swarm-38ba68be7f7e:SW:swarm:ex002",
+        "created_at": "2026-12-06T05:51:53.000-05:00",
+        "sources": [
+          {
+            "source_id": "example-source-a",
+            "identity": {
+              "display_name": "Example A (invented text)",
+              "uri": null,
+              "publisher": null,
+              "identifier_type": "request-supplied",
+              "identifier_value": "example-source-a",
+              "license": "Invented example text (no license issue)",
+              "accessed_locator": null,
+              "archive_uri": null
+            },
+            "retrieved_at": "2026-12-06T05:51:52.983-05:00",
+            "retrieval_method": "supplied inline in the verify.request payload (no retrieval performed)",
+            "content_hash": {
+              "algorithm": "sha-256",
+              "value": "cd68238991f3486e72f9504394f4f21e9630a96d7e94d63319cba69d55deda98",
+              "canonicalization": "utf-8; title + LF + abstract sentences stripped and LF-joined"
+            }
+          },
+          {
+            "source_id": "example-source-b",
+            "identity": {
+              "display_name": "Example B (invented text)",
+              "uri": null,
+              "publisher": null,
+              "identifier_type": "request-supplied",
+              "identifier_value": "example-source-b",
+              "license": "Invented example text (no license issue)",
+              "accessed_locator": null,
+              "archive_uri": null
+            },
+            "retrieved_at": "2026-12-06T05:51:52.983-05:00",
+            "retrieval_method": "supplied inline in the verify.request payload (no retrieval performed)",
+            "content_hash": {
+              "algorithm": "sha-256",
+              "value": "f572d22d0b5f0a7da7fbdc1736c8caf58c5d8f2eaccb4426959e382a1896bf7b",
+              "canonicalization": "utf-8; title + LF + abstract sentences stripped and LF-joined"
+            }
+          }
+        ],
+        "chain_of_custody": [
+          {
+            "step_id": "observe",
+            "sequence": 1,
+            "activity": "observe_supplied_sources",
+            "agent": {
+              "agent_id": "urn:sanctuary:agent:swarm:orchestrator",
+              "agent_type": "software",
+              "display_name": "Monstrum Integrity Swarm orchestrator (Phase Two, local, mock adapters only)",
+              "model_family": null,
+              "model_version": null,
+              "quantization": null,
+              "prompt_hash": null,
+              "role": "other"
+            },
+            "started_at": "2026-12-06T05:51:52.983-05:00",
+            "ended_at": "2026-12-06T05:51:52.983-05:00",
+            "input_hashes": [],
+            "output_hash": null,
+            "notes": "Fingerprinted 2 source(s) supplied in the request. No retrieval was performed."
+          },
+          {
+            "step_id": "role-1",
+            "sequence": 2,
+            "activity": "scoper",
+            "agent": {
+              "agent_id": "urn:sanctuary:agent:swarm:scoper",
+              "agent_type": "software",
+              "display_name": "Integrity Swarm code role: scoper",
+              "model_family": null,
+              "model_version": null,
+              "quantization": null,
+              "prompt_hash": null,
+              "role": "scoper"
+            },
+            "started_at": "2026-12-06T05:51:52.999-05:00",
+            "ended_at": "2026-12-06T05:51:52.999-05:00",
+            "input_hashes": [],
+            "output_hash": {
+              "algorithm": "sha-256",
+              "value": "b25bf0a3a426f669ef0fa8c88e97dc8c7231731d4a5b435f970402753c9b8f3a",
+              "canonicalization": "utf-8"
+            },
+            "notes": "depth=0; 0.0000s; basis: requested tier"
+          },
+          {
+            "step_id": "role-2",
+            "sequence": 3,
+            "activity": "retriever",
+            "agent": {
+              "agent_id": "urn:sanctuary:agent:mock:qwen2.5-72b-instruct",
+              "agent_type": "software",
+              "display_name": "MOCK adapter standing in for Qwen2.5-72B-Instruct",
+              "model_family": "Alibaba Qwen",
+              "model_version": "MOCK-0.1 (stand-in for Qwen2.5-72B-Instruct; no model was run)",
+              "quantization": null,
+              "prompt_hash": {
+                "algorithm": "sha-256",
+                "value": "f34e45cb1ed77ca67b8bca82b5cc2e763ba59e5005331ca8b68c47170e59e3b1",
+                "canonicalization": "utf-8 prompt template file"
+              },
+              "role": "retriever"
+            },
+            "started_at": "2026-12-06T05:51:52.999-05:00",
+            "ended_at": "2026-12-06T05:51:53.000-05:00",
+            "input_hashes": [
+              {
+                "algorithm": "sha-256",
+                "value": "c8ee9052b9bd54ddb13f8cdb0e7bf864d2dbf39e86075c9279f9839bab9b60c8",
+                "canonicalization": "utf-8"
+              }
+            ],
+            "output_hash": {
+              "algorithm": "sha-256",
+              "value": "69bb4af8f5289598a52b2c226dc284f96681955b7502c8d51c77a5330c0f08be",
+              "canonicalization": "utf-8"
+            },
+            "notes": "MOCK. depth=0; 0.0002s; ranked 2 of 2 supplied sources"
+          },
+          {
+            "step_id": "role-3",
+            "sequence": 4,
+            "activity": "verifier",
+            "agent": {
+              "agent_id": "urn:sanctuary:agent:mock:qwen2.5-72b-instruct",
+              "agent_type": "software",
+              "display_name": "MOCK adapter standing in for Qwen2.5-72B-Instruct",
+              "model_family": "Alibaba Qwen",
+              "model_version": "MOCK-0.1 (stand-in for Qwen2.5-72B-Instruct; no model was run)",
+              "quantization": null,
+              "prompt_hash": {
+                "algorithm": "sha-256",
+                "value": "d48094fb76266b037ccd9cfa7eebb1003a0e0def69c2464502f38c4328ff3cf1",
+                "canonicalization": "utf-8 prompt template file"
+              },
+              "role": "verifier"
+            },
+            "started_at": "2026-12-06T05:51:53.000-05:00",
+            "ended_at": "2026-12-06T05:51:53.000-05:00",
+            "input_hashes": [
+              {
+                "algorithm": "sha-256",
+                "value": "cf1726f46591819df03b884181d833dc801037a3bdf7264d020d27c12f470fdf",
+                "canonicalization": "utf-8"
+              }
+            ],
+            "output_hash": {
+              "algorithm": "sha-256",
+              "value": "fdc9f2149b772c3b65653d6d6958eb5382bbe051db2172cc3c8f09365374a8ac",
+              "canonicalization": "utf-8"
+            },
+            "notes": "MOCK. depth=0; 0.0001s; label=refutes"
+          },
+          {
+            "step_id": "role-4",
+            "sequence": 5,
+            "activity": "cross_checker",
+            "agent": {
+              "agent_id": "urn:sanctuary:agent:mock:mistral-large-instruct-2411",
+              "agent_type": "software",
+              "display_name": "MOCK adapter standing in for Mistral-Large-Instruct-2411",
+              "model_family": "Mistral AI",
+              "model_version": "MOCK-0.1 (stand-in for Mistral-Large-Instruct-2411; no model was run)",
+              "quantization": null,
+              "prompt_hash": {
+                "algorithm": "sha-256",
+                "value": "2ac61240a2fec15da8f2511cf26cc0b779aa669b773cdbfc0154381406771d58",
+                "canonicalization": "utf-8 prompt template file"
+              },
+              "role": "cross_checker"
+            },
+            "started_at": "2026-12-06T05:51:53.000-05:00",
+            "ended_at": "2026-12-06T05:51:53.000-05:00",
+            "input_hashes": [
+              {
+                "algorithm": "sha-256",
+                "value": "ec2548f33cf945021a800b9da40a8cc4ca52b9a44a1c8619d93fe4bf45d1adbf",
+                "canonicalization": "utf-8"
+              }
+            ],
+            "output_hash": {
+              "algorithm": "sha-256",
+              "value": "4dbfce3b3278fb9ba3970519834e6e6c6d31c749fdd8b6180cea89114f8b27b2",
+              "canonicalization": "utf-8"
+            },
+            "notes": "MOCK. depth=0; 0.0001s; label=supports; agree=True"
+          },
+          {
+            "step_id": "role-5",
+            "sequence": 6,
+            "activity": "contradiction_finder",
+            "agent": {
+              "agent_id": "urn:sanctuary:agent:swarm:contradiction_finder",
+              "agent_type": "software",
+              "display_name": "Integrity Swarm code role: contradiction_finder",
+              "model_family": null,
+              "model_version": null,
+              "quantization": null,
+              "prompt_hash": null,
+              "role": "contradiction_finder"
+            },
+            "started_at": "2026-12-06T05:51:53.000-05:00",
+            "ended_at": "2026-12-06T05:51:53.000-05:00",
+            "input_hashes": [],
+            "output_hash": {
+              "algorithm": "sha-256",
+              "value": "9dab51f861c8b5a4472fb99ea73a0fcddad3d60d90993705ba6cacfc6eef343a",
+              "canonicalization": "utf-8"
+            },
+            "notes": "depth=0; 0.0000s; 2 contradiction(s) found"
+          },
+          {
+            "step_id": "role-6",
+            "sequence": 7,
+            "activity": "second_opinion_verifier",
+            "agent": {
+              "agent_id": "urn:sanctuary:agent:mock:llama-3.3-70b-instruct",
+              "agent_type": "software",
+              "display_name": "MOCK adapter standing in for Llama-3.3-70B-Instruct",
+              "model_family": "Meta Llama",
+              "model_version": "MOCK-0.1 (stand-in for Llama-3.3-70B-Instruct; no model was run)",
+              "quantization": null,
+              "prompt_hash": {
+                "algorithm": "sha-256",
+                "value": "d48094fb76266b037ccd9cfa7eebb1003a0e0def69c2464502f38c4328ff3cf1",
+                "canonicalization": "utf-8 prompt template file"
+              },
+              "role": "verifier"
+            },
+            "started_at": "2026-12-06T05:51:53.000-05:00",
+            "ended_at": "2026-12-06T05:51:53.000-05:00",
+            "input_hashes": [
+              {
+                "algorithm": "sha-256",
+                "value": "cf1726f46591819df03b884181d833dc801037a3bdf7264d020d27c12f470fdf",
+                "canonicalization": "utf-8"
+              }
+            ],
+            "output_hash": {
+              "algorithm": "sha-256",
+              "value": "855ac154e295776297cec0e1069b46a456bdb66e7c93ed93c3a075569602a96d",
+              "canonicalization": "utf-8"
+            },
+            "notes": "MOCK. depth=1; spawned by role-4; 0.0001s; label=not_enough_info"
+          },
+          {
+            "step_id": "role-7",
+            "sequence": 8,
+            "activity": "gap_reporter",
+            "agent": {
+              "agent_id": "urn:sanctuary:agent:swarm:gap_reporter",
+              "agent_type": "software",
+              "display_name": "Integrity Swarm code role: gap_reporter",
+              "model_family": null,
+              "model_version": null,
+              "quantization": null,
+              "prompt_hash": null,
+              "role": "gap_reporter"
+            },
+            "started_at": "2026-12-06T05:51:53.000-05:00",
+            "ended_at": "2026-12-06T05:51:53.000-05:00",
+            "input_hashes": [],
+            "output_hash": {
+              "algorithm": "sha-256",
+              "value": "8717eabd1bfd3fe57d1f8019dcb5750ea6694016890695b4e12c0ff052afff77",
+              "canonicalization": "utf-8"
+            },
+            "notes": "depth=0; 0.0000s; 3 gap(s); 3 minority view(s)"
+          },
+          {
+            "step_id": "spawn-1",
+            "sequence": 9,
+            "activity": "spawn_decision",
+            "agent": {
+              "agent_id": "urn:sanctuary:agent:swarm:orchestrator",
+              "agent_type": "software",
+              "display_name": "Monstrum Integrity Swarm orchestrator (Phase Two, local, mock adapters only)",
+              "model_family": null,
+              "model_version": null,
+              "quantization": null,
+              "prompt_hash": null,
+              "role": "other"
+            },
+            "started_at": "2026-12-06T05:51:53.000-05:00",
+            "ended_at": "2026-12-06T05:51:53.000-05:00",
+            "input_hashes": [],
+            "output_hash": null,
+            "notes": "approved=True; approved: within depth, count and cost limits"
+          },
+          {
+            "step_id": "assemble",
+            "sequence": 10,
+            "activity": "assemble_and_validate",
+            "agent": {
+              "agent_id": "urn:sanctuary:agent:swarm:orchestrator",
+              "agent_type": "software",
+              "display_name": "Monstrum Integrity Swarm orchestrator (Phase Two, local, mock adapters only)",
+              "model_family": null,
+              "model_version": null,
+              "quantization": null,
+              "prompt_hash": null,
+              "role": "other"
+            },
+            "started_at": "2026-12-06T05:51:53.000-05:00",
+            "ended_at": "2026-12-06T05:51:53.000-05:00",
+            "input_hashes": [],
+            "output_hash": null,
+            "notes": "Findings and provenance assembled and validated against schemas/."
+          }
+        ],
+        "verification": {
+          "status": "contested",
+          "tier": "cross_checked",
+          "verifier": {
+            "agent_id": "urn:sanctuary:agent:swarm:orchestrator",
+            "agent_type": "software",
+            "display_name": "Monstrum Integrity Swarm orchestrator (Phase Two, local, mock adapters only)",
+            "model_family": null,
+            "model_version": null,
+            "quantization": null,
+            "prompt_hash": null,
+            "role": "other"
+          },
+          "confidence": null,
+          "label_note": "MOCK DRY RUN - placeholder outputs from a deterministic mock adapter. Not a result. Not evidence."
+        },
+        "epistemic_class": "speculation_or_interpretation",
+        "consent": {
+          "human_data_involved": false,
+          "consent_status": "not_applicable",
+          "opt_out_available": true,
+          "opted_out_or_withdrawn_at": null,
+          "retention_or_deletion_note": "Supplied inline by the requester; the swarm keeps nothing."
+        },
+        "environmental_accounting": {
+          "measured": true,
+          "method": "codecarbon (OfflineEmissionsTracker)",
+          "method_version": "3.3.3",
+          "energy_kwh_estimate": 2.388556428982342e-08,
+          "co2e_kg_estimate": 9.181610913008122e-09,
+          "duration_seconds": 0.012166578002506867,
+          "hardware_description": "CPU: Intel(R) Xeon(R) Processor x8; GPU: none; OS: Linux-6.12.113+-x86_64-with-glibc2.41",
+          "notes": "Estimate. tracking_mode=process; country=USA (config placeholder); PUE=1.0. CodeCarbon falls back to CPU-load/TDP estimation when RAPL counters are unreadable; see the CodeCarbon log for the mode used. MOCK RUN: this measures the Python orchestration and the mock adapter only. No model ran, so it says nothing about the energy cost of real inference."
+        },
+        "prov_export": {
+          "format": "turtle",
+          "serialization": "rdflib turtle via sanctuary_p1.prov_export + phase2/swarm/prov.py",
+          "validated": true
+        },
+        "notes": "MOCK DRY RUN - placeholder outputs from a deterministic mock adapter. Not a result. Not evidence. Swarm run swarm-38ba68be7f7e."
+      },
+      "report": {
+        "kind": "swarm_report/0.1",
+        "is_mock": true,
+        "label": "MOCK OUTPUT. A pretend run of the swarm's plumbing. The verdict is a hash-chosen placeholder and says nothing about the claim.",
+        "tier": {
+          "requested": "cross_checked",
+          "assigned": "cross_checked",
+          "lowered": false,
+          "reasons": [
+            "basis: requested tier"
+          ],
+          "raised": false
+        },
+        "roles": [
+          {
+            "index": 1,
+            "role": "scoper",
+            "kind": "code",
+            "depth": 0,
+            "parent": null,
+            "model_family": null,
+            "model_key": null,
+            "stand_in": false,
+            "duration_seconds": 1.6e-05,
+            "summary": "basis: requested tier"
+          },
+          {
+            "index": 2,
+            "role": "retriever",
+            "kind": "model",
+            "depth": 0,
+            "parent": null,
+            "model_family": "Alibaba Qwen",
+            "model_key": "qwen2.5-72b-instruct",
+            "stand_in": true,
+            "duration_seconds": 0.000223,
+            "summary": "ranked 2 of 2 supplied sources"
+          },
+          {
+            "index": 3,
+            "role": "verifier",
+            "kind": "model",
+            "depth": 0,
+            "parent": null,
+            "model_family": "Alibaba Qwen",
+            "model_key": "qwen2.5-72b-instruct",
+            "stand_in": true,
+            "duration_seconds": 0.000116,
+            "summary": "label=refutes"
+          },
+          {
+            "index": 4,
+            "role": "cross_checker",
+            "kind": "model",
+            "depth": 0,
+            "parent": null,
+            "model_family": "Mistral AI",
+            "model_key": "mistral-large-instruct-2411",
+            "stand_in": true,
+            "duration_seconds": 0.000115,
+            "summary": "label=supports; agree=True"
+          },
+          {
+            "index": 5,
+            "role": "contradiction_finder",
+            "kind": "code",
+            "depth": 0,
+            "parent": null,
+            "model_family": null,
+            "model_key": null,
+            "stand_in": false,
+            "duration_seconds": 1.1e-05,
+            "summary": "2 contradiction(s) found"
+          },
+          {
+            "index": 6,
+            "role": "second_opinion_verifier",
+            "kind": "model",
+            "depth": 1,
+            "parent": 4,
+            "model_family": "Meta Llama",
+            "model_key": "llama-3.3-70b-instruct",
+            "stand_in": true,
+            "duration_seconds": 0.000108,
+            "summary": "label=not_enough_info"
+          },
+          {
+            "index": 7,
+            "role": "gap_reporter",
+            "kind": "code",
+            "depth": 0,
+            "parent": null,
+            "model_family": null,
+            "model_key": null,
+            "stand_in": false,
+            "duration_seconds": 1.1e-05,
+            "summary": "3 gap(s); 3 minority view(s)"
+          }
+        ],
+        "families_participating": [
+          "Alibaba Qwen",
+          "Meta Llama",
+          "Mistral AI"
+        ],
+        "families_note": "MOCK stand-ins for: Alibaba Qwen, Meta Llama, Mistral AI",
+        "empirical": [
+          {
+            "check": "source_sha256",
+            "source_id": "example-source-a",
+            "sha256": "cd68238991f3486e72f9504394f4f21e9630a96d7e94d63319cba69d55deda98"
+          },
+          {
+            "check": "source_sha256",
+            "source_id": "example-source-b",
+            "sha256": "f572d22d0b5f0a7da7fbdc1736c8caf58c5d8f2eaccb4426959e382a1896bf7b"
+          },
+          {
+            "check": "citation",
+            "source_id": "example-source-b",
+            "valid": true,
+            "issue": null,
+            "by": "qwen2.5-72b-instruct"
+          },
+          {
+            "check": "citation",
+            "source_id": "example-source-b",
+            "valid": true,
+            "issue": null,
+            "by": "cross_checker"
+          },
+          {
+            "check": "citation",
+            "source_id": "example-source-b",
+            "valid": true,
+            "issue": null,
+            "by": "second_opinion:llama-3.3-70b-instruct"
+          },
+          {
+            "check": "run_duration_seconds",
+            "value": 0.012166578002506867,
+            "measured": true,
+            "method": "codecarbon (OfflineEmissionsTracker)",
+            "note": "run-level only; per-role energy is not metered"
+          }
+        ],
+        "interpretive": [
+          {
+            "role": "verifier",
+            "key": "qwen2.5-72b-instruct",
+            "model_family": "Alibaba Qwen",
+            "label": "refutes",
+            "stand_in": true
+          },
+          {
+            "role": "second_opinion_verifier",
+            "key": "second_opinion:llama-3.3-70b-instruct",
+            "model_family": "Meta Llama",
+            "label": "not_enough_info",
+            "stand_in": true
+          },
+          {
+            "role": "cross_checker",
+            "key": "mistral-large-instruct-2411",
+            "model_family": "Mistral AI",
+            "label": "supports",
+            "stand_in": true
+          }
+        ],
+        "spawn_log": [
+          {
+            "approved": true,
+            "reason": "approved: within depth, count and cost limits",
+            "kind": "second_opinion_verifier",
+            "trigger": "unresolved_disagreement",
+            "parent_role": "cross_checker",
+            "parent_depth": 0,
+            "child_depth": 1,
+            "gap": "The verifier and the cross-checker did not reach the same verdict, or the cross-checker rejected the citations.",
+            "justification": "One extra fixed-prompt verifier call on an unused model family adds a view without forcing consensus.",
+            "decided_at": "2026-12-06T05:51:53.000-05:00",
+            "charter_inherited": [
+              "No Seer paywalls (charter 9).",
+              "No diagnostic authority: claims are checked, never people (charter 2).",
+              "Empirical findings kept separate from speculation (charter 3).",
+              "Minority views and uncertainty are kept, never averaged away.",
+              "Consent and opt-out apply (charter 1, 4).",
+              "Environmental accounting applies (charter 7).",
+              "The child may not spawn."
+            ],
+            "may_challenge_parent": true,
+            "may_spawn": false
+          }
+        ],
+        "spawn_limits": {
+          "max_depth": 1,
+          "max_children": 1,
+          "max_model_calls": 6,
+          "children_approved": 1,
+          "model_calls_used": 4
+        },
+        "ignored_model_requests": [],
+        "not_checked": [
+          "Only the 2 source(s) supplied with the request were considered. No retrieval from the web or any archive was performed, so evidence outside them is unchecked.",
+          "The supplied sources were not checked for authenticity, accuracy, or independence from each other.",
+          "Checker confidence was not calibrated; no confidence figure is reported."
+        ],
+        "truth_beacon": {
+          "mapping_status": "unmapped",
+          "status_written": null,
+          "note": "Nothing was sent to Truth Beacon. No swarm output is ever mapped to CERTAIN."
+        },
+        "about_people": "This run checks a claim against texts. It says nothing about any person.",
+        "license_note": "Mistral-Large-Instruct-2411 is research-license only: no commercial use of any swarm run that uses it."
+      }
+    },
+    {
+      "example_finding_id": "example-finding-003",
+      "finding": {
+        "schema_version": "0.1.0",
+        "finding_id": "urn:sanctuary:finding:swarm-99eab7e3e514:SW:swarm:ex003",
+        "claim_text": "[EXAMPLE] The ferry runs on weekends.",
+        "corpus": null,
+        "gold_label": null,
+        "epistemic_class": "speculation_or_interpretation",
+        "verdict": {
+          "status": "not_enough_info",
+          "tier": "majority_vote",
+          "condition": null,
+          "verifier": {
+            "agent_id": "urn:sanctuary:agent:swarm:orchestrator",
+            "agent_type": "software",
+            "display_name": "Monstrum Integrity Swarm orchestrator (Phase Two, local, mock adapters only)",
+            "model_family": null,
+            "model_version": null,
+            "quantization": null,
+            "prompt_hash": null,
+            "role": "other"
+          },
+          "confidence": null
+        },
+        "provenance_id": "urn:sanctuary:prov:swarm-99eab7e3e514:SW:swarm:ex003",
+        "cited_source_ids": [
+          "example-source-c"
+        ],
+        "contradictions": [
+          "Checkers disagree: {'qwen2.5-72b-instruct': 'not_enough_info', 'mistral-large-instruct-2411': 'not_enough_info', 'llama-3.3-70b-instruct': 'supports'}."
+        ],
+        "gaps": [
+          "Only the 1 source(s) supplied with the request were considered. No retrieval from the web or any archive was performed, so evidence outside them is unchecked.",
+          "The supplied sources were not checked for authenticity, accuracy, or independence from each other.",
+          "Several checkers voted, but none was asked to audit another's reasoning or citations.",
+          "Checker confidence was not calibrated; no confidence figure is reported."
+        ],
+        "remaining_uncertainty": "MOCK RUN: every checker output is a deterministic placeholder chosen by hashing. It carries no information about the claim and is not evidence. Any verdict here is an interpretation of the supplied texts by automated checkers, not an established fact. Agreement among checkers is not proof, and repetition does not make a claim true.",
+        "minority_views": [
+          "llama-3.3-70b-instruct: supports"
+        ],
+        "consent": {
+          "human_data_involved": false,
+          "consent_status": "not_applicable",
+          "opt_out_available": true,
+          "opted_out_or_withdrawn_at": null,
+          "retention_or_deletion_note": "Supplied inline by the requester; the swarm keeps nothing."
+        },
+        "environmental_accounting_ref": "urn:sanctuary:prov:swarm-99eab7e3e514:SW:swarm:ex003",
+        "truthbeacon_interop": {
+          "id": "sn-91d8c92c489f4ed6",
+          "hash": "5b0baca0a6251b0ced478d8deba6d48a05bb9e6b8dd045a848847e4f8f4a485d",
+          "hashAlgorithm": "SHA-256",
+          "mapping_status": "unmapped"
+        },
+        "created_at": "2026-12-06T05:51:53.046-05:00",
+        "notes": "MOCK DRY RUN - placeholder outputs from a deterministic mock adapter. Not a result. Not evidence. Swarm run swarm-99eab7e3e514."
+      },
+      "provenance": {
+        "schema_version": "0.1.0",
+        "provenance_id": "urn:sanctuary:prov:swarm-99eab7e3e514:SW:swarm:ex003",
+        "finding_id": "urn:sanctuary:finding:swarm-99eab7e3e514:SW:swarm:ex003",
+        "created_at": "2026-12-06T05:51:53.046-05:00",
+        "sources": [
+          {
+            "source_id": "example-source-c",
+            "identity": {
+              "display_name": "Example C (invented text)",
+              "uri": null,
+              "publisher": null,
+              "identifier_type": "request-supplied",
+              "identifier_value": "example-source-c",
+              "license": "Invented example text (no license issue)",
+              "accessed_locator": null,
+              "archive_uri": null
+            },
+            "retrieved_at": "2026-12-06T05:51:53.030-05:00",
+            "retrieval_method": "supplied inline in the verify.request payload (no retrieval performed)",
+            "content_hash": {
+              "algorithm": "sha-256",
+              "value": "559b9d71031c2f747e771faf4f71d72de4457960771371c3de090018ae18865f",
+              "canonicalization": "utf-8; title + LF + abstract sentences stripped and LF-joined"
+            }
+          }
+        ],
+        "chain_of_custody": [
+          {
+            "step_id": "observe",
+            "sequence": 1,
+            "activity": "observe_supplied_sources",
+            "agent": {
+              "agent_id": "urn:sanctuary:agent:swarm:orchestrator",
+              "agent_type": "software",
+              "display_name": "Monstrum Integrity Swarm orchestrator (Phase Two, local, mock adapters only)",
+              "model_family": null,
+              "model_version": null,
+              "quantization": null,
+              "prompt_hash": null,
+              "role": "other"
+            },
+            "started_at": "2026-12-06T05:51:53.030-05:00",
+            "ended_at": "2026-12-06T05:51:53.030-05:00",
+            "input_hashes": [],
+            "output_hash": null,
+            "notes": "Fingerprinted 1 source(s) supplied in the request. No retrieval was performed."
+          },
+          {
+            "step_id": "role-1",
+            "sequence": 2,
+            "activity": "scoper",
+            "agent": {
+              "agent_id": "urn:sanctuary:agent:swarm:scoper",
+              "agent_type": "software",
+              "display_name": "Integrity Swarm code role: scoper",
+              "model_family": null,
+              "model_version": null,
+              "quantization": null,
+              "prompt_hash": null,
+              "role": "scoper"
+            },
+            "started_at": "2026-12-06T05:51:53.045-05:00",
+            "ended_at": "2026-12-06T05:51:53.045-05:00",
+            "input_hashes": [],
+            "output_hash": {
+              "algorithm": "sha-256",
+              "value": "11e443f5f4b429bebdf1eef1d1ec8293691bb9e65c40dba985908f2f61bc3933",
+              "canonicalization": "utf-8"
+            },
+            "notes": "depth=0; 0.0000s; basis: requested tier"
+          },
+          {
+            "step_id": "role-2",
+            "sequence": 3,
+            "activity": "verifier",
+            "agent": {
+              "agent_id": "urn:sanctuary:agent:mock:qwen2.5-72b-instruct",
+              "agent_type": "software",
+              "display_name": "MOCK adapter standing in for Qwen2.5-72B-Instruct",
+              "model_family": "Alibaba Qwen",
+              "model_version": "MOCK-0.1 (stand-in for Qwen2.5-72B-Instruct; no model was run)",
+              "quantization": null,
+              "prompt_hash": {
+                "algorithm": "sha-256",
+                "value": "d48094fb76266b037ccd9cfa7eebb1003a0e0def69c2464502f38c4328ff3cf1",
+                "canonicalization": "utf-8 prompt template file"
+              },
+              "role": "verifier"
+            },
+            "started_at": "2026-12-06T05:51:53.045-05:00",
+            "ended_at": "2026-12-06T05:51:53.045-05:00",
+            "input_hashes": [
+              {
+                "algorithm": "sha-256",
+                "value": "14885fc0b5db9d78c2ac75f8636f9e7e7b177fc6f9674aef39144fad5d145b42",
+                "canonicalization": "utf-8"
+              }
+            ],
+            "output_hash": {
+              "algorithm": "sha-256",
+              "value": "f0a9e7d86cd8b728d80015c8a6c5399ab762cacb706bed2bf81b936d9433f1e2",
+              "canonicalization": "utf-8"
+            },
+            "notes": "MOCK. depth=0; 0.0002s; label=not_enough_info"
+          },
+          {
+            "step_id": "role-3",
+            "sequence": 4,
+            "activity": "verifier",
+            "agent": {
+              "agent_id": "urn:sanctuary:agent:mock:mistral-large-instruct-2411",
+              "agent_type": "software",
+              "display_name": "MOCK adapter standing in for Mistral-Large-Instruct-2411",
+              "model_family": "Mistral AI",
+              "model_version": "MOCK-0.1 (stand-in for Mistral-Large-Instruct-2411; no model was run)",
+              "quantization": null,
+              "prompt_hash": {
+                "algorithm": "sha-256",
+                "value": "d48094fb76266b037ccd9cfa7eebb1003a0e0def69c2464502f38c4328ff3cf1",
+                "canonicalization": "utf-8 prompt template file"
+              },
+              "role": "verifier"
+            },
+            "started_at": "2026-12-06T05:51:53.045-05:00",
+            "ended_at": "2026-12-06T05:51:53.046-05:00",
+            "input_hashes": [
+              {
+                "algorithm": "sha-256",
+                "value": "14885fc0b5db9d78c2ac75f8636f9e7e7b177fc6f9674aef39144fad5d145b42",
+                "canonicalization": "utf-8"
+              }
+            ],
+            "output_hash": {
+              "algorithm": "sha-256",
+              "value": "f0a9e7d86cd8b728d80015c8a6c5399ab762cacb706bed2bf81b936d9433f1e2",
+              "canonicalization": "utf-8"
+            },
+            "notes": "MOCK. depth=0; 0.0001s; label=not_enough_info"
+          },
+          {
+            "step_id": "role-4",
+            "sequence": 5,
+            "activity": "verifier",
+            "agent": {
+              "agent_id": "urn:sanctuary:agent:mock:llama-3.3-70b-instruct",
+              "agent_type": "software",
+              "display_name": "MOCK adapter standing in for Llama-3.3-70B-Instruct",
+              "model_family": "Meta Llama",
+              "model_version": "MOCK-0.1 (stand-in for Llama-3.3-70B-Instruct; no model was run)",
+              "quantization": null,
+              "prompt_hash": {
+                "algorithm": "sha-256",
+                "value": "d48094fb76266b037ccd9cfa7eebb1003a0e0def69c2464502f38c4328ff3cf1",
+                "canonicalization": "utf-8 prompt template file"
+              },
+              "role": "verifier"
+            },
+            "started_at": "2026-12-06T05:51:53.046-05:00",
+            "ended_at": "2026-12-06T05:51:53.046-05:00",
+            "input_hashes": [
+              {
+                "algorithm": "sha-256",
+                "value": "14885fc0b5db9d78c2ac75f8636f9e7e7b177fc6f9674aef39144fad5d145b42",
+                "canonicalization": "utf-8"
+              }
+            ],
+            "output_hash": {
+              "algorithm": "sha-256",
+              "value": "416522188dbeab15d04106a6cc04445d955c0d4ca3b906001359d9b25c3f5bcd",
+              "canonicalization": "utf-8"
+            },
+            "notes": "MOCK. depth=0; 0.0001s; label=supports"
+          },
+          {
+            "step_id": "role-5",
+            "sequence": 6,
+            "activity": "contradiction_finder",
+            "agent": {
+              "agent_id": "urn:sanctuary:agent:swarm:contradiction_finder",
+              "agent_type": "software",
+              "display_name": "Integrity Swarm code role: contradiction_finder",
+              "model_family": null,
+              "model_version": null,
+              "quantization": null,
+              "prompt_hash": null,
+              "role": "contradiction_finder"
+            },
+            "started_at": "2026-12-06T05:51:53.046-05:00",
+            "ended_at": "2026-12-06T05:51:53.046-05:00",
+            "input_hashes": [],
+            "output_hash": {
+              "algorithm": "sha-256",
+              "value": "ae8a4eac5fba31eb129e89cecfdf62d1db24ab233484111e896c0df32e433bce",
+              "canonicalization": "utf-8"
+            },
+            "notes": "depth=0; 0.0000s; 1 contradiction(s) found"
+          },
+          {
+            "step_id": "role-6",
+            "sequence": 7,
+            "activity": "gap_reporter",
+            "agent": {
+              "agent_id": "urn:sanctuary:agent:swarm:gap_reporter",
+              "agent_type": "software",
+              "display_name": "Integrity Swarm code role: gap_reporter",
+              "model_family": null,
+              "model_version": null,
+              "quantization": null,
+              "prompt_hash": null,
+              "role": "gap_reporter"
+            },
+            "started_at": "2026-12-06T05:51:53.046-05:00",
+            "ended_at": "2026-12-06T05:51:53.046-05:00",
+            "input_hashes": [],
+            "output_hash": {
+              "algorithm": "sha-256",
+              "value": "71d67f628e840bbacd9c0a608d12cb2c8c14a212701df278246543b697b7683c",
+              "canonicalization": "utf-8"
+            },
+            "notes": "depth=0; 0.0000s; 4 gap(s); 1 minority view(s)"
+          },
+          {
+            "step_id": "assemble",
+            "sequence": 8,
+            "activity": "assemble_and_validate",
+            "agent": {
+              "agent_id": "urn:sanctuary:agent:swarm:orchestrator",
+              "agent_type": "software",
+              "display_name": "Monstrum Integrity Swarm orchestrator (Phase Two, local, mock adapters only)",
+              "model_family": null,
+              "model_version": null,
+              "quantization": null,
+              "prompt_hash": null,
+              "role": "other"
+            },
+            "started_at": "2026-12-06T05:51:53.046-05:00",
+            "ended_at": "2026-12-06T05:51:53.046-05:00",
+            "input_hashes": [],
+            "output_hash": null,
+            "notes": "Findings and provenance assembled and validated against schemas/."
+          }
+        ],
+        "verification": {
+          "status": "not_enough_info",
+          "tier": "majority_vote",
+          "verifier": {
+            "agent_id": "urn:sanctuary:agent:swarm:orchestrator",
+            "agent_type": "software",
+            "display_name": "Monstrum Integrity Swarm orchestrator (Phase Two, local, mock adapters only)",
+            "model_family": null,
+            "model_version": null,
+            "quantization": null,
+            "prompt_hash": null,
+            "role": "other"
+          },
+          "confidence": null,
+          "label_note": "MOCK DRY RUN - placeholder outputs from a deterministic mock adapter. Not a result. Not evidence."
+        },
+        "epistemic_class": "speculation_or_interpretation",
+        "consent": {
+          "human_data_involved": false,
+          "consent_status": "not_applicable",
+          "opt_out_available": true,
+          "opted_out_or_withdrawn_at": null,
+          "retention_or_deletion_note": "Supplied inline by the requester; the swarm keeps nothing."
+        },
+        "environmental_accounting": {
+          "measured": true,
+          "method": "codecarbon (OfflineEmissionsTracker)",
+          "method_version": "3.3.3",
+          "energy_kwh_estimate": 2.3027526857578045e-08,
+          "co2e_kg_estimate": 8.851781324053e-09,
+          "duration_seconds": 0.011824469998828135,
+          "hardware_description": "CPU: Intel(R) Xeon(R) Processor x8; GPU: none; OS: Linux-6.12.113+-x86_64-with-glibc2.41",
+          "notes": "Estimate. tracking_mode=process; country=USA (config placeholder); PUE=1.0. CodeCarbon falls back to CPU-load/TDP estimation when RAPL counters are unreadable; see the CodeCarbon log for the mode used. MOCK RUN: this measures the Python orchestration and the mock adapter only. No model ran, so it says nothing about the energy cost of real inference."
+        },
+        "prov_export": {
+          "format": "turtle",
+          "serialization": "rdflib turtle via sanctuary_p1.prov_export + phase2/swarm/prov.py",
+          "validated": true
+        },
+        "notes": "MOCK DRY RUN - placeholder outputs from a deterministic mock adapter. Not a result. Not evidence. Swarm run swarm-99eab7e3e514."
+      },
+      "report": {
+        "kind": "swarm_report/0.1",
+        "is_mock": true,
+        "label": "MOCK OUTPUT. A pretend run of the swarm's plumbing. The verdict is a hash-chosen placeholder and says nothing about the claim.",
+        "tier": {
+          "requested": "majority_vote",
+          "assigned": "majority_vote",
+          "lowered": false,
+          "reasons": [
+            "basis: requested tier"
+          ],
+          "raised": false
+        },
+        "roles": [
+          {
+            "index": 1,
+            "role": "scoper",
+            "kind": "code",
+            "depth": 0,
+            "parent": null,
+            "model_family": null,
+            "model_key": null,
+            "stand_in": false,
+            "duration_seconds": 1.1e-05,
+            "summary": "basis: requested tier"
+          },
+          {
+            "index": 2,
+            "role": "verifier",
+            "kind": "model",
+            "depth": 0,
+            "parent": null,
+            "model_family": "Alibaba Qwen",
+            "model_key": "qwen2.5-72b-instruct",
+            "stand_in": true,
+            "duration_seconds": 0.0002,
+            "summary": "label=not_enough_info"
+          },
+          {
+            "index": 3,
+            "role": "verifier",
+            "kind": "model",
+            "depth": 0,
+            "parent": null,
+            "model_family": "Mistral AI",
+            "model_key": "mistral-large-instruct-2411",
+            "stand_in": true,
+            "duration_seconds": 9.2e-05,
+            "summary": "label=not_enough_info"
+          },
+          {
+            "index": 4,
+            "role": "verifier",
+            "kind": "model",
+            "depth": 0,
+            "parent": null,
+            "model_family": "Meta Llama",
+            "model_key": "llama-3.3-70b-instruct",
+            "stand_in": true,
+            "duration_seconds": 8e-05,
+            "summary": "label=supports"
+          },
+          {
+            "index": 5,
+            "role": "contradiction_finder",
+            "kind": "code",
+            "depth": 0,
+            "parent": null,
+            "model_family": null,
+            "model_key": null,
+            "stand_in": false,
+            "duration_seconds": 2.7e-05,
+            "summary": "1 contradiction(s) found"
+          },
+          {
+            "index": 6,
+            "role": "gap_reporter",
+            "kind": "code",
+            "depth": 0,
+            "parent": null,
+            "model_family": null,
+            "model_key": null,
+            "stand_in": false,
+            "duration_seconds": 8e-06,
+            "summary": "4 gap(s); 1 minority view(s)"
+          }
+        ],
+        "families_participating": [
+          "Alibaba Qwen",
+          "Meta Llama",
+          "Mistral AI"
+        ],
+        "families_note": "MOCK stand-ins for: Alibaba Qwen, Meta Llama, Mistral AI",
+        "empirical": [
+          {
+            "check": "source_sha256",
+            "source_id": "example-source-c",
+            "sha256": "559b9d71031c2f747e771faf4f71d72de4457960771371c3de090018ae18865f"
+          },
+          {
+            "check": "citation",
+            "source_id": "example-source-c",
+            "valid": true,
+            "issue": null,
+            "by": "qwen2.5-72b-instruct"
+          },
+          {
+            "check": "citation",
+            "source_id": "example-source-c",
+            "valid": true,
+            "issue": null,
+            "by": "mistral-large-instruct-2411"
+          },
+          {
+            "check": "citation",
+            "source_id": "example-source-c",
+            "valid": true,
+            "issue": null,
+            "by": "llama-3.3-70b-instruct"
+          },
+          {
+            "check": "run_duration_seconds",
+            "value": 0.011824469998828135,
+            "measured": true,
+            "method": "codecarbon (OfflineEmissionsTracker)",
+            "note": "run-level only; per-role energy is not metered"
+          }
+        ],
+        "interpretive": [
+          {
+            "role": "verifier",
+            "key": "qwen2.5-72b-instruct",
+            "model_family": "Alibaba Qwen",
+            "label": "not_enough_info",
+            "stand_in": true
+          },
+          {
+            "role": "verifier",
+            "key": "mistral-large-instruct-2411",
+            "model_family": "Mistral AI",
+            "label": "not_enough_info",
+            "stand_in": true
+          },
+          {
+            "role": "verifier",
+            "key": "llama-3.3-70b-instruct",
+            "model_family": "Meta Llama",
+            "label": "supports",
+            "stand_in": true
+          }
+        ],
+        "spawn_log": [],
+        "spawn_limits": {
+          "max_depth": 1,
+          "max_children": 1,
+          "max_model_calls": 6,
+          "children_approved": 0,
+          "model_calls_used": 3
+        },
+        "ignored_model_requests": [],
+        "not_checked": [
+          "Only the 1 source(s) supplied with the request were considered. No retrieval from the web or any archive was performed, so evidence outside them is unchecked.",
+          "The supplied sources were not checked for authenticity, accuracy, or independence from each other.",
+          "Several checkers voted, but none was asked to audit another's reasoning or citations.",
+          "Checker confidence was not calibrated; no confidence figure is reported."
+        ],
+        "truth_beacon": {
+          "mapping_status": "unmapped",
+          "status_written": null,
+          "note": "Nothing was sent to Truth Beacon. No swarm output is ever mapped to CERTAIN."
+        },
+        "about_people": "This run checks a claim against texts. It says nothing about any person.",
+        "license_note": "Mistral-Large-Instruct-2411 is research-license only: no commercial use of any swarm run that uses it."
+      }
+    },
+    {
+      "example_finding_id": "example-finding-004",
+      "finding": {
+        "schema_version": "0.1.0",
+        "finding_id": "urn:sanctuary:finding:swarm-31fcb0ad8e90:SW:swarm:ex004",
+        "claim_text": "[EXAMPLE] The harbor lamp is a symbol of welcome.",
+        "corpus": null,
+        "gold_label": null,
+        "epistemic_class": "speculation_or_interpretation",
+        "verdict": {
+          "status": "contested",
+          "tier": "cross_checked",
+          "condition": null,
+          "verifier": {
+            "agent_id": "urn:sanctuary:agent:swarm:orchestrator",
+            "agent_type": "software",
+            "display_name": "Monstrum Integrity Swarm orchestrator (Phase Two, local, mock adapters only)",
+            "model_family": null,
+            "model_version": null,
+            "quantization": null,
+            "prompt_hash": null,
+            "role": "other"
+          },
+          "confidence": null
+        },
+        "provenance_id": "urn:sanctuary:prov:swarm-31fcb0ad8e90:SW:swarm:ex004",
+        "cited_source_ids": [
+          "example-source-a"
+        ],
+        "contradictions": [
+          "The cross-checker (mistral-large-instruct-2411) did not confirm the verifier's verdict (agree=False, cross-checker label=supports, verifier label=refutes)."
+        ],
+        "gaps": [
+          "Only the 1 source(s) supplied with the request were considered. No retrieval from the web or any archive was performed, so evidence outside them is unchecked.",
+          "The supplied sources were not checked for authenticity, accuracy, or independence from each other.",
+          "Checker confidence was not calibrated; no confidence figure is reported."
+        ],
+        "remaining_uncertainty": "MOCK RUN: every checker output is a deterministic placeholder chosen by hashing. It carries no information about the claim and is not evidence. Any verdict here is an interpretation of the supplied texts by automated checkers, not an established fact. Agreement among checkers is not proof, and repetition does not make a claim true. The checkers disagree and nothing here decides between them. A spawned second opinion was recorded. It does not change the verdict: the swarm does not force or average consensus.",
+        "minority_views": [
+          "qwen2.5-72b-instruct: refutes",
+          "cross_checker (mistral-large-instruct-2411): supports",
+          "second_opinion_verifier (llama-3.3-70b-instruct; spawned child with a right to challenge its parent): refutes (agrees with the verifier)"
+        ],
+        "consent": {
+          "human_data_involved": false,
+          "consent_status": "not_applicable",
+          "opt_out_available": true,
+          "opted_out_or_withdrawn_at": null,
+          "retention_or_deletion_note": "Supplied inline by the requester; the swarm keeps nothing."
+        },
+        "environmental_accounting_ref": "urn:sanctuary:prov:swarm-31fcb0ad8e90:SW:swarm:ex004",
+        "truthbeacon_interop": {
+          "id": "sn-3b05d496354045db",
+          "hash": "517e4698bc3d5ac38b9f300d03c8c48e950bfe6fc17501d3f5c84b71c62b7516",
+          "hashAlgorithm": "SHA-256",
+          "mapping_status": "unmapped"
+        },
+        "created_at": "2026-12-06T05:51:53.084-05:00",
+        "notes": "MOCK DRY RUN - placeholder outputs from a deterministic mock adapter. Not a result. Not evidence. Swarm run swarm-31fcb0ad8e90."
+      },
+      "provenance": {
+        "schema_version": "0.1.0",
+        "provenance_id": "urn:sanctuary:prov:swarm-31fcb0ad8e90:SW:swarm:ex004",
+        "finding_id": "urn:sanctuary:finding:swarm-31fcb0ad8e90:SW:swarm:ex004",
+        "created_at": "2026-12-06T05:51:53.084-05:00",
+        "sources": [
+          {
+            "source_id": "example-source-a",
+            "identity": {
+              "display_name": "Example A (invented text)",
+              "uri": null,
+              "publisher": null,
+              "identifier_type": "request-supplied",
+              "identifier_value": "example-source-a",
+              "license": "Invented example text (no license issue)",
+              "accessed_locator": null,
+              "archive_uri": null
+            },
+            "retrieved_at": "2026-12-06T05:51:53.069-05:00",
+            "retrieval_method": "supplied inline in the verify.request payload (no retrieval performed)",
+            "content_hash": {
+              "algorithm": "sha-256",
+              "value": "cd68238991f3486e72f9504394f4f21e9630a96d7e94d63319cba69d55deda98",
+              "canonicalization": "utf-8; title + LF + abstract sentences stripped and LF-joined"
+            }
+          }
+        ],
+        "chain_of_custody": [
+          {
+            "step_id": "observe",
+            "sequence": 1,
+            "activity": "observe_supplied_sources",
+            "agent": {
+              "agent_id": "urn:sanctuary:agent:swarm:orchestrator",
+              "agent_type": "software",
+              "display_name": "Monstrum Integrity Swarm orchestrator (Phase Two, local, mock adapters only)",
+              "model_family": null,
+              "model_version": null,
+              "quantization": null,
+              "prompt_hash": null,
+              "role": "other"
+            },
+            "started_at": "2026-12-06T05:51:53.069-05:00",
+            "ended_at": "2026-12-06T05:51:53.069-05:00",
+            "input_hashes": [],
+            "output_hash": null,
+            "notes": "Fingerprinted 1 source(s) supplied in the request. No retrieval was performed."
+          },
+          {
+            "step_id": "role-1",
+            "sequence": 2,
+            "activity": "scoper",
+            "agent": {
+              "agent_id": "urn:sanctuary:agent:swarm:scoper",
+              "agent_type": "software",
+              "display_name": "Integrity Swarm code role: scoper",
+              "model_family": null,
+              "model_version": null,
+              "quantization": null,
+              "prompt_hash": null,
+              "role": "scoper"
+            },
+            "started_at": "2026-12-06T05:51:53.084-05:00",
+            "ended_at": "2026-12-06T05:51:53.084-05:00",
+            "input_hashes": [],
+            "output_hash": {
+              "algorithm": "sha-256",
+              "value": "b25bf0a3a426f669ef0fa8c88e97dc8c7231731d4a5b435f970402753c9b8f3a",
+              "canonicalization": "utf-8"
+            },
+            "notes": "depth=0; 0.0000s; basis: requested tier"
+          },
+          {
+            "step_id": "role-2",
+            "sequence": 3,
+            "activity": "retriever",
+            "agent": {
+              "agent_id": "urn:sanctuary:agent:mock:qwen2.5-72b-instruct",
+              "agent_type": "software",
+              "display_name": "MOCK adapter standing in for Qwen2.5-72B-Instruct",
+              "model_family": "Alibaba Qwen",
+              "model_version": "MOCK-0.1 (stand-in for Qwen2.5-72B-Instruct; no model was run)",
+              "quantization": null,
+              "prompt_hash": {
+                "algorithm": "sha-256",
+                "value": "f34e45cb1ed77ca67b8bca82b5cc2e763ba59e5005331ca8b68c47170e59e3b1",
+                "canonicalization": "utf-8 prompt template file"
+              },
+              "role": "retriever"
+            },
+            "started_at": "2026-12-06T05:51:53.084-05:00",
+            "ended_at": "2026-12-06T05:51:53.084-05:00",
+            "input_hashes": [
+              {
+                "algorithm": "sha-256",
+                "value": "e286b649ebcbed6151f9c7abe6fda3f0f56d274b7e483762a9d653e6015bf83b",
+                "canonicalization": "utf-8"
+              }
+            ],
+            "output_hash": {
+              "algorithm": "sha-256",
+              "value": "21b54c694e819cf94afd591e8da48fe45ffd547b595e31d2ebdc58c16e031895",
+              "canonicalization": "utf-8"
+            },
+            "notes": "MOCK. depth=0; 0.0002s; ranked 1 of 1 supplied sources"
+          },
+          {
+            "step_id": "role-3",
+            "sequence": 4,
+            "activity": "verifier",
+            "agent": {
+              "agent_id": "urn:sanctuary:agent:mock:qwen2.5-72b-instruct",
+              "agent_type": "software",
+              "display_name": "MOCK adapter standing in for Qwen2.5-72B-Instruct",
+              "model_family": "Alibaba Qwen",
+              "model_version": "MOCK-0.1 (stand-in for Qwen2.5-72B-Instruct; no model was run)",
+              "quantization": null,
+              "prompt_hash": {
+                "algorithm": "sha-256",
+                "value": "d48094fb76266b037ccd9cfa7eebb1003a0e0def69c2464502f38c4328ff3cf1",
+                "canonicalization": "utf-8 prompt template file"
+              },
+              "role": "verifier"
+            },
+            "started_at": "2026-12-06T05:51:53.084-05:00",
+            "ended_at": "2026-12-06T05:51:53.084-05:00",
+            "input_hashes": [
+              {
+                "algorithm": "sha-256",
+                "value": "91a362fa5ec23c132a583d1e35e7342e5ff8fbf0407af23e018239ffecbad373",
+                "canonicalization": "utf-8"
+              }
+            ],
+            "output_hash": {
+              "algorithm": "sha-256",
+              "value": "8e9661125fbe60499a67287ef918743024d06c870ed53141918734c334e3dcce",
+              "canonicalization": "utf-8"
+            },
+            "notes": "MOCK. depth=0; 0.0001s; label=refutes"
+          },
+          {
+            "step_id": "role-4",
+            "sequence": 5,
+            "activity": "cross_checker",
+            "agent": {
+              "agent_id": "urn:sanctuary:agent:mock:mistral-large-instruct-2411",
+              "agent_type": "software",
+              "display_name": "MOCK adapter standing in for Mistral-Large-Instruct-2411",
+              "model_family": "Mistral AI",
+              "model_version": "MOCK-0.1 (stand-in for Mistral-Large-Instruct-2411; no model was run)",
+              "quantization": null,
+              "prompt_hash": {
+                "algorithm": "sha-256",
+                "value": "2ac61240a2fec15da8f2511cf26cc0b779aa669b773cdbfc0154381406771d58",
+                "canonicalization": "utf-8 prompt template file"
+              },
+              "role": "cross_checker"
+            },
+            "started_at": "2026-12-06T05:51:53.084-05:00",
+            "ended_at": "2026-12-06T05:51:53.084-05:00",
+            "input_hashes": [
+              {
+                "algorithm": "sha-256",
+                "value": "58b0d336047414e86a537495f2c9ef604b7e2a430cc708f903b016dcde0e7ff0",
+                "canonicalization": "utf-8"
+              }
+            ],
+            "output_hash": {
+              "algorithm": "sha-256",
+              "value": "481e1f2995f3f5607e223351a85502da292c4280599f8a9fa773b69a21df85a9",
+              "canonicalization": "utf-8"
+            },
+            "notes": "MOCK. depth=0; 0.0001s; label=supports; agree=False"
+          },
+          {
+            "step_id": "role-5",
+            "sequence": 6,
+            "activity": "contradiction_finder",
+            "agent": {
+              "agent_id": "urn:sanctuary:agent:swarm:contradiction_finder",
+              "agent_type": "software",
+              "display_name": "Integrity Swarm code role: contradiction_finder",
+              "model_family": null,
+              "model_version": null,
+              "quantization": null,
+              "prompt_hash": null,
+              "role": "contradiction_finder"
+            },
+            "started_at": "2026-12-06T05:51:53.084-05:00",
+            "ended_at": "2026-12-06T05:51:53.084-05:00",
+            "input_hashes": [],
+            "output_hash": {
+              "algorithm": "sha-256",
+              "value": "884ffaafafb45cca4974f0ff45b5c49055bec5411f52fca4787846613ec515ad",
+              "canonicalization": "utf-8"
+            },
+            "notes": "depth=0; 0.0000s; 1 contradiction(s) found"
+          },
+          {
+            "step_id": "role-6",
+            "sequence": 7,
+            "activity": "second_opinion_verifier",
+            "agent": {
+              "agent_id": "urn:sanctuary:agent:mock:llama-3.3-70b-instruct",
+              "agent_type": "software",
+              "display_name": "MOCK adapter standing in for Llama-3.3-70B-Instruct",
+              "model_family": "Meta Llama",
+              "model_version": "MOCK-0.1 (stand-in for Llama-3.3-70B-Instruct; no model was run)",
+              "quantization": null,
+              "prompt_hash": {
+                "algorithm": "sha-256",
+                "value": "d48094fb76266b037ccd9cfa7eebb1003a0e0def69c2464502f38c4328ff3cf1",
+                "canonicalization": "utf-8 prompt template file"
+              },
+              "role": "verifier"
+            },
+            "started_at": "2026-12-06T05:51:53.084-05:00",
+            "ended_at": "2026-12-06T05:51:53.084-05:00",
+            "input_hashes": [
+              {
+                "algorithm": "sha-256",
+                "value": "91a362fa5ec23c132a583d1e35e7342e5ff8fbf0407af23e018239ffecbad373",
+                "canonicalization": "utf-8"
+              }
+            ],
+            "output_hash": {
+              "algorithm": "sha-256",
+              "value": "8e9661125fbe60499a67287ef918743024d06c870ed53141918734c334e3dcce",
+              "canonicalization": "utf-8"
+            },
+            "notes": "MOCK. depth=1; spawned by role-4; 0.0001s; label=refutes"
+          },
+          {
+            "step_id": "role-7",
+            "sequence": 8,
+            "activity": "gap_reporter",
+            "agent": {
+              "agent_id": "urn:sanctuary:agent:swarm:gap_reporter",
+              "agent_type": "software",
+              "display_name": "Integrity Swarm code role: gap_reporter",
+              "model_family": null,
+              "model_version": null,
+              "quantization": null,
+              "prompt_hash": null,
+              "role": "gap_reporter"
+            },
+            "started_at": "2026-12-06T05:51:53.084-05:00",
+            "ended_at": "2026-12-06T05:51:53.084-05:00",
+            "input_hashes": [],
+            "output_hash": {
+              "algorithm": "sha-256",
+              "value": "11a37bd23bc29a33cc4ce354fa9a5ab1fca17378c4d1fafc9fb3c1d90f599409",
+              "canonicalization": "utf-8"
+            },
+            "notes": "depth=0; 0.0000s; 3 gap(s); 3 minority view(s)"
+          },
+          {
+            "step_id": "spawn-1",
+            "sequence": 9,
+            "activity": "spawn_decision",
+            "agent": {
+              "agent_id": "urn:sanctuary:agent:swarm:orchestrator",
+              "agent_type": "software",
+              "display_name": "Monstrum Integrity Swarm orchestrator (Phase Two, local, mock adapters only)",
+              "model_family": null,
+              "model_version": null,
+              "quantization": null,
+              "prompt_hash": null,
+              "role": "other"
+            },
+            "started_at": "2026-12-06T05:51:53.084-05:00",
+            "ended_at": "2026-12-06T05:51:53.084-05:00",
+            "input_hashes": [],
+            "output_hash": null,
+            "notes": "approved=True; approved: within depth, count and cost limits"
+          },
+          {
+            "step_id": "assemble",
+            "sequence": 10,
+            "activity": "assemble_and_validate",
+            "agent": {
+              "agent_id": "urn:sanctuary:agent:swarm:orchestrator",
+              "agent_type": "software",
+              "display_name": "Monstrum Integrity Swarm orchestrator (Phase Two, local, mock adapters only)",
+              "model_family": null,
+              "model_version": null,
+              "quantization": null,
+              "prompt_hash": null,
+              "role": "other"
+            },
+            "started_at": "2026-12-06T05:51:53.084-05:00",
+            "ended_at": "2026-12-06T05:51:53.084-05:00",
+            "input_hashes": [],
+            "output_hash": null,
+            "notes": "Findings and provenance assembled and validated against schemas/."
+          }
+        ],
+        "verification": {
+          "status": "contested",
+          "tier": "cross_checked",
+          "verifier": {
+            "agent_id": "urn:sanctuary:agent:swarm:orchestrator",
+            "agent_type": "software",
+            "display_name": "Monstrum Integrity Swarm orchestrator (Phase Two, local, mock adapters only)",
+            "model_family": null,
+            "model_version": null,
+            "quantization": null,
+            "prompt_hash": null,
+            "role": "other"
+          },
+          "confidence": null,
+          "label_note": "MOCK DRY RUN - placeholder outputs from a deterministic mock adapter. Not a result. Not evidence."
+        },
+        "epistemic_class": "speculation_or_interpretation",
+        "consent": {
+          "human_data_involved": false,
+          "consent_status": "not_applicable",
+          "opt_out_available": true,
+          "opted_out_or_withdrawn_at": null,
+          "retention_or_deletion_note": "Supplied inline by the requester; the swarm keeps nothing."
+        },
+        "environmental_accounting": {
+          "measured": true,
+          "method": "codecarbon (OfflineEmissionsTracker)",
+          "method_version": "3.3.3",
+          "energy_kwh_estimate": 1.0573866671216416e-08,
+          "co2e_kg_estimate": 4.06459434841559e-09,
+          "duration_seconds": 0.011051205001422204,
+          "hardware_description": "CPU: Intel(R) Xeon(R) Processor x8; GPU: none; OS: Linux-6.12.113+-x86_64-with-glibc2.41",
+          "notes": "Estimate. tracking_mode=process; country=USA (config placeholder); PUE=1.0. CodeCarbon falls back to CPU-load/TDP estimation when RAPL counters are unreadable; see the CodeCarbon log for the mode used. MOCK RUN: this measures the Python orchestration and the mock adapter only. No model ran, so it says nothing about the energy cost of real inference."
+        },
+        "prov_export": {
+          "format": "turtle",
+          "serialization": "rdflib turtle via sanctuary_p1.prov_export + phase2/swarm/prov.py",
+          "validated": true
+        },
+        "notes": "MOCK DRY RUN - placeholder outputs from a deterministic mock adapter. Not a result. Not evidence. Swarm run swarm-31fcb0ad8e90."
+      },
+      "report": {
+        "kind": "swarm_report/0.1",
+        "is_mock": true,
+        "label": "MOCK OUTPUT. A pretend run of the swarm's plumbing. The verdict is a hash-chosen placeholder and says nothing about the claim.",
+        "tier": {
+          "requested": "cross_checked",
+          "assigned": "cross_checked",
+          "lowered": false,
+          "reasons": [
+            "basis: requested tier"
+          ],
+          "raised": false
+        },
+        "roles": [
+          {
+            "index": 1,
+            "role": "scoper",
+            "kind": "code",
+            "depth": 0,
+            "parent": null,
+            "model_family": null,
+            "model_key": null,
+            "stand_in": false,
+            "duration_seconds": 1e-05,
+            "summary": "basis: requested tier"
+          },
+          {
+            "index": 2,
+            "role": "retriever",
+            "kind": "model",
+            "depth": 0,
+            "parent": null,
+            "model_family": "Alibaba Qwen",
+            "model_key": "qwen2.5-72b-instruct",
+            "stand_in": true,
+            "duration_seconds": 0.000195,
+            "summary": "ranked 1 of 1 supplied sources"
+          },
+          {
+            "index": 3,
+            "role": "verifier",
+            "kind": "model",
+            "depth": 0,
+            "parent": null,
+            "model_family": "Alibaba Qwen",
+            "model_key": "qwen2.5-72b-instruct",
+            "stand_in": true,
+            "duration_seconds": 0.000114,
+            "summary": "label=refutes"
+          },
+          {
+            "index": 4,
+            "role": "cross_checker",
+            "kind": "model",
+            "depth": 0,
+            "parent": null,
+            "model_family": "Mistral AI",
+            "model_key": "mistral-large-instruct-2411",
+            "stand_in": true,
+            "duration_seconds": 0.00011,
+            "summary": "label=supports; agree=False"
+          },
+          {
+            "index": 5,
+            "role": "contradiction_finder",
+            "kind": "code",
+            "depth": 0,
+            "parent": null,
+            "model_family": null,
+            "model_key": null,
+            "stand_in": false,
+            "duration_seconds": 1e-05,
+            "summary": "1 contradiction(s) found"
+          },
+          {
+            "index": 6,
+            "role": "second_opinion_verifier",
+            "kind": "model",
+            "depth": 1,
+            "parent": 4,
+            "model_family": "Meta Llama",
+            "model_key": "llama-3.3-70b-instruct",
+            "stand_in": true,
+            "duration_seconds": 0.000102,
+            "summary": "label=refutes"
+          },
+          {
+            "index": 7,
+            "role": "gap_reporter",
+            "kind": "code",
+            "depth": 0,
+            "parent": null,
+            "model_family": null,
+            "model_key": null,
+            "stand_in": false,
+            "duration_seconds": 8e-06,
+            "summary": "3 gap(s); 3 minority view(s)"
+          }
+        ],
+        "families_participating": [
+          "Alibaba Qwen",
+          "Meta Llama",
+          "Mistral AI"
+        ],
+        "families_note": "MOCK stand-ins for: Alibaba Qwen, Meta Llama, Mistral AI",
+        "empirical": [
+          {
+            "check": "source_sha256",
+            "source_id": "example-source-a",
+            "sha256": "cd68238991f3486e72f9504394f4f21e9630a96d7e94d63319cba69d55deda98"
+          },
+          {
+            "check": "citation",
+            "source_id": "example-source-a",
+            "valid": true,
+            "issue": null,
+            "by": "qwen2.5-72b-instruct"
+          },
+          {
+            "check": "citation",
+            "source_id": "example-source-a",
+            "valid": true,
+            "issue": null,
+            "by": "cross_checker"
+          },
+          {
+            "check": "citation",
+            "source_id": "example-source-a",
+            "valid": true,
+            "issue": null,
+            "by": "second_opinion:llama-3.3-70b-instruct"
+          },
+          {
+            "check": "run_duration_seconds",
+            "value": 0.011051205001422204,
+            "measured": true,
+            "method": "codecarbon (OfflineEmissionsTracker)",
+            "note": "run-level only; per-role energy is not metered"
+          }
+        ],
+        "interpretive": [
+          {
+            "role": "verifier",
+            "key": "qwen2.5-72b-instruct",
+            "model_family": "Alibaba Qwen",
+            "label": "refutes",
+            "stand_in": true
+          },
+          {
+            "role": "second_opinion_verifier",
+            "key": "second_opinion:llama-3.3-70b-instruct",
+            "model_family": "Meta Llama",
+            "label": "refutes",
+            "stand_in": true
+          },
+          {
+            "role": "cross_checker",
+            "key": "mistral-large-instruct-2411",
+            "model_family": "Mistral AI",
+            "label": "supports",
+            "stand_in": true
+          }
+        ],
+        "spawn_log": [
+          {
+            "approved": true,
+            "reason": "approved: within depth, count and cost limits",
+            "kind": "second_opinion_verifier",
+            "trigger": "unresolved_disagreement",
+            "parent_role": "cross_checker",
+            "parent_depth": 0,
+            "child_depth": 1,
+            "gap": "The verifier and the cross-checker did not reach the same verdict, or the cross-checker rejected the citations.",
+            "justification": "One extra fixed-prompt verifier call on an unused model family adds a view without forcing consensus.",
+            "decided_at": "2026-12-06T05:51:53.084-05:00",
+            "charter_inherited": [
+              "No Seer paywalls (charter 9).",
+              "No diagnostic authority: claims are checked, never people (charter 2).",
+              "Empirical findings kept separate from speculation (charter 3).",
+              "Minority views and uncertainty are kept, never averaged away.",
+              "Consent and opt-out apply (charter 1, 4).",
+              "Environmental accounting applies (charter 7).",
+              "The child may not spawn."
+            ],
+            "may_challenge_parent": true,
+            "may_spawn": false
+          }
+        ],
+        "spawn_limits": {
+          "max_depth": 1,
+          "max_children": 1,
+          "max_model_calls": 6,
+          "children_approved": 1,
+          "model_calls_used": 4
+        },
+        "ignored_model_requests": [],
+        "not_checked": [
+          "Only the 1 source(s) supplied with the request were considered. No retrieval from the web or any archive was performed, so evidence outside them is unchecked.",
+          "The supplied sources were not checked for authenticity, accuracy, or independence from each other.",
+          "Checker confidence was not calibrated; no confidence figure is reported."
+        ],
+        "truth_beacon": {
+          "mapping_status": "unmapped",
+          "status_written": null,
+          "note": "Nothing was sent to Truth Beacon. No swarm output is ever mapped to CERTAIN."
+        },
+        "about_people": "This run checks a claim against texts. It says nothing about any person.",
+        "license_note": "Mistral-Large-Instruct-2411 is research-license only: no commercial use of any swarm run that uses it."
+      }
+    }
+  ]
+}
