@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Sanctuary (Phase Two prototype)</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <p class="brand">The Sanctuary Network <span class="tag">prototype, not a finished product</span></p>
+    <nav aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="#/" data-nav="home">Home</a></li>
+        <li><a href="#/explore" data-nav="explore">Explore a question</a></li>
+        <li><a href="#/data" data-nav="data">My data</a></li>
+        <li><a href="#/about" data-nav="about">About this prototype</a></li>
+      </ul>
+    </nav>
+    <button type="button" id="step-back" class="btn btn-secondary">Step back</button>
+  </header>
+
+  <div class="banner" role="note">
+    <strong>Prototype.</strong> Everything shown as a finding is <strong>example data</strong> made up to show the layout. Nothing here has been investigated, and nothing you type leaves your device.
+  </div>
+
+  <main id="main" tabindex="-1">
+    <noscript><p>This prototype needs JavaScript to run. Nothing is sent anywhere either way.</p></noscript>
+  </main>
+
+  <div id="announcer" class="visually-hidden" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <p>Difference is density, not rank. This page does not diagnose, label, or rank anyone. Seers never pay to enter, progress, or receive rewards or aid.</p>
+    <p>Authors: Richard Paul Shover II (writing as Boris Scarz Sanctuary Wolf), Independent Researcher, The Sanctuary Network. Code is Apache-2.0 licensed.</p>
+    <p>Accessibility: built toward WCAG 2.2 AA. It has not been audited or certified. <a href="#/about">Tell us what does not work for you</a>.</p>
+  </footer>
+
+  <script src="/static/core.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

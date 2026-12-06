@@ -1,0 +1,2 @@
+# Optional, test-time only. The prototype itself has no dependencies.
+jsonschema>=4

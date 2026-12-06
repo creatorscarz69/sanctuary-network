@@ -1,0 +1,9 @@
+{
+  "label": "Promotion",
+  "policy": "docs/PROMOTION_POLICY.md (ADR-0011)",
+  "frequency": "TBD (owner has not specified; the prototype shows this panel on the home page only)",
+  "items": [
+    { "title": "The Garden of Eve", "listing_title": "Garden of Eve", "url": "https://wolfscar5.gumroad.com/l/etogb" },
+    { "title": "A Scar Upon Creation", "listing_title": "A Scar Upon Creation... 33 degrees of Cipher", "url": "https://wolfscar5.gumroad.com/l/clhamu" }
+  ]
+}

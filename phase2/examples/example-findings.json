@@ -1,0 +1,552 @@
+{
+  "label": "EXAMPLE DATA ONLY. Invented to show record shapes. Not real investigations, sources, verifications, or measurements.",
+  "schema_versions": {
+    "finding_record": "0.1.0",
+    "provenance": "0.1.0"
+  },
+  "source_texts": {
+    "example-source-a": "EXAMPLE TEXT A. The harbor lamp is lit at dusk.",
+    "example-source-b": "EXAMPLE TEXT B. The harbor lamp is lit at dawn.",
+    "example-source-c": "EXAMPLE TEXT C. The ferry runs on weekdays."
+  },
+  "findings": [
+    {
+      "schema_version": "0.1.0",
+      "finding_id": "example-finding-001",
+      "claim_text": "[EXAMPLE] Example Text A says the harbor lamp is lit at dusk.",
+      "corpus": null,
+      "gold_label": null,
+      "epistemic_class": "empirical_measurement",
+      "verdict": {
+        "status": "supports",
+        "tier": "single_model",
+        "condition": null,
+        "verifier": {
+          "agent_id": "fixture-no-model",
+          "agent_type": "software",
+          "display_name": "Example fixture (no model or agent was run)",
+          "model_family": null,
+          "model_version": null,
+          "quantization": null,
+          "prompt_hash": null,
+          "role": "other"
+        },
+        "confidence": null
+      },
+      "provenance_id": "example-prov-001",
+      "cited_source_ids": [
+        "example-source-a"
+      ],
+      "contradictions": [],
+      "gaps": [],
+      "remaining_uncertainty": "This only reports what the one example text says. It does not show that a real lamp is lit at dusk.",
+      "minority_views": [],
+      "consent": {
+        "human_data_involved": false,
+        "consent_status": "not_applicable",
+        "opt_out_available": true
+      },
+      "environmental_accounting_ref": null,
+      "truthbeacon_interop": null,
+      "created_at": "2026-12-06T05:30:00-05:00",
+      "updated_at": "2026-12-06T05:30:00-05:00",
+      "notes": "EXAMPLE DATA. Invented for the Phase Two prototype to show the record shape. Not a real investigation."
+    },
+    {
+      "schema_version": "0.1.0",
+      "finding_id": "example-finding-002",
+      "claim_text": "[EXAMPLE] The harbor lamp is lit at dusk.",
+      "corpus": null,
+      "gold_label": null,
+      "epistemic_class": "empirical_measurement",
+      "verdict": {
+        "status": "contested",
+        "tier": "cross_checked",
+        "condition": null,
+        "verifier": {
+          "agent_id": "fixture-no-model",
+          "agent_type": "software",
+          "display_name": "Example fixture (no model or agent was run)",
+          "model_family": null,
+          "model_version": null,
+          "quantization": null,
+          "prompt_hash": null,
+          "role": "other"
+        },
+        "confidence": null
+      },
+      "provenance_id": "example-prov-002",
+      "cited_source_ids": [
+        "example-source-a",
+        "example-source-b"
+      ],
+      "contradictions": [
+        "Example Text A says dusk; Example Text B says dawn."
+      ],
+      "gaps": [],
+      "remaining_uncertainty": "Two example texts disagree and nothing here decides between them.",
+      "minority_views": [
+        "Example Text B (dawn) is kept as a minority view, not removed."
+      ],
+      "consent": {
+        "human_data_involved": false,
+        "consent_status": "not_applicable",
+        "opt_out_available": true
+      },
+      "environmental_accounting_ref": null,
+      "truthbeacon_interop": null,
+      "created_at": "2026-12-06T05:30:00-05:00",
+      "updated_at": "2026-12-06T05:30:00-05:00",
+      "notes": "EXAMPLE DATA. Invented for the Phase Two prototype to show the record shape. Not a real investigation."
+    },
+    {
+      "schema_version": "0.1.0",
+      "finding_id": "example-finding-003",
+      "claim_text": "[EXAMPLE] The ferry runs on weekends.",
+      "corpus": null,
+      "gold_label": null,
+      "epistemic_class": "empirical_measurement",
+      "verdict": {
+        "status": "not_enough_info",
+        "tier": "single_model",
+        "condition": null,
+        "verifier": {
+          "agent_id": "fixture-no-model",
+          "agent_type": "software",
+          "display_name": "Example fixture (no model or agent was run)",
+          "model_family": null,
+          "model_version": null,
+          "quantization": null,
+          "prompt_hash": null,
+          "role": "other"
+        },
+        "confidence": null
+      },
+      "provenance_id": "example-prov-003",
+      "cited_source_ids": [
+        "example-source-c"
+      ],
+      "contradictions": [],
+      "gaps": [
+        "Example Text C mentions weekdays only; no example text addresses weekends."
+      ],
+      "remaining_uncertainty": "Absence of a statement about weekends is not evidence either way.",
+      "minority_views": [],
+      "consent": {
+        "human_data_involved": false,
+        "consent_status": "not_applicable",
+        "opt_out_available": true
+      },
+      "environmental_accounting_ref": null,
+      "truthbeacon_interop": null,
+      "created_at": "2026-12-06T05:30:00-05:00",
+      "updated_at": "2026-12-06T05:30:00-05:00",
+      "notes": "EXAMPLE DATA. Invented for the Phase Two prototype to show the record shape. Not a real investigation."
+    },
+    {
+      "schema_version": "0.1.0",
+      "finding_id": "example-finding-004",
+      "claim_text": "[EXAMPLE] The harbor lamp is a symbol of welcome.",
+      "corpus": null,
+      "gold_label": null,
+      "epistemic_class": "speculation_or_interpretation",
+      "verdict": {
+        "status": "not_enough_info",
+        "tier": "intake",
+        "condition": null,
+        "verifier": {
+          "agent_id": "fixture-no-model",
+          "agent_type": "software",
+          "display_name": "Example fixture (no model or agent was run)",
+          "model_family": null,
+          "model_version": null,
+          "quantization": null,
+          "prompt_hash": null,
+          "role": "other"
+        },
+        "confidence": null
+      },
+      "provenance_id": "example-prov-004",
+      "cited_source_ids": [
+        "example-source-a"
+      ],
+      "contradictions": [],
+      "gaps": [
+        "No example text says what the lamp means."
+      ],
+      "remaining_uncertainty": "This is an interpretation. It is kept apart from measurements and is not a finding of fact.",
+      "minority_views": [
+        "Reading 1: the lamp is a signal for ships.",
+        "Reading 2: the lamp is decoration."
+      ],
+      "consent": {
+        "human_data_involved": false,
+        "consent_status": "not_applicable",
+        "opt_out_available": true
+      },
+      "environmental_accounting_ref": null,
+      "truthbeacon_interop": null,
+      "created_at": "2026-12-06T05:30:00-05:00",
+      "updated_at": "2026-12-06T05:30:00-05:00",
+      "notes": "EXAMPLE DATA. Invented for the Phase Two prototype to show the record shape. Not a real investigation."
+    }
+  ],
+  "provenance": [
+    {
+      "schema_version": "0.1.0",
+      "provenance_id": "example-prov-001",
+      "finding_id": "example-finding-001",
+      "created_at": "2026-12-06T05:30:00-05:00",
+      "updated_at": "2026-12-06T05:30:00-05:00",
+      "sources": [
+        {
+          "source_id": "example-source-a",
+          "identity": {
+            "display_name": "Example A (invented text)",
+            "uri": null,
+            "publisher": null,
+            "identifier_type": "example-fixture",
+            "identifier_value": "example-source-a",
+            "license": "Invented for this prototype; no outside rights involved.",
+            "accessed_locator": "whole text",
+            "archive_uri": null
+          },
+          "retrieved_at": "2026-12-06T05:30:00-05:00",
+          "retrieval_method": "inline fixture (no retrieval happened)",
+          "content_hash": {
+            "algorithm": "sha-256",
+            "value": "d988726a85ea7b3b1d083fd51861bffa394beccc2456bfc0dd3d8965e1ce598b",
+            "canonicalization": "utf-8, exact string"
+          }
+        }
+      ],
+      "chain_of_custody": [
+        {
+          "step_id": "example-prov-001-s1",
+          "sequence": 1,
+          "activity": "hash",
+          "agent": {
+            "agent_id": "fixture-no-model",
+            "agent_type": "software",
+            "display_name": "Example fixture (no model or agent was run)",
+            "model_family": null,
+            "model_version": null,
+            "quantization": null,
+            "prompt_hash": null,
+            "role": "other"
+          },
+          "started_at": "2026-12-06T05:30:00-05:00",
+          "ended_at": "2026-12-06T05:30:00-05:00",
+          "input_hashes": [],
+          "output_hash": null,
+          "notes": "SHA-256 of each example string computed when the fixture was built."
+        }
+      ],
+      "verification": {
+        "status": "supports",
+        "tier": "single_model",
+        "verifier": {
+          "agent_id": "fixture-no-model",
+          "agent_type": "software",
+          "display_name": "Example fixture (no model or agent was run)",
+          "model_family": null,
+          "model_version": null,
+          "quantization": null,
+          "prompt_hash": null,
+          "role": "other"
+        },
+        "confidence": null,
+        "label_note": "EXAMPLE DATA. Invented for the Phase Two prototype to show the record shape. Not a real investigation."
+      },
+      "epistemic_class": "empirical_measurement",
+      "consent": {
+        "human_data_involved": false,
+        "consent_status": "not_applicable",
+        "opt_out_available": true
+      },
+      "environmental_accounting": {
+        "measured": false,
+        "method": "unmeasured (example fixture)",
+        "method_version": null,
+        "energy_kwh_estimate": null,
+        "co2e_kg_estimate": null,
+        "duration_seconds": null,
+        "hardware_description": null,
+        "notes": "No energy figure exists for this example. Not measured does not mean zero."
+      },
+      "notes": "EXAMPLE DATA. Invented for the Phase Two prototype to show the record shape. Not a real investigation."
+    },
+    {
+      "schema_version": "0.1.0",
+      "provenance_id": "example-prov-002",
+      "finding_id": "example-finding-002",
+      "created_at": "2026-12-06T05:30:00-05:00",
+      "updated_at": "2026-12-06T05:30:00-05:00",
+      "sources": [
+        {
+          "source_id": "example-source-a",
+          "identity": {
+            "display_name": "Example A (invented text)",
+            "uri": null,
+            "publisher": null,
+            "identifier_type": "example-fixture",
+            "identifier_value": "example-source-a",
+            "license": "Invented for this prototype; no outside rights involved.",
+            "accessed_locator": "whole text",
+            "archive_uri": null
+          },
+          "retrieved_at": "2026-12-06T05:30:00-05:00",
+          "retrieval_method": "inline fixture (no retrieval happened)",
+          "content_hash": {
+            "algorithm": "sha-256",
+            "value": "d988726a85ea7b3b1d083fd51861bffa394beccc2456bfc0dd3d8965e1ce598b",
+            "canonicalization": "utf-8, exact string"
+          }
+        },
+        {
+          "source_id": "example-source-b",
+          "identity": {
+            "display_name": "Example B (invented text)",
+            "uri": null,
+            "publisher": null,
+            "identifier_type": "example-fixture",
+            "identifier_value": "example-source-b",
+            "license": "Invented for this prototype; no outside rights involved.",
+            "accessed_locator": "whole text",
+            "archive_uri": null
+          },
+          "retrieved_at": "2026-12-06T05:30:00-05:00",
+          "retrieval_method": "inline fixture (no retrieval happened)",
+          "content_hash": {
+            "algorithm": "sha-256",
+            "value": "67a46f547d3b53d71511654b9f6b6addc4403bae255c6e9ef0bef35441c3ca06",
+            "canonicalization": "utf-8, exact string"
+          }
+        }
+      ],
+      "chain_of_custody": [
+        {
+          "step_id": "example-prov-002-s1",
+          "sequence": 1,
+          "activity": "hash",
+          "agent": {
+            "agent_id": "fixture-no-model",
+            "agent_type": "software",
+            "display_name": "Example fixture (no model or agent was run)",
+            "model_family": null,
+            "model_version": null,
+            "quantization": null,
+            "prompt_hash": null,
+            "role": "other"
+          },
+          "started_at": "2026-12-06T05:30:00-05:00",
+          "ended_at": "2026-12-06T05:30:00-05:00",
+          "input_hashes": [],
+          "output_hash": null,
+          "notes": "SHA-256 of each example string computed when the fixture was built."
+        }
+      ],
+      "verification": {
+        "status": "contested",
+        "tier": "cross_checked",
+        "verifier": {
+          "agent_id": "fixture-no-model",
+          "agent_type": "software",
+          "display_name": "Example fixture (no model or agent was run)",
+          "model_family": null,
+          "model_version": null,
+          "quantization": null,
+          "prompt_hash": null,
+          "role": "other"
+        },
+        "confidence": null,
+        "label_note": "EXAMPLE DATA. Invented for the Phase Two prototype to show the record shape. Not a real investigation."
+      },
+      "epistemic_class": "empirical_measurement",
+      "consent": {
+        "human_data_involved": false,
+        "consent_status": "not_applicable",
+        "opt_out_available": true
+      },
+      "environmental_accounting": {
+        "measured": false,
+        "method": "unmeasured (example fixture)",
+        "method_version": null,
+        "energy_kwh_estimate": null,
+        "co2e_kg_estimate": null,
+        "duration_seconds": null,
+        "hardware_description": null,
+        "notes": "No energy figure exists for this example. Not measured does not mean zero."
+      },
+      "notes": "EXAMPLE DATA. Invented for the Phase Two prototype to show the record shape. Not a real investigation."
+    },
+    {
+      "schema_version": "0.1.0",
+      "provenance_id": "example-prov-003",
+      "finding_id": "example-finding-003",
+      "created_at": "2026-12-06T05:30:00-05:00",
+      "updated_at": "2026-12-06T05:30:00-05:00",
+      "sources": [
+        {
+          "source_id": "example-source-c",
+          "identity": {
+            "display_name": "Example C (invented text)",
+            "uri": null,
+            "publisher": null,
+            "identifier_type": "example-fixture",
+            "identifier_value": "example-source-c",
+            "license": "Invented for this prototype; no outside rights involved.",
+            "accessed_locator": "whole text",
+            "archive_uri": null
+          },
+          "retrieved_at": "2026-12-06T05:30:00-05:00",
+          "retrieval_method": "inline fixture (no retrieval happened)",
+          "content_hash": {
+            "algorithm": "sha-256",
+            "value": "da01a867bd09e8801f05637c7e118cc046e767dfbf000e2075bb14d9d934357f",
+            "canonicalization": "utf-8, exact string"
+          }
+        }
+      ],
+      "chain_of_custody": [
+        {
+          "step_id": "example-prov-003-s1",
+          "sequence": 1,
+          "activity": "hash",
+          "agent": {
+            "agent_id": "fixture-no-model",
+            "agent_type": "software",
+            "display_name": "Example fixture (no model or agent was run)",
+            "model_family": null,
+            "model_version": null,
+            "quantization": null,
+            "prompt_hash": null,
+            "role": "other"
+          },
+          "started_at": "2026-12-06T05:30:00-05:00",
+          "ended_at": "2026-12-06T05:30:00-05:00",
+          "input_hashes": [],
+          "output_hash": null,
+          "notes": "SHA-256 of each example string computed when the fixture was built."
+        }
+      ],
+      "verification": {
+        "status": "not_enough_info",
+        "tier": "single_model",
+        "verifier": {
+          "agent_id": "fixture-no-model",
+          "agent_type": "software",
+          "display_name": "Example fixture (no model or agent was run)",
+          "model_family": null,
+          "model_version": null,
+          "quantization": null,
+          "prompt_hash": null,
+          "role": "other"
+        },
+        "confidence": null,
+        "label_note": "EXAMPLE DATA. Invented for the Phase Two prototype to show the record shape. Not a real investigation."
+      },
+      "epistemic_class": "empirical_measurement",
+      "consent": {
+        "human_data_involved": false,
+        "consent_status": "not_applicable",
+        "opt_out_available": true
+      },
+      "environmental_accounting": {
+        "measured": false,
+        "method": "unmeasured (example fixture)",
+        "method_version": null,
+        "energy_kwh_estimate": null,
+        "co2e_kg_estimate": null,
+        "duration_seconds": null,
+        "hardware_description": null,
+        "notes": "No energy figure exists for this example. Not measured does not mean zero."
+      },
+      "notes": "EXAMPLE DATA. Invented for the Phase Two prototype to show the record shape. Not a real investigation."
+    },
+    {
+      "schema_version": "0.1.0",
+      "provenance_id": "example-prov-004",
+      "finding_id": "example-finding-004",
+      "created_at": "2026-12-06T05:30:00-05:00",
+      "updated_at": "2026-12-06T05:30:00-05:00",
+      "sources": [
+        {
+          "source_id": "example-source-a",
+          "identity": {
+            "display_name": "Example A (invented text)",
+            "uri": null,
+            "publisher": null,
+            "identifier_type": "example-fixture",
+            "identifier_value": "example-source-a",
+            "license": "Invented for this prototype; no outside rights involved.",
+            "accessed_locator": "whole text",
+            "archive_uri": null
+          },
+          "retrieved_at": "2026-12-06T05:30:00-05:00",
+          "retrieval_method": "inline fixture (no retrieval happened)",
+          "content_hash": {
+            "algorithm": "sha-256",
+            "value": "d988726a85ea7b3b1d083fd51861bffa394beccc2456bfc0dd3d8965e1ce598b",
+            "canonicalization": "utf-8, exact string"
+          }
+        }
+      ],
+      "chain_of_custody": [
+        {
+          "step_id": "example-prov-004-s1",
+          "sequence": 1,
+          "activity": "hash",
+          "agent": {
+            "agent_id": "fixture-no-model",
+            "agent_type": "software",
+            "display_name": "Example fixture (no model or agent was run)",
+            "model_family": null,
+            "model_version": null,
+            "quantization": null,
+            "prompt_hash": null,
+            "role": "other"
+          },
+          "started_at": "2026-12-06T05:30:00-05:00",
+          "ended_at": "2026-12-06T05:30:00-05:00",
+          "input_hashes": [],
+          "output_hash": null,
+          "notes": "SHA-256 of each example string computed when the fixture was built."
+        }
+      ],
+      "verification": {
+        "status": "not_enough_info",
+        "tier": "intake",
+        "verifier": {
+          "agent_id": "fixture-no-model",
+          "agent_type": "software",
+          "display_name": "Example fixture (no model or agent was run)",
+          "model_family": null,
+          "model_version": null,
+          "quantization": null,
+          "prompt_hash": null,
+          "role": "other"
+        },
+        "confidence": null,
+        "label_note": "EXAMPLE DATA. Invented for the Phase Two prototype to show the record shape. Not a real investigation."
+      },
+      "epistemic_class": "speculation_or_interpretation",
+      "consent": {
+        "human_data_involved": false,
+        "consent_status": "not_applicable",
+        "opt_out_available": true
+      },
+      "environmental_accounting": {
+        "measured": false,
+        "method": "unmeasured (example fixture)",
+        "method_version": null,
+        "energy_kwh_estimate": null,
+        "co2e_kg_estimate": null,
+        "duration_seconds": null,
+        "hardware_description": null,
+        "notes": "No energy figure exists for this example. Not measured does not mean zero."
+      },
+      "notes": "EXAMPLE DATA. Invented for the Phase Two prototype to show the record shape. Not a real investigation."
+    }
+  ]
+}

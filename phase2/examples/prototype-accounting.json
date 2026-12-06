@@ -1,0 +1,11 @@
+{
+  "label": "Environmental accounting for this prototype page itself",
+  "measured": false,
+  "method": "unmeasured: no metering is running in this prototype",
+  "method_version": null,
+  "energy_kwh_estimate": null,
+  "co2e_kg_estimate": null,
+  "duration_seconds": null,
+  "hardware_description": null,
+  "notes": "Fields mirror the provenance schema's environmental_accounting. Nothing is measured yet. Not measured does not mean zero. CodeCarbon metering belongs to Phase One runs; whether it is applied here is an open owner question."
+}
