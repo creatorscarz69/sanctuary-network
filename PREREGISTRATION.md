@@ -1,6 +1,6 @@
 # Pre-registration: Cross-Model Source Verification (RQ1)
 
-**Author:** Boris [OWNER SURNAME TBD]  ·  **Date committed:** 2026-12-04 (America/New_York; first home-base commit)  ·  **Version:** 0.1 (draft)
+**Author:** Richard Paul Shover II  ·  **Date committed:** 2026-12-04 (America/New_York; first home-base commit)  ·  **Version:** 0.1 (draft)
 Commit this file before any test-split data is run. A fuller operational protocol, which must not override the hypotheses or analysis plan here, is in [`phases/phase-1-source-verification.md`](phases/phase-1-source-verification.md). Changes after that are logged at the bottom with a date and reason.
 
 ## 1. Research question

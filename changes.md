@@ -71,3 +71,4 @@ Existing historical sections above were not rewritten. This batch adds a propose
 
 ## 2026-12-06
 - ADR-0013: owner confirmed MOS is Seer-facing; no paywalls in MOS.
+- ADR-0014: owner name Richard Paul Shover II; Phase Two in parallel, start week pending.

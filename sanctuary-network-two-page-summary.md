@@ -1,6 +1,6 @@
 # The Sanctuary Network
 ## Accountable, Energy-Measured Multi-Agent Verification of Knowledge Claims
-*Two-page research summary for academic reviewers · Boris [surname] · Pre-prototype, December 2026 · Draft for feedback*
+*Two-page research summary for academic reviewers · Richard Paul Shover II · Pre-prototype, December 2026 · Draft for feedback*
 
 ### 1. The problem
 Large language models now summarize history and science for millions of people, but they routinely attach claims to the wrong sources, invent citations, and present contested interpretations as settled. Users usually cannot see where a claim came from, whether independent systems agree, or what it cost in energy to produce. There is no widely used, open method that (a) checks a claim against its primary source, (b) records the chain of evidence in a standard provenance format, and (c) reports the compute and energy spent doing so.

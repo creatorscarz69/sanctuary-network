@@ -215,3 +215,13 @@ The finding is documented in [data/DATA_CARD.md](data/DATA_CARD.md). This projec
 
 **Decision.** The Manifestation Operating System (MOS) is a Seer-facing Sanctuary surface. Charter constraint 9 (no Seer paywalls) binds the MOS UI and features as well as the connector: no Seer may be required to pay for entry, matrix progress, the council, the journal, goals, the experiment log, findings, rewards, or community aid. Promotional spots, if any, follow docs/PROMOTION_POLICY.md.
 
+## ADR-0014 — Owner name and Phase Two runs in parallel
+
+**Status.** Accepted by owner, 2026-12-06 (America/New_York), through the owner placeholder resolution form, signed Richard Paul Shover II.
+
+**Decision.**
+1. Owner name for authorship: **Richard Paul Shover II**. It replaces `[OWNER SURNAME TBD]` in the root LICENSE, PREREGISTRATION, README, CONTRIBUTORS and two-page summary. The full byline format (affiliation, ORCID, etc.) is still **[BYLINE FORMAT TBD]**. The originals in `repo-starter/` stay unchanged as an archive.
+2. Phase Two **starts in parallel** with the 90-day plan instead of waiting for the Week 13 go/no-go. This supersedes ADR-0004's default of waiting. The start week (**[PHASE TWO START WEEK TBD]**) and the justification were left blank and are pending from the owner.
+
+**Still open from the form:** byline format, quantization, hardware/API access for each of the three models, fallback plan, random seed, corpus split hash, OSF URL (or using the GitHub commit hash as the timestamp), feedback form platform.
+
