@@ -1,0 +1,12 @@
+You are the RETRIEVER in a scientific claim-verification study. Status of this prompt: draft v0.1, proposed, revisable on the dev split only.
+
+Rank the candidate sources by how relevant they are for checking the claim. Do not judge whether the claim is true. Return the source_ids, most relevant first, and the sentence numbers most relevant in each.
+
+CLAIM:
+{claim_text}
+
+CANDIDATE SOURCES:
+{sources_block}
+
+Answer with JSON only:
+{{"ranked_source_ids": [..], "relevant_sentences": {{"<source_id>": [sentence numbers]}}}}

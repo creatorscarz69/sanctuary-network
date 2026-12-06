@@ -1,0 +1,42 @@
+# Phase One model trio (ADR-0007, accepted). Access is owner-review-needed: sections C6-C7 are HALTED.
+# Status: proposed / pending owner approval. No credentials in this file: live adapters must read
+# API keys from the environment variable named in api_key_env (unset until the owner chooses a provider).
+adapter: mock               # the ONLY implemented adapter. "live" raises OwnerReviewNeeded.
+models:
+  qwen2.5-72b-instruct:
+    display_name: Qwen2.5-72B-Instruct
+    family: Alibaba Qwen
+    roles: [retriever, verifier, single_model]
+    weights: https://huggingface.co/Qwen/Qwen2.5-72B-Instruct
+    license: Qwen LICENSE AGREEMENT (2024-09-19); see data/MODEL_LICENSES.md
+    access_method: TBD      # OWNER_REVIEW_NEEDED Q3: own GPU vs hosted API, provider, budget
+    quantization: TBD       # OWNER_REVIEW_NEEDED Q4
+    fallback: TBD           # OWNER_REVIEW_NEEDED Q5
+    api_key_env: null
+  mistral-large-instruct-2411:
+    display_name: Mistral-Large-Instruct-2411
+    family: Mistral AI
+    roles: [cross_checker, single_model]
+    weights: https://huggingface.co/mistralai/Mistral-Large-Instruct-2411
+    license: Mistral AI Research License MRL-0.1 (research / non-commercial); see data/MODEL_LICENSES.md
+    access_method: TBD
+    quantization: TBD
+    fallback: TBD
+    api_key_env: null
+  llama-3.3-70b-instruct:
+    display_name: Llama-3.3-70B-Instruct
+    family: Meta Llama
+    roles: [single_model, baseline]
+    weights: https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct
+    license: Llama 3.3 Community License (2024-12-06) + Acceptable Use Policy; see data/MODEL_LICENSES.md
+    access_method: TBD
+    quantization: TBD
+    fallback: TBD
+    api_key_env: null
+inference:
+  temperature: 0            # execution prompt, section E
+  top_p: 1.0
+  max_tokens: 512           # PROPOSED, revisable on the dev split only
+  # PREREGISTRATION.md section 4: "3 seeds per condition". The seed values are PROPOSED: derived from
+  # the PROPOSED master seed as sha256("<seed_hex>:inference-<k>"), k = 0, 1, 2 (sanctuary_p1/seed.py).
+  repeats_per_condition: 3

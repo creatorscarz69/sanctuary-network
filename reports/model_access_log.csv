@@ -1,0 +1,4 @@
+checked_at,model_name,access_method,quantization,fallback,latency_test,cost_estimate,test_inference,notes
+2026-12-06T05:28:21-05:00,Qwen2.5-72B-Instruct,TBD,TBD,TBD,BLOCKED owner-review-needed (no access method chosen),BLOCKED owner-review-needed (provider/budget not chosen),BLOCKED owner-review-needed,"box: 8 CPU threads, 15.6 GiB RAM, GPU tool nvidia-smi absent"
+2026-12-06T05:28:21-05:00,Mistral-Large-Instruct-2411,TBD,TBD,TBD,BLOCKED owner-review-needed (no access method chosen),BLOCKED owner-review-needed (provider/budget not chosen),BLOCKED owner-review-needed,"box: 8 CPU threads, 15.6 GiB RAM, GPU tool nvidia-smi absent"
+2026-12-06T05:28:21-05:00,Llama-3.3-70B-Instruct,TBD,TBD,TBD,BLOCKED owner-review-needed (no access method chosen),BLOCKED owner-review-needed (provider/budget not chosen),BLOCKED owner-review-needed,"box: 8 CPU threads, 15.6 GiB RAM, GPU tool nvidia-smi absent"

@@ -19,3 +19,13 @@ __pycache__/
 secrets/
 id_rsa
 id_ed25519
+
+# Phase One (v0.4.0)
+# Upstream downloads (SciFact tarball and extracted files); fetch with `make data`.
+data/external/
+# Run outputs (dry runs and later runs); summaries are copied into reports/ when needed.
+runs/
+emissions.csv
+.pytest_cache/
+# Owner execution prompt relayed by an agent: kept local like the other handoff notes (ADR-0002).
+handoff/PHASE_ONE_EXECUTION_PROMPT.md

@@ -1,0 +1,5 @@
+# STATUS: PROPOSED — NOT OWNER-CONFIRMED. Do not treat as the locked pre-registration seed.
+# Generated: 2026-12-06T05:22:13-05:00 (box clock, America/New_York) with: openssl rand -hex 32
+# seed_sha256 is SHA-256 of the 64 hex characters below, as UTF-8, no trailing newline.
+seed_hex=6372ce5c0bed1f92de4f4e30bf6cd3df0ac6178cb75115d8c93d7f0f0d4a1ee7
+seed_sha256=5f2b74244621f48112810fde7b05e2016f55d7326aa90dac529e4aa6044159b8

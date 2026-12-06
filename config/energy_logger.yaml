@@ -1,0 +1,18 @@
+# CodeCarbon energy logging for every model call (Phase One prompt, section C8).
+# Charter non-negotiable 7: environmental accounting is required from the first experiment.
+# Status: proposed / pending owner approval.
+enabled: true
+tool: codecarbon            # https://codecarbon.io/ ; version recorded per run from the installed package
+tracker: offline            # offline: no network calls for geolocation or the CodeCarbon API
+# PROPOSED default, owner-review-needed: the country of the hardware that will run inference.
+# Hosting is undecided (OWNER_REVIEW_NEEDED.md, Q3), so "USA" is a placeholder for the box/owner
+# location, not a fact about the final inference hardware. Override with env SANCTUARY_CODECARBON_COUNTRY.
+country_iso_code: USA
+measure_power_secs: 1
+tracking_mode: process      # attribute energy to this process rather than the whole machine
+granularity: per_claim_per_condition   # one tracker per (condition, model or pipeline, claim)
+output_subdir: energy       # CSV logs go to runs/<run_id>/energy/ (runs/ is gitignored)
+log_level: error
+# If CodeCarbon fails, records carry measured: false and null quantities. Zero is never reported as "free".
+# On this box CodeCarbon cannot read RAPL counters, so it falls back to a CPU-load/TDP estimate;
+# every figure is therefore an estimate and is labelled with the method and hardware description.

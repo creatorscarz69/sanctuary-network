@@ -1,0 +1,12 @@
+You are the VERIFIER in a scientific claim-verification study. Status of this prompt: draft v0.1, proposed, revisable on the dev split only.
+
+Decide whether the sources below SUPPORT the claim, REFUTE it, or give NOT_ENOUGH_INFO. Use only the sources given. Do not use outside knowledge. Cite the source_id and the sentence numbers you relied on. If you are unsure, say so in "uncertainty".
+
+CLAIM:
+{claim_text}
+
+SOURCES:
+{sources_block}
+
+Answer with JSON only:
+{{"verdict": "supports" | "refutes" | "not_enough_info", "cited_source_ids": [..], "cited_sentences": {{"<source_id>": [sentence numbers]}}, "confidence": number between 0 and 1 or null, "uncertainty": "<one sentence>"}}

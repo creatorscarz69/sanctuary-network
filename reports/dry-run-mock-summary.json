@@ -1,0 +1,37 @@
+{
+  "WARNING": "MOCK DRY RUN. Verdicts are deterministic placeholders. They are NOT results and must not be scored or reported.",
+  "run_id": "dryrun-20261206T052852-0500",
+  "is_mock": true,
+  "git_commit": "0a85e85969d7208af9684d219404a5132f2277cc",
+  "split_sha256": "b3bb8716e469cca91df4107491aed0bdc9aae06768ad19a6f9dfaf086fcc255d",
+  "seed_sha256": "5f2b74244621f48112810fde7b05e2016f55d7326aa90dac529e4aa6044159b8",
+  "seed_status": "PROPOSED",
+  "split_name": "dev",
+  "prompt_version": "v0.1",
+  "claims_per_condition": {
+    "C1": 5,
+    "C2": 5,
+    "C3": 5
+  },
+  "claim_ids": [
+    "scifact:393",
+    "scifact:81",
+    "scifact:223",
+    "scifact:267",
+    "scifact:941"
+  ],
+  "traces": 25,
+  "model_calls": 45,
+  "parse_failures": [],
+  "schema_errors": {},
+  "prov_problems": [],
+  "prov_triples_file": "provenance.ttl",
+  "energy_measured_every_trace": true,
+  "energy_csv_files": 5,
+  "energy_kwh_total_estimate": 4.336148094472065e-07,
+  "gold_label_leaks": [],
+  "gold_labels_read_during_inference": false,
+  "verdict_digest": "f6b5bdcd893970024541ad4609717dfb9f4364572e649c3d471374cbbce30438",
+  "temperature": 0,
+  "ok": true
+}

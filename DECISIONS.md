@@ -236,3 +236,21 @@ The finding is documented in [data/DATA_CARD.md](data/DATA_CARD.md). This projec
 
 **Consequences.** The byline is no longer an open owner question. ORCID or other identifiers were not supplied and are not invented.
 
+## ADR-0016 — Phase One infrastructure with mock adapters; proposed seed and split
+
+- **Date:** 2026-12-06
+- **Status:** proposed / pending owner approval. Carries out the owner-approved *Phase One Agent Execution Prompt v1.0* (2026-12-06) as far as the open owner decisions allow.
+
+**Context.** The execution prompt asks for pre-registration finalization (A), Corpus A/B preparation (B), model access, quantization and CodeCarbon (C), condition runners, schemas and a PROV-O exporter (D), a dry run and reproducibility (E), and docs (F). The owner has not yet decided how the models run, the quantization, the fallback, the seed and timestamp route, the feedback platform, or the Corpus B claim list. The prompt's own rule says: halt only the blocked subsection, label it owner-review-needed, and continue. The owner also directed "progressive movement": roll into the next unblocked subsection without waiting.
+
+**Decision.**
+1. **A.** Generate a master seed with `openssl rand -hex 32` into `data/PROPOSED_SEED.txt` with its SHA-256, and build the split and its hash. Both are marked PROPOSED. PREREGISTRATION.md keeps `[SEED TBD]` / `[SPLIT FILE HASH TBD]`, is **not** locked, and no `preregistration-v1.0` tag or archive upload is made.
+2. **B.** Download Corpus A from the official SciFact release (tarball hash recorded) into gitignored `data/external/`. Re-check the upstream `LICENSE.md` (unchanged: CC BY 4.0 claims, ODC-By 1.0 abstracts, Apache-2.0 code). Commit only claim IDs, procedure, and hashes. Proposed sampling: 300 claims from labelled train+dev, stratified by label, 100 dev / 200 test. Corpus B gets templates and blank gold-label sheets only (blocked on the owner's list).
+3. **C.** C6–C7 halted with BLOCKED rows in `reports/model_access_log.csv`. C8 done: CodeCarbon offline tracker around every call group, configured in `config/energy_logger.yaml`.
+4. **D.** Runners for C1/C2/C3, the records builder, JSON Schema 2020-12 validation of the existing schemas, and a PROV-O Turtle exporter, all running through **mock** adapters that are deterministic and labelled as mock everywhere. A `live` adapter exists only to refuse with `OwnerReviewNeeded`.
+5. **E.** 5-claim-per-condition dev dry run (mock). The split was rebuilt identically in separate processes, the dry-run prompt/response/verdict digest is identical across runs, temperature is 0, `requirements-lock.txt` comes from `pip freeze`, and pytest passes. `scripts/reproduce.sh` mirrors `make reproduce`, because this box has no `make`.
+6. **F.** OWNER_REVIEW_NEEDED.md, docs/PHASE_ONE_INFRASTRUCTURE.md, reports/week0-infrastructure-complete.md, and this ADR.
+
+**Conflicts with the execution prompt, resolved in favour of the charter, the pre-registration, or truthfulness.** C1 runs all three single models (PREREGISTRATION §4), not only Llama. There is no train split (the pre-registration says dev/test). No LOCKED status, no tags, and no "infrastructure complete" commit message, because live inference and the lock are still blocked. "Week 0" is recorded as a partial pre-Week-1 row. The existing schema file names are kept. Details are in OWNER_REVIEW_NEEDED.md.
+
+**Consequences.** Week 1 can start on pre-registration confirmation and the feedback form as soon as the owner answers Q5/Q6. Model work (Week 3) needs Q2–Q4. Switching from mock to live is an adapter change, not a rewrite. Mock outputs must never be scored or reported.

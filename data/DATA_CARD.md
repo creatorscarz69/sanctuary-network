@@ -3,7 +3,7 @@
 **Status:** verified against primary sources on 2026-12-04 (America/New_York).  
 **Card maintained for The Sanctuary Network by:** Richard Paul Shover II (writing as Boris Scarz Sanctuary Wolf), Independent Researcher, The Sanctuary Network. (SciFact itself is by Wadden et al., 2020; see the attribution below.)  
 **Corpus:** Phase One Corpus A, a fixed subset of about 300 claims from SciFact (exact subset, split, and `[SEED TBD]` still to be recorded in [PREREGISTRATION.md](../PREREGISTRATION.md)).  
-**This repository does not yet redistribute SciFact files.** When a subset is added, it must carry the attribution below and the asset-specific licenses in this card.
+**This repository does not redistribute SciFact text.** Since v0.4.0 it commits only claim IDs, the split procedure, and file hashes (`data/scifact_split.json`). The SciFact files are downloaded into gitignored `data/external/`. When a subset is added, it must carry the attribution below and the asset-specific licenses in this card.
 
 ---
 
@@ -82,3 +82,12 @@ Also retain attribution required by CC BY 4.0 and ODC-By 1.0 when redistributing
 - **Promotional spots** for the owner's manuscripts (ADR-0011, [docs/PROMOTION_POLICY.md](../docs/PROMOTION_POLICY.md)) must never appear inside this experiment or its outputs, as a conservative rule while the Hugging Face `cc-by-nc-2.0` tag remains inconsistent with the official `LICENSE.md`.
 - **Seer rewards and revenue.** A later Seer monetary-rewards program would be a commercial activity. It is **not** blocked by SciFact’s official data licenses, but it **is** in tension with the Phase One cross-checker, which is under the Mistral AI Research License (research / non-commercial use only, unless a separate commercial license is obtained). Any revenue must also obey the owner rule of **no Seer paywalls**: Seers never pay to enter, progress, or receive rewards or aid; revenue must come from elsewhere. See [phases/phase-2-accessible-sanctuary.md](../phases/phase-2-accessible-sanctuary.md) and [CHARTER.md](../CHARTER.md).
 - Test-set labels are not public in the official release; official test evaluation is through the SciFact leaderboard. The 90-day plan’s fixed subset must respect that (do not invent or scrape hidden test labels).
+
+---
+
+## Phase One preparation (2026-12-06, America/New_York; ADR-0016)
+
+- **Source used:** the official release tarball named in the upstream README, https://scifact.s3-us-west-2.amazonaws.com/release/latest/data.tar.gz, downloaded 2026-12-06 05:21 (America/New_York). SHA-256 `11c621288d41ac144d29b13b0f8503b3820b7d6e8b1f6ff24dff335c196d76be`. Stored in gitignored `data/external/scifact/`. Per-file hashes are recorded in `data/scifact_split.json`.
+- **License re-check:** `LICENSE.md` fetched the same minute from https://raw.githubusercontent.com/allenai/scifact/master/LICENSE.md (SHA-256 `56ee69bc639cbab8f0b2e4b67091ec5e9390aa99a1d65f0a35e4274686c9a806`). Its terms are unchanged from the 2026-12-04 check: claims CC BY 4.0, abstracts ODC-By 1.0, code Apache-2.0. Compliance: attribution is kept here and in the split file, no license notices are removed, and no SciFact text is committed.
+- **Counts observed in the release:** claims_train 809 (304 NEI / 332 SUPPORT / 173 CONTRADICT at claim level), claims_dev 300 (112 / 124 / 64), claims_test 300 with no labels. No claim mixes SUPPORT and CONTRADICT evidence. corpus.jsonl has 5,183 abstracts, and every cited doc is present.
+- **Proposed subset (not owner-confirmed):** 300 claims from labelled train+dev, stratified by label (113 NEI / 123 supports / 64 refutes), split into 100 dev / 200 test using the PROPOSED seed. See `data/scifact_split.manifest.json` and OWNER_REVIEW_NEEDED.md Q5 and Q8.

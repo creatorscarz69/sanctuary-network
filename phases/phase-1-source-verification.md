@@ -154,6 +154,9 @@ Additional protocol risks:
 
 ## 10. Open questions for Boris
 
+As of v0.4.0 (2026-12-06) the consolidated, current list is [OWNER_REVIEW_NEEDED.md](../OWNER_REVIEW_NEEDED.md). The infrastructure is described in [docs/PHASE_ONE_INFRASTRUCTURE.md](../docs/PHASE_ONE_INFRASTRUCTURE.md).
+
+
 1. ~~Byline~~ Resolved 2026-12-06 (ADR-0015): Richard Paul Shover II (writing as Boris Scarz Sanctuary Wolf), Independent Researcher, The Sanctuary Network. Contact email: scarzfrmgod@gmail.com.
 2. What quantization, and which hardware or API access, should be used for the three selected models? ([QUANTIZATION TBD], [HARDWARE / API ACCESS TBD])
 3. Please confirm that the confirmatory metric is the pre-registration's contradiction-detection **macro-F1** on Corpus A, and how to treat the 90-day plan's slightly shorter wording.

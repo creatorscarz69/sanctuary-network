@@ -30,6 +30,7 @@
 ## Weekly milestones
 | Week | Dates (approx.) | Milestone | Done when |
 |---|---|---|---|
+| 0 (pre-Week 1, added 2026-12-06) | Dec 6 | Phase One infrastructure (execution prompt v1.0, ADR-0016): proposed seed and split, Corpus A loader and data-card check, CodeCarbon, C1–C3 runners, PROV-O exporter, tests, all with **mock** model adapters. | **Partial.** Mock dry run passes; model access, the pre-registration lock, and Corpus B are blocked on owner answers (`OWNER_REVIEW_NEEDED.md`). |
 | 1 | Dec 7–13 | Lock scope. Write a one-page pre-registration (RQ1, hypotheses, metrics, analysis plan). Create the public repo with LICENSE, README, CONTRIBUTING, CODE_OF_CONDUCT. | Pre-registration committed with a timestamp (optionally registered on OSF). |
 | 2 | Dec 14–20 | Publish the feedback form (questions in `sanctuary-network-feedback-form-questions.md`). Post the 2-page summary in the repo. Download Corpus A and check its license. | Form link live; Corpus A loader and data card committed. |
 | 3 | Dec 21–27 | *Light (holidays).* Set up local model serving; run a smoke test on 10 claims per model; install energy metering. | Smoke-test log committed. |

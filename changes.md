@@ -73,3 +73,9 @@ Existing historical sections above were not rewritten. This batch adds a propose
 - ADR-0013: owner confirmed MOS is Seer-facing; no paywalls in MOS.
 - ADR-0014: owner name Richard Paul Shover II; Phase Two in parallel, start week pending.
 - 2026-12-06 — ADR-0015: byline confirmed by the owner as Richard Paul Shover II (writing as Boris Scarz Sanctuary Wolf), Independent Researcher, The Sanctuary Network (legal name and declared pen name). repo-starter/ unchanged.
+
+## 2026-12-06 (America/New_York) — v0.4.0 Phase One infrastructure (mock adapters)
+
+- Carried out the owner-approved Phase One execution prompt v1.0 as far as open owner decisions allow (ADR-0016). Code, configs, tests, a proposed seed and split, Corpus B templates, and docs were added. Existing documents were not rewritten, except for the pointers listed in CHANGELOG 0.4.0.
+- Halted and listed in `OWNER_REVIEW_NEEDED.md`: model access, quantization and fallback; live inference; the pre-registration lock; archive upload; Corpus B claims.
+- Committed locally only. Not pushed, not uploaded.

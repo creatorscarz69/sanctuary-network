@@ -5,6 +5,24 @@ The academic rewrite of the original proposal is documented separately in [chang
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versioning follows [SemVer](https://semver.org/). Dates are in America/New_York.
 
+## [0.4.0] - 2026-12-06
+
+Phase One infrastructure (execution prompt v1.0), **mock adapters only**. Proposed / pending owner approval (ADR-0016). Committed locally; not pushed.
+
+### Added
+- `sanctuary_p1/` package: SciFact loader and seeded split, gold-free inputs, C1/C2/C3 runners, mock and (refusing) live adapters, CodeCarbon wrapper, records builder, JSON Schema 2020-12 validation, PROV-O Turtle exporter, dry run.
+- `data/PROPOSED_SEED.txt`, `data/scifact_split.json` and its manifest (PROPOSED; PREREGISTRATION.md not locked).
+- `data/corpus_b/` templates and blank gold-label sheets (Corpus B blocked on the owner's claim list).
+- `config/` (models, experiment, energy_logger), `scripts/`, `tests/`, `Makefile`, `requirements.txt`, `requirements-lock.txt`.
+- `OWNER_REVIEW_NEEDED.md`, `docs/PHASE_ONE_INFRASTRUCTURE.md`, `reports/model_access_log.csv` (BLOCKED rows), ADR-0016.
+
+### Changed
+- `.gitignore`: `data/external/`, `runs/`, CodeCarbon CSVs, pytest cache, and the relayed execution prompt.
+- DATA_CARD: Phase One preparation section. 90-day plan: pre-Week-1 infrastructure row (partial). README: status and Phase One infrastructure pointer. PREREGISTRATION change log: pointer to the proposed values (placeholders unchanged).
+
+### Blocked (owner-review-needed)
+- C6–C7 model access and quantization, live inference, the pre-registration lock and tag, archive upload, Corpus B.
+
 ## [0.3.3] - 2026-12-06
 - ADR-0015 (accepted by owner): byline confirmed as Richard Paul Shover II (writing as Boris Scarz Sanctuary Wolf), Independent Researcher, The Sanctuary Network. Applied to PREREGISTRATION, README, CONTRIBUTORS, LICENSE, DATA_CARD, the two-page summary, and the Phase One protocol; PREREGISTRATION gains a contact line.
 

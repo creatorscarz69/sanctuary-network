@@ -1,0 +1,27 @@
+{
+  "counts": {
+    "dev": 100,
+    "dev_by_label": {
+      "not_enough_info": 38,
+      "refutes": 21,
+      "supports": 41
+    },
+    "pool_by_label": {
+      "not_enough_info": 416,
+      "refutes": 237,
+      "supports": 456
+    },
+    "selected_by_label": {
+      "not_enough_info": 113,
+      "refutes": 64,
+      "supports": 123
+    },
+    "test": 200
+  },
+  "hash_command": "sha256sum data/scifact_split.json",
+  "seed_file": "data/PROPOSED_SEED.txt",
+  "seed_sha256": "5f2b74244621f48112810fde7b05e2016f55d7326aa90dac529e4aa6044159b8",
+  "split_file": "data/scifact_split.json",
+  "split_file_sha256": "b3bb8716e469cca91df4107491aed0bdc9aae06768ad19a6f9dfaf086fcc255d",
+  "status": "PROPOSED - not owner-confirmed; PREREGISTRATION.md not locked"
+}

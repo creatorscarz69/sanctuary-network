@@ -4,7 +4,7 @@ A distributed, environmentally accountable research and knowledge infrastructure
 
 **Core principle:** Difference is density, not rank.
 
-**Status:** v0.3.0 draft / pre-prototype (2026-12-04, America/New_York). No experiment code or results yet. Governance documents and schemas are **proposed, pending owner approval** unless an ADR is marked accepted. A negative result of the first experiment will be published.
+**Status:** v0.4.0 draft / pre-prototype (2026-12-06, America/New_York). Phase One infrastructure exists with **mock** model adapters only ([docs/PHASE_ONE_INFRASTRUCTURE.md](docs/PHASE_ONE_INFRASTRUCTURE.md)). There are no experiment results yet. Open owner decisions: [OWNER_REVIEW_NEEDED.md](OWNER_REVIEW_NEEDED.md). Governance documents and schemas are **proposed, pending owner approval** unless an ADR is marked accepted. A negative result of the first experiment will be published.
 
 **Author:** Richard Paul Shover II (writing as Boris Scarz Sanctuary Wolf), Independent Researcher, The Sanctuary Network  
 **Contact:** scarzfrmgod@gmail.com  

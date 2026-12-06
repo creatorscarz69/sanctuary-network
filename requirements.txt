@@ -1,0 +1,8 @@
+# Direct dependencies for sanctuary_p1 (Phase One infrastructure). Exact versions: requirements-lock.txt
+jsonschema>=4.23
+rfc3339-validator   # enables date-time format checks in jsonschema
+rfc3987             # enables uri format checks in jsonschema
+rdflib>=7.0
+pyyaml>=6.0
+codecarbon>=3.0
+pytest>=8.0
