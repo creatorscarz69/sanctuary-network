@@ -50,7 +50,7 @@ Recursive agent swarms, the living-language layer, biological/bioelectric resear
 | [docs/PROMOTION_POLICY.md](docs/PROMOTION_POLICY.md) | Occasional book-promotion spots (Phase Two surfaces only) |
 | [sanctuary-network-two-page-summary.md](sanctuary-network-two-page-summary.md) | Two-page research summary for reviewers |
 | [sanctuary-network-90-day-plan.md](sanctuary-network-90-day-plan.md) | 13-week plan |
-| [sanctuary-network-feedback-form-questions.md](sanctuary-network-feedback-form-questions.md) | Reviewer feedback form (form link not yet live) |
+| [sanctuary-network-feedback-form-questions.md](sanctuary-network-feedback-form-questions.md) | Reviewer feedback form (feedback runs on GitHub Discussions) |
 | [changes.md](changes.md) | Why the academic rewrite of the original proposal was made |
 | [handoff/original-proposal.txt](handoff/original-proposal.txt) | Original proposal (historical document of record) |
 | [repo-starter/](repo-starter/) | Original 2026-12-03 starter pack, preserved unchanged |
@@ -59,7 +59,7 @@ Documentation, annotations, and data we create are intended for CC BY 4.0, where
 
 ## How to help
 
-Critique is the most useful contribution right now. See [CONTRIBUTING.md](CONTRIBUTING.md). A feedback form will be linked here once it is published (questions are already in the form-questions file). Naming and acknowledgment are opt-in.
+Critique is the most useful contribution right now. See [CONTRIBUTING.md](CONTRIBUTING.md). Feedback happens in this repository's GitHub Discussions (see the Discussions tab) (questions are already in the form-questions file). Naming and acknowledgment are opt-in.
 
 Feedback form: [link to be added]  
 Contact: scarzfrmgod@gmail.com
@@ -81,7 +81,7 @@ These notes describe what is actually on disk or in public repos. They are not p
 - Owner surname (academic byline)
 - Quantization and hardware or API access for the three selected models
 - Pre-registration random seed and split-file hash
-- Feedback-form URL and (optional) OSF pre-registration
+- Pre-registration lock and Zenodo DOI (see OWNER_REVIEW_NEEDED.md)
 - Whether Phase Two construction waits for the Week 13 evidence gate or starts in parallel
 
 ## Licenses

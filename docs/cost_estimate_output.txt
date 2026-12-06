@@ -1,0 +1,10 @@
+claims: 300 Corpus A + 100 Corpus B (assumed alike) = 400
+avg input tokens per call (chars/4): {'verifier': 668, 'retriever': 628, 'cross_checker': 768}
+  scenario A: repeats=1 mistral=mistral-large-2512: ~$1.15  (total in 2.4M tok, out 0.40M tok)
+  scenario A: repeats=1 mistral=mistral-large-4: ~$1.40  (total in 2.4M tok, out 0.40M tok)
+  scenario A: repeats=3 mistral=mistral-large-2512: ~$3.46  (total in 7.3M tok, out 1.20M tok)
+  scenario A: repeats=3 mistral=mistral-large-4: ~$4.21  (total in 7.3M tok, out 1.20M tok)
+  scenario B: repeats=1 mistral=mistral-large-2512: ~$0.79  (total in 1.6M tok, out 0.26M tok)
+  scenario B: repeats=1 mistral=mistral-large-4: ~$0.96  (total in 1.6M tok, out 0.26M tok)
+  scenario B: repeats=3 mistral=mistral-large-2512: ~$2.38  (total in 4.9M tok, out 0.77M tok)
+  scenario B: repeats=3 mistral=mistral-large-4: ~$2.88  (total in 4.9M tok, out 0.77M tok)

@@ -1,6 +1,9 @@
-# Phase One model trio (ADR-0007, accepted). Access is owner-review-needed: sections C6-C7 are HALTED.
-# Status: proposed / pending owner approval. No credentials in this file: live adapters must read
-# API keys from the environment variable named in api_key_env (unset until the owner chooses a provider).
+# Phase One model trio (ADR-0007, accepted). Status: proposed / pending owner approval.
+# Owner decisions 2026-12-06 (ADR-0017): access = hosted API, undecided provider, NO spending and NO
+# accounts until funded ("lowest-cost path, free tiers acceptable"; there is no free path, see
+# docs/PROVIDER_CHECKS.md). Quantization default = full precision via API. Fallback default = the same
+# model from another provider, else stop and report; never a different family.
+# No credentials in this file: live adapters must read API keys from the environment variable named in api_key_env.
 adapter: mock               # the ONLY implemented adapter. "live" raises OwnerReviewNeeded.
 models:
   qwen2.5-72b-instruct:
@@ -9,9 +12,10 @@ models:
     roles: [retriever, verifier, single_model]
     weights: https://huggingface.co/Qwen/Qwen2.5-72B-Instruct
     license: Qwen LICENSE AGREEMENT (2024-09-19); see data/MODEL_LICENSES.md
-    access_method: TBD      # OWNER_REVIEW_NEEDED Q3: own GPU vs hosted API, provider, budget
-    quantization: TBD       # OWNER_REVIEW_NEEDED Q4
-    fallback: TBD           # OWNER_REVIEW_NEEDED Q5
+    access_method: TBD      # hosted API; provider not funded. Candidate: DeepInfra (US), $0.36 in / $0.40 out per 1M tokens (checked 2026-12-06)
+    quantization: TBD       # default = full precision requested. DeepInfra serves FP8: that would be a recorded deviation
+    fallback: same model from another provider, else stop and report (owner default); never another family
+    candidate_provider: {name: DeepInfra, region: US, precision_served: fp8, usd_per_1m_in: 0.36, usd_per_1m_out: 0.40, checked: "2026-12-06"}
     api_key_env: null
   mistral-large-instruct-2411:
     display_name: Mistral-Large-Instruct-2411
@@ -19,9 +23,13 @@ models:
     roles: [cross_checker, single_model]
     weights: https://huggingface.co/mistralai/Mistral-Large-Instruct-2411
     license: Mistral AI Research License MRL-0.1 (research / non-commercial); see data/MODEL_LICENSES.md
+    status: RETIRED on Mistral's API 2026-05-31 (deprecated 2026-02-27). PRE-REGISTRATION DEVIATION, see ADR-0018. Only the mock adapter may use this key.
     access_method: TBD
     quantization: TBD
-    fallback: TBD
+    fallback: same family only (owner rule). Substitute below is PROPOSED, NOT owner-approved.
+    proposed_substitutes:
+      - {id: mistral-large-2512, name: Mistral Large 3 (25.12), license: Apache-2.0 (weights), status: "deprecated since 2026-10-31; retires 2027-04-30", provider: Mistral API, region: EU, usd_per_1m_in: 0.50, usd_per_1m_out: 1.50, checked: "2026-12-06"}
+      - {id: mistral-large-4, name: Mistral Large 4 (26.10), license: "NOT VERIFIED", status: "current", provider: OpenRouter listing, usd_per_1m_in: 0.70, usd_per_1m_out: 2.10, checked: "2026-12-06"}
     api_key_env: null
   llama-3.3-70b-instruct:
     display_name: Llama-3.3-70B-Instruct
@@ -29,14 +37,15 @@ models:
     roles: [single_model, baseline]
     weights: https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct
     license: Llama 3.3 Community License (2024-12-06) + Acceptable Use Policy; see data/MODEL_LICENSES.md
-    access_method: TBD
+    access_method: TBD      # candidate: DeepInfra (US) meta-llama/Llama-3.3-70B-Instruct-Turbo, FP8, $0.10 in / $0.32 out per 1M tokens (checked 2026-12-06). It is the Turbo variant, not the exact pre-registered weights.
     quantization: TBD
-    fallback: TBD
+    fallback: same model from another provider, else stop and report (owner default); never another family
+    candidate_provider: {name: DeepInfra, region: US, precision_served: fp8, usd_per_1m_in: 0.10, usd_per_1m_out: 0.32, checked: "2026-12-06"}
     api_key_env: null
 inference:
-  temperature: 0            # execution prompt, section E
+  temperature: 0            # execution prompt, section E. Not bit-deterministic across hosts (docs/PROVIDER_CHECKS.md)
   top_p: 1.0
   max_tokens: 512           # PROPOSED, revisable on the dev split only
-  # PREREGISTRATION.md section 4: "3 seeds per condition". The seed values are PROPOSED: derived from
-  # the PROPOSED master seed as sha256("<seed_hex>:inference-<k>"), k = 0, 1, 2 (sanctuary_p1/seed.py).
+  # PREREGISTRATION.md section 4: "3 seeds per condition". The seed values are derived from the confirmed
+  # master seed as sha256("<seed_hex>:inference-<k>"), k = 0, 1, 2 (sanctuary_p1/seed.py).
   repeats_per_condition: 3

@@ -2,6 +2,7 @@
 
 **Suggested window:** Monday Dec 7, 2026 to Sunday Mar 7, 2027 (13 weeks). The holiday weeks are deliberately light. Dates are relative, so shift them as needed.
 **Single goal:** answer RQ1 with a public, reproducible result.
+**Phase Two:** has no fixed start week (owner decision 2026-12-06, ADR-0014 as amended). It progresses in parallel with these 13 weeks while the overall 90-day deadline (Sunday Mar 7, 2027) is held. The Week 13 result is an evaluation checkpoint, not a start gate for Phase Two.
 
 > **RQ1.** On a bounded corpus with human-annotated gold labels, does a pipeline in which 2–3 different language models independently check each other's source attributions identify correct sources and flag unsupported or contradicted claims more accurately than the best single model, and at what energy cost per claim?
 
@@ -30,7 +31,7 @@
 ## Weekly milestones
 | Week | Dates (approx.) | Milestone | Done when |
 |---|---|---|---|
-| 0 (pre-Week 1, added 2026-12-06) | Dec 6 | Phase One infrastructure (execution prompt v1.0, ADR-0016): proposed seed and split, Corpus A loader and data-card check, CodeCarbon, C1–C3 runners, PROV-O exporter, tests, all with **mock** model adapters. | **Partial.** Mock dry run passes; model access, the pre-registration lock, and Corpus B are blocked on owner answers (`OWNER_REVIEW_NEEDED.md`). |
+| 0 (pre-Week 1, added 2026-12-06) | Dec 6 | Phase One infrastructure (execution prompt v1.0, ADR-0016): proposed seed and split, Corpus A loader and data-card check, CodeCarbon, C1–C3 runners, PROV-O exporter, tests, all with **mock** model adapters. | **Partial.** Mock dry run passes. Seed and split are confirmed and recorded. Model access (no funds), the cross-checker substitution (Mistral-Large-Instruct-2411 retired), the pre-registration lock and Corpus B approval wait on the owner (`OWNER_REVIEW_NEEDED.md`). |
 | 1 | Dec 7–13 | Lock scope. Write a one-page pre-registration (RQ1, hypotheses, metrics, analysis plan). Create the public repo with LICENSE, README, CONTRIBUTING, CODE_OF_CONDUCT. | Pre-registration committed with a timestamp (optionally registered on OSF). |
 | 2 | Dec 14–20 | Publish the feedback form (questions in `sanctuary-network-feedback-form-questions.md`). Post the 2-page summary in the repo. Download Corpus A and check its license. | Form link live; Corpus A loader and data card committed. |
 | 3 | Dec 21–27 | *Light (holidays).* Set up local model serving; run a smoke test on 10 claims per model; install energy metering. | Smoke-test log committed. |
@@ -43,7 +44,7 @@
 | 10 | Feb 8–14 | Analysis: bootstrap confidence intervals, calibration, inter-model agreement, error taxonomy (≥30 errors examined by hand). | Results notebook plus figures. |
 | 11 | Feb 15–21 | Draft the preprint (6–8 pages): problem, related work, method, results, limitations, future directions (clearly marked speculative). | Full draft shared with reviewers. |
 | 12 | Feb 22–28 | Revise using reviewer feedback; ask one outside person to reproduce the results from the README. | Reproduction confirmed (or the issues found are fixed). |
-| 13 | Mar 1–7 | Post the preprint and tag release v1.0. Short write-up of results and next steps. Decide Phase 2 based on the evidence. | Preprint URL/DOI live; go/no-go note committed. |
+| 13 | Mar 1–7 | Post the preprint and tag release v1.0. Short write-up of results and next steps. Evaluate the RQ1 result as a checkpoint for the Phase Two work already in progress (not a start gate). | Preprint URL/DOI live; go/no-go note committed. |
 
 ## Phase-2 decision rule (Week 13)
 - **H1 supported:** extend to a third corpus, add a provenance query interface, and apply for small grants or compute credits with real results in hand.
@@ -68,13 +69,13 @@
 - **Energy metering:** CodeCarbon, https://codecarbon.io/ ; ML.ENERGY Initiative, https://ml.energy/ ; Hugging Face AI Energy Score, https://huggingface.github.io/AIEnergyScore/
 - **Compute credits (eligibility varies; usually needs an academic affiliation or partner):** NSF NAIRR, https://www.nsf.gov/focus-areas/ai/nairr ; NSF ACCESS, https://access-ci.org/ ; Google TPU Research Cloud, https://sites.research.google/trc/about/ ; AWS Cloud Credit for Research, https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/
 - **Preprint and DOI:** arXiv, https://arxiv.org/ (new authors may need an endorsement) ; Zenodo, https://zenodo.org/ ; OSF, https://osf.io/
-- **Feedback form:** Google Forms or Tally (https://tally.so/), both free.
+- **Feedback:** GitHub Discussions on the project repository (owner decision 2026-12-06, ADR-0017). The form questions in `sanctuary-network-feedback-form-questions.md` become a pinned discussion. No outside form tool is needed.
 - **Estimated cash cost:** $0–$300 (a domain name and optional API calls for one hosted reference model). Everything else can run on free tiers or a single consumer GPU.
 
 ## Governance basics (set up in Week 1)
 - **Licenses:** code under Apache-2.0 (https://www.apache.org/licenses/LICENSE-2.0); text, annotations, and documentation under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), where upstream licenses allow.
 - **Attribution:** a `CONTRIBUTORS.md` using the CRediT contributor taxonomy; preprint authorship decided under written criteria agreed before drafting.
-- **Data consent:** only public or openly licensed corpora. Feedback-form respondents choose whether to be named; no personal data is published without explicit opt-in; responses are stored privately and deleted on request.
+- **Data consent:** only public or openly licensed corpora. Feedback is given in GitHub Discussions, which are public and carry the poster's GitHub name, so participants are told not to post private information and may answer privately by email instead; no personal data is published by us without explicit opt-in; private responses are deleted on request.
 - **Data management:** FAIR principles (https://www.go-fair.org/fair-principles/); a data card for each corpus.
 - **Risk framing:** mention the NIST AI RMF (https://www.nist.gov/itl/ai-risk-management-framework) in the limitations section.
 - **Decision-making:** for now, the project lead decides after public discussion in repo issues. A lightweight steering group is formed only once ≥3 active contributors exist.

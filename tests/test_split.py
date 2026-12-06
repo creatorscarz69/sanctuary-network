@@ -10,7 +10,7 @@ from sanctuary_p1.seed import read_seed
 
 def test_seed_file_is_proposed_and_consistent():
     s = read_seed()
-    assert s["status"] == "PROPOSED"
+    assert s["status"] == "CONFIRMED"
     assert sha256_text(s["seed_hex"]) == s["seed_sha256"]
 
 
@@ -37,7 +37,7 @@ def test_split_shape():
     assert not dev & test
     assert len(dev) == 100 and len(test) == 200
     assert sp["splits"]["train"] == []
-    assert sp["status"].startswith("PROPOSED")
+    assert sp["status"].startswith("Corpus A split")
 
 
 @needs_scifact

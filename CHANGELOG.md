@@ -5,6 +5,24 @@ The academic rewrite of the original proposal is documented separately in [chang
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versioning follows [SemVer](https://semver.org/). Dates are in America/New_York.
 
+## [0.5.0] - 2026-12-06
+
+Owner answers applied (ADR-0017) and the Mistral-Large-Instruct-2411 retirement logged as a deviation (ADR-0018, proposed). Still mock adapters only; nothing spent; no accounts.
+
+### Added
+- `docs/PROVIDER_CHECKS.md`, `docs/cost_estimate_output.txt`, `scripts/estimate_cost.py`: primary-page checks of Mistral, DeepInfra and OpenRouter (2026-12-06) and a cost estimate (about $0.8 to $4.2, budget $5).
+- `data/corpus_b/CANDIDATES_FOR_OWNER_REVIEW.csv` (74 candidates, DRAFT - NOT APPROVED), built by `scripts/build_corpus_b_candidates.py` with verbatim-quote checks.
+- `sanctuary_p1/scoring.py` (contested scored as not_enough_info) and tests.
+- ADR-0017, ADR-0018. PREREGISTRATION.md section 9 (deviations D1-D6).
+- GitHub Discussions enabled on the repository as the feedback platform.
+
+### Changed
+- Corpus A is SciFact's official dev set (112 NEI / 124 supports / 64 refutes). New split SHA-256 `7281c4c3f6aa48ae118fd37636d2be3a02427624571d842b19fb00b989cd978e`; 100 dev / 200 test.
+- Seed confirmed: `data/PROPOSED_SEED.txt` renamed `data/SEED.txt` (seed SHA-256 `5f2b7424...59b8`). `scripts/generate_proposed_seed.sh` renamed `generate_seed.sh`.
+- PREREGISTRATION.md: seed, split hash, Corpus A, deviations filled in; version 1.0-rc, **not locked**. No tag.
+- config: models.yaml (retired status, proposed substitutes, candidate providers), energy_logger.yaml (US for DeepInfra, EU for Mistral, pending a funded provider).
+- Phase Two has no fixed start week (ADR-0014 amended); feedback moves to GitHub Discussions with a public-posting notice.
+
 ## [0.4.0] - 2026-12-06
 
 Phase One infrastructure (execution prompt v1.0), **mock adapters only**. Proposed / pending owner approval (ADR-0016). Committed locally; not pushed.

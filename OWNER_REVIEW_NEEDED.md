@@ -1,62 +1,52 @@
 # Owner review needed
 
 **Label:** `owner-review-needed`  
-**Opened:** 2026-12-06 (America/New_York), during the Phase One execution prompt v1.0 (ADR-0016).  
-**Why this file exists:** the execution prompt says that when something is blocked, an issue labelled "owner-review-needed" is filed, that subsection halts, and the rest continues. Opening a GitHub issue is public and needs the owner's approval, so the issue lives here as a file. Nothing below has been assumed; each suggested default is only a suggestion until the owner says yes.
+**Opened:** 2026-12-06 (America/New_York). **Updated:** 2026-12-06 after the owner's answers (ADR-0017) and the provider checks (ADR-0018).  
+**Why this file exists:** blocked decisions are listed here instead of public GitHub issues. Each item names what it blocks.
 
-Resolved since the earlier list: **byline** (ADR-0015, accepted 2026-12-06).
+## Standing instruction from the owner (2026-12-06)
+**Lowest-cost path, free tiers acceptable.** No money is available now, so: mock adapters only, nothing spent, no paid account opened, no account of any kind created by the agents. Hardware country is TBD until a provider is picked (US for DeepInfra, EU for Mistral, pending a funded provider). I checked: no free tier or free route exists for the three models (see `docs/PROVIDER_CHECKS.md`); if you find one, tell us and it will be tested first.
 
----
+## Answered (kept for the record, ADR-0017)
+Q1 Phase Two start week (no fixed week) · Q3 quantization default · Q4 fallback default · Q5 seed confirmed, timestamp = GitHub commit hash, Zenodo upload approved · Q6 feedback platform = GitHub Discussions (enabled) · Q8 Corpus A = SciFact official dev set · Q9 `contested` scored as NOT ENOUGH INFO · Q11 execution prompt stays private · Q12 push approved. Byline: ADR-0015.
 
 ## What is blocked right now
-
 | Subsection | Blocked by | State |
 |---|---|---|
-| C6 model access check, latency test, cost estimate | Q2 | Halted. `reports/model_access_log.csv` has BLOCKED rows. |
-| C7 quantized weights or API rate limits/batching; one test inference per model | Q2, Q3, Q4 | Halted. `sanctuary_p1/adapters/live.py` refuses to run while access is TBD. |
-| E12 live inference in the dry run | Q2–Q4 | Halted. The dry run uses MOCK adapters only. |
-| A: locking PREREGISTRATION.md, tag `preregistration-v1.0`, archive upload | Q5 | Seed and split hash generated as **PROPOSED**; PREREGISTRATION.md left **unlocked**; no tag; no upload. |
-| B: Corpus B (about 100 historical claims) | Q7 | Templates and blank gold-label sheets only. No claims collected or annotated. |
+| Live model runs (C6, C7, E12) | Q2: no funding or account | Halted. Mocks only; `live` adapter refuses. |
+| **Locking PREREGISTRATION.md**, tag `preregistration-v1.0` | **D1 to D3 below** | Version 1.0-rc, seed and hashes filled in, **not locked**, no tag. |
+| Zenodo deposit | No Zenodo token on the box | Package ready in `/workspace/sanctuary-network-archives/zenodo/`; **not uploaded**. |
+| Corpus B | Q7: your review | 74 draft candidates; none approved, none labelled. |
 
-## Questions for the owner
+## Decisions needed now (to unlock the pre-registration)
 
-**Q1. Phase Two start week.** You chose "Phase Two starts in parallel at Week ___" (ADR-0014). Which week of the 90-day plan, and in a sentence, why in parallel?
+**D1. Cross-checker substitute (proposed deviation, ADR-0018).** Mistral-Large-Instruct-2411 was retired on Mistral's API on 2026-05-31. Same-family options only: **Mistral Large 3 2512** (Apache-2.0, $0.50/$1.50 per 1M tokens, available to 2027-04-30; Mistral already marks it deprecated) or **Mistral Large 4** (current, $0.70/$2.10 on OpenRouter, licence not verified). Suggested: Large 3 2512 (cheaper, verified licence, lasts past the 90-day deadline). Or tell us to stop and wait for funding without substituting.
 
-**Q2. How the three models run.** Your own GPU, a hosted API, or free/academic credits? If an API: which provider(s), and what spending cap? Fact from this computer: 8 CPU threads, 15.6 GiB RAM, no GPU, so it cannot run 70B-class models itself. The 90-day plan budgets $0–$300.
-*Suggested default:* a hosted API that serves all three exact models, with a hard cap you set.
+**D2. Accept hosted-API access as the plan?** Providers are only candidates until funded: DeepInfra (US) for Qwen and Llama, Mistral API (EU) for the cross-checker.
 
-**Q3. Quantization.** *Suggested default:* if hosted, record whatever precision the provider serves and do not change it mid-study. If local, use one 4-bit quantization for all three, recorded by exact file hash.
+**D3. Quantization reality.** Your default was full precision via API. DeepInfra serves Qwen2.5-72B in **FP8** and offers Llama-3.3-70B only as the **FP8 Turbo** variant. Accept FP8 as a recorded deviation, or look for a full-precision host (more expensive, not yet priced)? Also accepted as stated: CodeCarbon cannot measure remote GPU energy, so energy per claim becomes a token-based estimate or "not measured" (D4); temperature 0 is not bit-deterministic across hosts.
 
-**Q4. Fallback if a model is unavailable.** *Suggested default:* the same model from a second provider. If that fails too, halt and report. Do not substitute a different model family, because that would change the pre-registered trio (ADR-0007).
+**D6. Metric wording.** H1 says "contradiction-detection macro-F1"; the metric section says macro-F1 over all three labels. The pre-registration follows the metric section. Confirm, or say which you meant.
 
-**Q5. Seed, split hash and timestamp.**
-- Confirm the proposed seed in `data/PROPOSED_SEED.txt` (SHA-256 of the seed: `5f2b74244621f48112810fde7b05e2016f55d7326aa90dac529e4aa6044159b8`) or ask for a new one.
-- Confirm the proposed split `data/scifact_split.json` (SHA-256: `b3bb8716e469cca91df4107491aed0bdc9aae06768ad19a6f9dfaf086fcc255d`).
-- Timestamp: register on OSF, or use the GitHub commit hash? *Suggested default:* the commit hash. A commit is only a public timestamp once it is pushed, and pushing needs your approval.
-- Zenodo or another archive: upload, yes or no? Nothing has been uploaded.
-Once you confirm, the values go into PREREGISTRATION.md and it is marked LOCKED and tagged `preregistration-v1.0`.
+When you answer D1 to D3, the file is locked, committed and tagged in one step (the commit hash is the timestamp).
 
-**Q6. Feedback form platform.** Google Forms or Tally (both listed in the 90-day plan), or something else?
+## Cost estimate and sign-up steps, "when funded"
+Estimate for the 400-claim run (300 Corpus A + 100 Corpus B, assumed similar): **about $0.8 to $1.4 for one repeat, $2.4 to $4.2 for the pre-registered 3 repeats** (`docs/cost_estimate_output.txt`; token counts approximate, chars/4). Suggested budget cap **$5**. Prices checked 2026-12-06: DeepInfra Llama-3.3-70B Turbo $0.10/$0.32, Qwen2.5-72B $0.36/$0.40; Mistral Large 3 2512 $0.50/$1.50.
+Steps, only after you decide to spend, and done by you (agents will not open accounts or enter payment details):
+1. DeepInfra: create an account at deepinfra.com, add a small prepaid balance if offered (or set a monthly spending limit), create an API key. Export it as `DEEPINFRA_API_KEY` on the box.
+2. Mistral: create an account at console.mistral.ai, add billing, set a spending limit, create an API key. Export it as `MISTRAL_API_KEY`.
+3. Tell the agents; they implement and test the live adapter on 3 dev claims first, record the exact model IDs and precision served, then proceed.
+These steps describe the usual flow of each service and were not tested (no account was opened); check the provider pages for current wording.
 
-**Q7. Corpus B claim list.** The execution prompt says Corpus B is your curated list of about 100 historical claims, each tied to a public-domain primary source. It isn't on this computer. Please send it, or approve a way to build one (for example, from Library of Congress or Internet Archive texts) and who annotates.
+## Other questions
 
-**Q8. Corpus A sampling (proposed, needs your yes).** The pre-registration says "fixed subset of ~300 claims" with a dev/test split but no procedure. Proposed: 300 claims drawn from SciFact's labelled train and dev claims, stratified by label, then 100 dev / 200 test, all ordered by the seed. SciFact's own test labels are not public, so they can't be used. *Alternative:* use SciFact's official 300-claim dev set as the whole subset.
+**Q2. How the three models run (still open: funding).** See the standing instruction above.
 
-**Q9. Disagreement handling (proposed).** C2 three-way split → `contested`. C3 cross-checker disagrees → `contested`, with both views kept. The pre-registration scores macro-F1 over three labels and doesn't say how `contested` is scored. Options: count it as wrong, count it as NOT ENOUGH INFO, or report it separately. This sits with the open metric-wording question in the Phase One protocol, §10 Q3.
+**Q7. Corpus B candidates.** `data/corpus_b/CANDIDATES_FOR_OWNER_REVIEW.csv` (74 rows). Approve, delete or replace rows; or send your own list. Famous American texts are probably memorised by the models, so consider other material.
 
-**Q10. Energy country.** CodeCarbon needs the country where inference hardware runs. The placeholder is `USA`. Please confirm or correct once Q2 is decided.
+**Q10. Energy country.** Pending a provider: US (DeepInfra) / EU (Mistral). Confirm once funded.
 
-**Q11. Execution prompt in the public repo?** `handoff/PHASE_ONE_EXECUTION_PROMPT.md` is gitignored for now, like the other agent handoff notes (ADR-0002). Should it be public?
-
-**Q12. Push.** All Phase One work is committed **locally only**. Push to `creatorscarz69/sanctuary-network`: yes or no?
+**Q13. Zenodo.** To upload yourself or to give the agents a token: see `/workspace/sanctuary-network-archives/zenodo/README_OWNER_STEPS.md`. The upload should wait until the pre-registration is locked, or be marked as a release candidate (the current package is).
 
 ## Conflicts between the execution prompt and the charter, pre-registration or ADRs
-
-These were resolved in favour of the charter or pre-registration and are logged in ADR-0016:
-
-1. **C1 runs every model, not just Llama.** The prompt's C1 is Llama-3.3-70B only. PREREGISTRATION §4 says "each single model as verifier". All three run, and Llama is flagged as the designated baseline.
-2. **No train split.** The prompt asks for train/dev/test. The pre-registration specifies dev/test, and nothing is trained. `train` is an empty list with a note.
-3. **No lock, no tag, no "complete".** The prompt's final commit message ("Phase One infrastructure complete — ready for Week 1 execution") and the tags `preregistration-v1.0` and `infrastructure-v1.0` would claim things that are not true yet (live inference blocked, pre-registration unlocked). The commit uses an accurate message and no tags were made.
-4. **"Week 0".** The 90-day plan has no Week 0. A pre-Week-1 row was added and marked **partial**, not complete.
-5. **Schema file names.** The prompt names `provenance.json`, `finding_record.json` and `exchange_envelope.json`. The existing schemas (`schemas/*.schema.json`, ADR-0006/0012) were kept and validated as JSON Schema 2020-12. They were not renamed.
-6. **Temperature 0 vs "3 seeds per condition".** Both are kept. At temperature 0, repeat seeds may give identical outputs on many backends. That will be reported, not hidden.
+Resolved in favour of the charter or pre-registration and logged in ADR-0016: (1) C1 runs every model, Llama flagged as the baseline; (2) no train split; (3) no lock, tag or "complete" claim while items are open; (4) the 90-day plan has no Week 0 (a pre-Week-1 row, marked partial); (5) existing schema file names kept; (6) temperature 0 and "3 seeds per condition" both kept, identical repeats will be reported.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build data/scifact_split.json (PROPOSED) from the proposed seed and print its SHA-256.
+"""Build data/scifact_split.json from the confirmed seed (data/SEED.txt) and print its SHA-256.
 
 --check rebuilds in memory and compares with the committed file without writing.
 """
@@ -29,11 +29,11 @@ if a.check:
     sys.exit(0 if digest == on_disk else 1)
 SPLIT_FILE.write_bytes(data)
 manifest = {
-    "status": "PROPOSED - not owner-confirmed; PREREGISTRATION.md not locked",
+    "status": "for PREREGISTRATION v1.0 (ADR-0017); seed confirmed by the owner 2026-12-06",
     "split_file": "data/scifact_split.json",
     "split_file_sha256": digest,
     "hash_command": "sha256sum data/scifact_split.json",
-    "seed_file": "data/PROPOSED_SEED.txt",
+    "seed_file": "data/SEED.txt",
     "seed_sha256": seed["seed_sha256"],
     "counts": split["counts"],
 }

@@ -221,9 +221,9 @@ The finding is documented in [data/DATA_CARD.md](data/DATA_CARD.md). This projec
 
 **Decision.**
 1. Owner name for authorship: **Richard Paul Shover II**. It replaces `[OWNER SURNAME TBD]` in the root LICENSE, PREREGISTRATION, README, CONTRIBUTORS and two-page summary. The full byline format was later confirmed by the owner in ADR-0015 (2026-12-06). The originals in `repo-starter/` stay unchanged as an archive.
-2. Phase Two **starts in parallel** with the 90-day plan instead of waiting for the Week 13 go/no-go. This supersedes ADR-0004's default of waiting. The start week (**[PHASE TWO START WEEK TBD]**) and the justification were left blank and are pending from the owner.
+2. Phase Two **starts in parallel** with the 90-day plan instead of waiting for the Week 13 go/no-go. This supersedes ADR-0004's default of waiting. **Amended 2026-12-06 (ADR-0017):** the start week is not fixed. In the owner's words: "That was a draft we don't have to stick to it completely so is each app evolves will just keep it moving progressively and still trying to make the deadline." Phase Two progresses in parallel while the overall 90-day deadline (2027-03-07) is held. The Week 13 result is an evaluation checkpoint, not a start gate. `[PHASE TWO START WEEK TBD]` is closed as "no fixed week".
 
-**Still open from the form:** ~~byline format~~ (resolved in ADR-0015), quantization, hardware/API access for each of the three models, fallback plan, random seed, corpus split hash, OSF URL (or using the GitHub commit hash as the timestamp), feedback form platform.
+**Still open from the form:** ~~byline format~~ (ADR-0015), ~~quantization, fallback, random seed, split hash, OSF vs commit hash, feedback platform~~ (ADR-0017); hardware/API access for each of the three models remains open (no funds; ADR-0017, ADR-0018).
 
 ## ADR-0015 — Confirmed byline (legal name and pen name)
 
@@ -254,3 +254,34 @@ The finding is documented in [data/DATA_CARD.md](data/DATA_CARD.md). This projec
 **Conflicts with the execution prompt, resolved in favour of the charter, the pre-registration, or truthfulness.** C1 runs all three single models (PREREGISTRATION §4), not only Llama. There is no train split (the pre-registration says dev/test). No LOCKED status, no tags, and no "infrastructure complete" commit message, because live inference and the lock are still blocked. "Week 0" is recorded as a partial pre-Week-1 row. The existing schema file names are kept. Details are in OWNER_REVIEW_NEEDED.md.
 
 **Consequences.** Week 1 can start on pre-registration confirmation and the feedback form as soon as the owner answers Q5/Q6. Model work (Week 3) needs Q2–Q4. Switching from mock to live is an adapter change, not a rewrite. Mock outputs must never be scored or reported.
+
+## ADR-0017 — Owner answers to the open Phase One questions (2026-12-06)
+
+- **Date:** 2026-12-06
+- **Status:** Accepted by owner, 2026-12-06 (America/New_York), in the owner's own words relayed by the Boris agent. Items marked *(drafter's choice)* were not decided by the owner.
+
+**Decisions.**
+1. **Phase Two start week:** none fixed; progresses in parallel while the 90-day deadline is held (see ADR-0014 amendment).
+2. **Model access:** undecided. Owner: "I'm not sure on what to do there get me prices cuz I have to get some money together I'm broke right now". Stay on mock adapters; spend nothing; open no paid account; lowest-cost path, free tiers acceptable. There is no free path for these three models (docs/PROVIDER_CHECKS.md). Hardware country is pending a provider (US for DeepInfra, EU for Mistral).
+3. **Suggested defaults adopted ("Use all the suggested defaults"):** quantization = full precision via API; fallback = the same model from another provider, otherwise stop and report, never a different family; timestamp = the GitHub commit hash instead of OSF; `contested` verdicts scored as NOT ENOUGH INFO; `handoff/PHASE_ONE_EXECUTION_PROMPT.md` stays private. Note: "full precision" is not offered by the cheapest hosts (FP8), see ADR-0018.
+4. **Corpus A = SciFact's official dev set** (`claims_dev.jsonl`, 300 claims: 112 NEI / 124 SUPPORTS / 64 REFUTES). The custom 300-claim sample from train+dev is replaced. *(Drafter's choice, documented:)* the pre-registration needs a build/held-out division, so the 300 claims are split 100 `dev` / 200 `test`, stratified by label, ordered by the seed. 100 keeps prompt tuning and dry runs small and leaves 200 untouched claims for the one confirmatory run. Split file SHA-256 `7281c4c3f6aa48ae118fd37636d2be3a02427624571d842b19fb00b989cd978e`.
+5. **Seed confirmed:** the seed from the earlier proposal is the pre-registration seed (`data/SEED.txt`; SHA-256 of the seed `5f2b74244621f48112810fde7b05e2016f55d7326aa90dac529e4aa6044159b8`). The seed itself is published in PREREGISTRATION.md because the split must be reproducible. It is not a secret.
+6. **Pre-registration NOT locked.** The seed and split hash are filled in, but locking now would misstate the design: the named cross-checker is retired (ADR-0018), "full precision via API" cannot be honoured for two of the three models, and hosted-API energy cannot be measured by CodeCarbon. It is kept as version 1.0-rc with section 9 listing the deviations, and is to be locked after the owner decides D1-D3. No tag was made.
+7. **Feedback platform = GitHub Discussions** (enabled on the repository; see CHANGELOG 0.5.0). Discussions are public, so the earlier promise that feedback is stored privately is replaced by a notice and an email alternative.
+8. **Corpus B:** the owner asked for a draft candidate list. `data/corpus_b/CANDIDATES_FOR_OWNER_REVIEW.csv` holds 74 candidates, each with a verbatim excerpt (or a checked absence) from a fetched public-domain text. DRAFT - NOT APPROVED; gold labels blank.
+9. **Zenodo:** upload of the pre-registration approved. No Zenodo token exists on the box and no account was created, so a package and step-by-step instructions were prepared in `/workspace/sanctuary-network-archives/zenodo/` and nothing was uploaded.
+10. **GitHub push:** approved for github.com/creatorscarz69/sanctuary-network.
+
+**Consequences.** Week 1 can proceed once D1-D3 are decided. Everything else in Phase One still runs on mocks.
+
+## ADR-0018 — Pre-registration deviation: the cross-checker model is retired
+
+- **Date:** 2026-12-06
+- **Status:** proposed / pending owner approval. Not an owner decision.
+
+**Context.** ADR-0007 fixed the cross-checker as Mistral-Large-Instruct-2411. Checked against Mistral's models overview on 2026-12-06: `mistral-large-2411` was deprecated 2026-02-27 and retired 2026-05-31 (named alternative: Mistral Medium 3.5). OpenRouter's model list has no such model. Mistral Large 3 (2512) is deprecated since 2026-10-31 and retires 2027-04-30; Mistral says to use Mistral Large 4. The owner's fallback rule forbids a different family. Evidence and prices: docs/PROVIDER_CHECKS.md.
+
+**Decision (proposed).** Log the retirement as pre-registration deviation D1, with the same-family substitute **Mistral Large 3 2512** proposed as the default (Apache-2.0 weights, $0.50/$1.50 per 1M tokens, live until 2027-04-30, which covers the window ending 2027-03-07), and **Mistral Large 4** as the alternative (current, $0.70/$2.10 on OpenRouter, licence unverified). Also record: FP8 hosting and the Turbo Llama variant (D3); no remote-GPU energy measurement from CodeCarbon (D4); temperature 0 not bit-deterministic across hosts. The substitute changes the cross-checker's licence from research-only (MRL-0.1) to Apache-2.0, which removes the commercial-use tension noted in data/MODEL_LICENSES.md for that model only. Nothing is bought; mocks stay.
+
+**Consequences.** The pre-registration cannot be locked until the owner picks a substitute. Estimated full-run cost about $0.8 to $4.2 for 400 claims, budget $5 (scripts/estimate_cost.py). H1 is tested against a different cross-checker than first planned, which must be stated in the preprint.
+

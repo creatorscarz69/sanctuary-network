@@ -1,7 +1,7 @@
 # Phase One condition settings. Status: proposed / pending owner approval.
 # Hypotheses, metrics, and the analysis plan live in PREREGISTRATION.md and are not changed here.
 corpus_a:
-  split_file: data/scifact_split.json      # PROPOSED split (see data/scifact_split.manifest.json)
+  split_file: data/scifact_split.json      # official SciFact dev set, 100/200 division (ADR-0017)
   build_split: dev                          # only the dev split is used while building
   test_split_locked: true                   # runners refuse the test split until tag v0.1-frozen exists
 conditions:
@@ -16,15 +16,15 @@ conditions:
     name: majority_vote
     tier: majority_vote
     models: [qwen2.5-72b-instruct, mistral-large-instruct-2411, llama-3.3-70b-instruct]
-    # PROPOSED (owner-review-needed Q9): a three-way split is recorded as "contested", not forced.
+    # Owner default 2026-12-06 (ADR-0017): a three-way split is recorded as "contested" and SCORED as not_enough_info (sanctuary_p1/scoring.py).
     tie_policy: contested
   C3:
     name: cross_checked
     tier: cross_checked
     retriever: qwen2.5-72b-instruct
     verifier: qwen2.5-72b-instruct
-    cross_checker: mistral-large-instruct-2411
-    # PROPOSED (owner-review-needed Q9): when the cross-checker disagrees, the verdict is "contested"
+    cross_checker: mistral-large-instruct-2411   # RETIRED model (mock only). Substitute pending owner approval: ADR-0018, PREREGISTRATION.md D1
+    # Owner default 2026-12-06 (ADR-0017): when the cross-checker disagrees, the verdict is "contested"
     # and both views are kept in minority_views.
     disagreement_policy: contested
     retriever_top_k: 2                       # PROPOSED

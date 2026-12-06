@@ -1,24 +1,24 @@
-"""Read the master seed. Only the PROPOSED seed exists until the owner confirms one."""
+"""Read the master seed (data/SEED.txt). Its STATUS line says PROPOSED or CONFIRMED."""
 from __future__ import annotations
 
 from pathlib import Path
 
 from .hashing import sha256_text
-from .paths import PROPOSED_SEED_FILE
+from .paths import SEED_FILE
 
 
 class SeedError(RuntimeError):
     pass
 
 
-def read_seed(path: Path = PROPOSED_SEED_FILE) -> dict:
+def read_seed(path: Path = SEED_FILE) -> dict:
     if not path.exists():
-        raise SeedError(f"{path} not found. Run scripts/generate_proposed_seed.sh (owner-review-needed).")
+        raise SeedError(f"{path} not found. Run scripts/generate_seed.sh.")
     vals = {}
     status = "unknown"
     for line in path.read_text(encoding="utf-8").splitlines():
         if line.startswith("# STATUS:"):
-            status = "PROPOSED" if "PROPOSED" in line else line.split(":", 1)[1].strip()
+            status = "CONFIRMED" if line.startswith("# STATUS: CONFIRMED") else ("PROPOSED" if "PROPOSED" in line else line.split(":", 1)[1].strip())
         elif "=" in line and not line.startswith("#"):
             k, v = line.split("=", 1)
             vals[k.strip()] = v.strip()

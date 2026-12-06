@@ -79,3 +79,9 @@ Existing historical sections above were not rewritten. This batch adds a propose
 - Carried out the owner-approved Phase One execution prompt v1.0 as far as open owner decisions allow (ADR-0016). Code, configs, tests, a proposed seed and split, Corpus B templates, and docs were added. Existing documents were not rewritten, except for the pointers listed in CHANGELOG 0.4.0.
 - Halted and listed in `OWNER_REVIEW_NEEDED.md`: model access, quantization and fallback; live inference; the pre-registration lock; archive upload; Corpus B claims.
 - Committed locally only. Not pushed, not uploaded.
+
+## 2026-12-06 (America/New_York) — v0.5.0 owner answers and the Mistral retirement
+
+- ADR-0017: owner answers applied (no fixed Phase Two week; mocks and no spending; suggested defaults; Corpus A = official dev set; seed confirmed; GitHub Discussions; Zenodo approved; push approved).
+- ADR-0018 (proposed): Mistral-Large-Instruct-2411 retired on 2026-05-31; same-family substitute not yet chosen. The pre-registration stays unlocked (v1.0-rc) and says why.
+- Corpus B draft candidate list added for the owner's review (not approved). Existing documents were edited only where the owner's answers changed them.

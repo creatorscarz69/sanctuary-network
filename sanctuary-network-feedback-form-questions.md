@@ -1,6 +1,6 @@
 # The Sanctuary Network: Reviewer Feedback Form
 
-*About 10 minutes. Can be built in Google Forms or Tally. Optional fields are marked. Responses are stored privately; you will be named only if you opt in (Q10).*
+*About 10 minutes. Will be run as a GitHub Discussions thread (owner decision 2026-12-06); a Google Form or Tally copy is optional. Optional fields are marked. **Privacy change:** GitHub Discussions are public. Anything you post is visible under your GitHub name, so do not post private information, and tell us if you would rather answer privately by email (the contact in the README). The earlier promise that responses are stored privately applies only to answers sent by email or collected in a private form. Posting is voluntary and you can delete your own posts at any time.  you will be named only if you opt in (Q10).*
 
 **Q1. Your background** (multiple choice; choose all that apply)
 NLP / computational linguistics · Multi-agent systems · Knowledge graphs / provenance · History / digital humanities · Philosophy / epistemology / ethics · Green computing / data centers · Biology / neuroscience · Student · Other: ____

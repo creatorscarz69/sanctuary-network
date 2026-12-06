@@ -18,12 +18,13 @@ from .paths import SCIFACT_DIR, SPLIT_FILE
 
 UPSTREAM_TARBALL_URL = "https://scifact.s3-us-west-2.amazonaws.com/release/latest/data.tar.gz"
 UPSTREAM_LICENSE_URL = "https://raw.githubusercontent.com/allenai/scifact/master/LICENSE.md"
-POOL_FILES = ("claims_train.jsonl", "claims_dev.jsonl")  # claims_test.jsonl has no public labels
+POOL_FILES = ("claims_dev.jsonl",)  # owner decision 2026-12-06 (ADR-0017): SciFact's OFFICIAL dev set. claims_train has been dropped; claims_test.jsonl has no public labels
 LABELS = ("supports", "refutes", "not_enough_info")
 
-# PROPOSED design values (not in PREREGISTRATION.md; owner-review-needed, see OWNER_REVIEW_NEEDED.md).
-PROPOSED_SUBSET_SIZE = 300
-PROPOSED_DEV_SIZE = 100
+# Subset = all 300 claims of the official dev file (PREREGISTRATION: "fixed subset of ~300 claims").
+# Build-dev / held-out-test division: 100 / 200, stratified by label, ordered by the confirmed seed (ADR-0017).
+SUBSET_SIZE = 300
+DEV_SIZE = 100
 
 
 class GoldLabelLeak(RuntimeError):
@@ -71,7 +72,7 @@ def _largest_remainder(total: int, weights: dict[str, int]) -> dict[str, int]:
 
 
 def build_split(seed_hex: str, seed_sha256: str, data_dir: Path = SCIFACT_DIR,
-                subset_size: int = PROPOSED_SUBSET_SIZE, dev_size: int = PROPOSED_DEV_SIZE) -> dict:
+                subset_size: int = SUBSET_SIZE, dev_size: int = DEV_SIZE) -> dict:
     pool = load_pool(data_dir)
     strata: dict[str, list[dict]] = {}
     for c in pool:
@@ -91,7 +92,7 @@ def build_split(seed_hex: str, seed_sha256: str, data_dir: Path = SCIFACT_DIR,
         test += [c["id"] for c in items[dev_quota[lab]:]]
     files = {f: sha256_file(data_dir / f) for f in (*POOL_FILES, "corpus.jsonl")}
     return {
-        "status": "PROPOSED - not owner-confirmed. PREREGISTRATION.md is NOT locked. Do not run the test split.",
+        "status": "Corpus A split for PREREGISTRATION v1.0 (ADR-0017). Names \"dev\" and \"test\" are OUR build/held-out division of SciFact's official dev file, not SciFact's own dev/test files. Do not run the held-out test split before tag v0.1-frozen.",
         "corpus": "A",
         "dataset": "SciFact (Wadden et al., 2020, EMNLP)",
         "licenses": {
@@ -103,7 +104,7 @@ def build_split(seed_hex: str, seed_sha256: str, data_dir: Path = SCIFACT_DIR,
         "upstream": {"tarball_url": UPSTREAM_TARBALL_URL, "file_sha256": files},
         "seed_sha256": seed_sha256,
         "procedure": {
-            "pool": "labelled claims from claims_train.jsonl + claims_dev.jsonl (claims_test.jsonl excluded: no public labels)",
+            "pool": "all claims in SciFact claims_dev.jsonl (official dev set; claims_train.jsonl not used; claims_test.jsonl excluded: no public labels)",
             "claim_label": "no evidence -> not_enough_info; all evidence SUPPORT -> supports; all CONTRADICT -> refutes",
             "stratification": "proportional to pool label counts, largest-remainder rounding, ties by label name",
             "selection_order": "ascending sha256('<seed_hex>:select:scifact:<claim_id>') within each label stratum",
@@ -111,6 +112,7 @@ def build_split(seed_hex: str, seed_sha256: str, data_dir: Path = SCIFACT_DIR,
             "subset_size": subset_size,
             "dev_size": dev_size,
             "train": "empty by design: PREREGISTRATION.md specifies dev/test only and no model is trained or fine-tuned",
+            "why_100_200": "PREREGISTRATION: only the dev split is used while building, the test split runs once after the code is frozen. 100 build claims keep the dry runs and prompt tuning small and leave 200 untouched claims for the confirmatory run. The 100/200 size is a drafter's choice recorded before any model output exists.",
         },
         "counts": {
             "pool_by_label": {k: len(v) for k, v in sorted(strata.items())},

@@ -6,3 +6,4 @@ rdflib>=7.0
 pyyaml>=6.0
 codecarbon>=3.0
 pytest>=8.0
+markdown>=3.5       # only for scripts/build_zenodo_package.sh

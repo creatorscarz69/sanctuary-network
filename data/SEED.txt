@@ -1,4 +1,4 @@
-# STATUS: PROPOSED — NOT OWNER-CONFIRMED. Do not treat as the locked pre-registration seed.
+# STATUS: CONFIRMED by the owner on 2026-12-06 (America/New_York): "Use all the suggested defaults" (ADR-0017). The suggested default was a secure random seed with its SHA-256 recorded.
 # Generated: 2026-12-06T05:22:13-05:00 (box clock, America/New_York) with: openssl rand -hex 32
 # seed_sha256 is SHA-256 of the 64 hex characters below, as UTF-8, no trailing newline.
 seed_hex=6372ce5c0bed1f92de4f4e30bf6cd3df0ac6178cb75115d8c93d7f0f0d4a1ee7

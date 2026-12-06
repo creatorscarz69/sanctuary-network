@@ -4,9 +4,18 @@
 enabled: true
 tool: codecarbon            # https://codecarbon.io/ ; version recorded per run from the installed package
 tracker: offline            # offline: no network calls for geolocation or the CodeCarbon API
-# PROPOSED default, owner-review-needed: the country of the hardware that will run inference.
-# Hosting is undecided (OWNER_REVIEW_NEEDED.md, Q3), so "USA" is a placeholder for the box/owner
-# location, not a fact about the final inference hardware. Override with env SANCTUARY_CODECARBON_COUNTRY.
+# Hardware region (owner instruction 2026-12-06; no provider is funded yet, so this is PENDING a provider):
+#   DeepInfra (Qwen2.5-72B, Llama-3.3-70B Turbo) -> US ("USA").
+#   Mistral API (cross-checker)                   -> EU. The pages checked do not name a hosting country, so no ISO
+#                                                     country code is invented; iso is null until one is documented.
+# IMPORTANT: CodeCarbon measures the LOCAL process only. For hosted APIs it measures the client, not the remote GPUs, so
+# it cannot give model energy. Energy per claim for hosted calls needs a stated token-based estimate or must be reported
+# as not measured (PREREGISTRATION.md section 9, deviation D4).
+hardware_region_by_provider:
+  deepinfra: {label: US, country_iso_code: USA, status: pending provider being funded}
+  mistral: {label: EU, country_iso_code: null, status: pending provider being funded; hosting country not documented}
+# Default for local/mock runs on this box (the box's own location is not documented either; USA is a placeholder).
+# Override with env SANCTUARY_CODECARBON_COUNTRY.
 country_iso_code: USA
 measure_power_secs: 1
 tracking_mode: process      # attribute energy to this process rather than the whole machine

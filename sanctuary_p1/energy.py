@@ -80,7 +80,7 @@ def meter(cfg: dict, label: str, output_dir: Path | None):
                     "duration_seconds": float(d.duration),
                     "hardware_description": hw,
                     "notes": (f"Estimate. tracking_mode={d.tracking_mode}; country={d.country_iso_code} "
-                              f"(PROPOSED config value); PUE={d.pue}. CodeCarbon falls back to CPU-load/TDP "
+                              f"(config placeholder); PUE={d.pue}. CodeCarbon falls back to CPU-load/TDP "
                               "estimation when RAPL counters are unreadable; see the CodeCarbon log for the mode used."),
                 })
             except Exception as exc:

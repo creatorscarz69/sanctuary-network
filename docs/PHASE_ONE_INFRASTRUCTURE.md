@@ -16,8 +16,8 @@ make data            # or the curl/sha256sum/tar steps in the Makefile: official
 
 | Path | What it is |
 |---|---|
-| `data/PROPOSED_SEED.txt` | PROPOSED master seed from `openssl rand -hex 32`, with its SHA-256. Not owner-confirmed. `scripts/generate_proposed_seed.sh` refuses to overwrite it. |
-| `data/scifact_split.json`, `.manifest.json` | PROPOSED Corpus A split: claim IDs only (no SciFact text), procedure, upstream file hashes, counts. Hash with `sha256sum data/scifact_split.json`. |
+| `data/SEED.txt` | Master seed from `openssl rand -hex 32`, with its SHA-256. **Confirmed by the owner 2026-12-06** (ADR-0017). `scripts/generate_seed.sh` refuses to overwrite it. |
+| `data/scifact_split.json`, `.manifest.json` | Corpus A split (SciFact's official dev set, 100 dev / 200 test): claim IDs only (no SciFact text), procedure, upstream file hashes, counts. Hash with `sha256sum data/scifact_split.json`. |
 | `data/external/` | Gitignored. Official SciFact tarball (`data.tar.gz`, SHA-256 `11c62128…6d76be`), extracted files, and upstream `LICENSE.md`. |
 | `data/corpus_b/` | Corpus B templates and blank gold-label sheets. Blocked: no claim list yet. |
 | `config/models.yaml` | Model trio, licenses, `access_method`/`quantization`/`fallback` = TBD, temperature 0, `api_key_env` (env vars only, no credentials). |

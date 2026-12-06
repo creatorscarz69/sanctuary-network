@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # One-command reproducibility check without `make` (same steps as `make reproduce`).
-# Rebuilds the PROPOSED split twice in fresh processes, runs the tests, then a 5-claim MOCK dry run.
+# Rebuilds the split twice in fresh processes, runs the tests, then a 5-claim MOCK dry run.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PY=${PY:-.venv/bin/python}
