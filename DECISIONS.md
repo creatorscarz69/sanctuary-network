@@ -209,3 +209,9 @@ The finding is documented in [data/DATA_CARD.md](data/DATA_CARD.md). This projec
 
 **Consequences.** A MOS connector stub can be written to match the envelope and the Dart sketch without waiting for a live Sanctuary server. No Phase Two prototype is started by this ADR. Findings exchanged later must still preserve uncertainty, minority views, consent, and environmental accounting. Implementation of a transport or a queue in either codebase is a later, separately approved step.
 
+## ADR-0013 — MOS is a Seer-facing surface; no paywalls in MOS
+
+**Status.** Accepted by owner, 2026-12-06 (America/New_York).
+
+**Decision.** The Manifestation Operating System (MOS) is a Seer-facing Sanctuary surface. Charter constraint 9 (no Seer paywalls) binds the MOS UI and features as well as the connector: no Seer may be required to pay for entry, matrix progress, the council, the journal, goals, the experiment log, findings, rewards, or community aid. Promotional spots, if any, follow docs/PROMOTION_POLICY.md.
+

@@ -552,7 +552,7 @@ Local duties the existing `SanctuaryConnector` still needs (it currently only fl
 - How deletion interacts with already-published experiment exports (full erase vs tombstone).
 - Propagation to peers beyond this pair (no multi-peer network is implemented).
 - Shape of `peer_instance_id` and whether the user can rotate it.
-- Whether MOS is itself a Seer-facing Sanctuary surface (if it is, charter constraint 9 also binds MOS UI).
+- ~~Whether MOS is itself a Seer-facing Sanctuary surface~~ Resolved 2026-12-06 by the owner: yes. Charter constraint 9 (no Seer paywalls) binds the MOS UI (ADR-0013).
 - Whether experiment-log sharing needs a fuller research-participation notice.
 - Payload size limits.
 

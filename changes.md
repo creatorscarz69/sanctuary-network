@@ -68,3 +68,6 @@ Existing historical sections above were not rewritten. This batch adds a propose
 - Hard rules restated from the charter: per-item consent (journals private by default), no diagnostic use of resonance or council outputs, delete/revocation propagation, environmental accounting on every envelope, no Seer paywalls on the connector.
 - Transport, pairing, and a live Sanctuary endpoint are TBD and were not invented. The MOS starter's `SanctuaryConnector` was observed as an in-memory `StubNode` with no protocol; this repository does not modify that tree.
 
+
+## 2026-12-06
+- ADR-0013: owner confirmed MOS is Seer-facing; no paywalls in MOS.

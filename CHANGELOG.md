@@ -5,6 +5,9 @@ The academic rewrite of the original proposal is documented separately in [chang
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versioning follows [SemVer](https://semver.org/). Dates are in America/New_York.
 
+## [0.3.1] - 2026-12-06
+- ADR-0013: MOS is Seer-facing; no Seer paywalls bind the MOS UI (owner decision).
+
 ## [0.3.0] - 2026-12-04
 
 ### Added
